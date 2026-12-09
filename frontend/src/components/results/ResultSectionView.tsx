@@ -13,7 +13,10 @@ import { cn } from '@/lib/utils'
 // Series palette: brand first, then the entity-group hues (all from the theme).
 const SERIES = [colors.brand, groupMeta.name.color, groupMeta.id.color, colors.ldp, groupMeta.secret.color]
 
-const fmt = (v: unknown) => (typeof v === 'number' ? (Math.abs(v) <= 1 ? v.toFixed(3) : v.toFixed(2)) : String(v ?? '—'))
+const fmt = (v: unknown) =>
+  typeof v === 'number'
+    ? Number.isInteger(v) && Math.abs(v) > 1 ? String(v) : Math.abs(v) <= 1 ? v.toFixed(3) : v.toFixed(2)
+    : String(v ?? '—')
 
 function MetricTable({ rows, exclude = [] }: { rows: Record<string, unknown>[]; exclude?: string[] }) {
   const keys = numericKeys(rows, exclude)
@@ -69,8 +72,15 @@ function GroupedBars({ rows, keys }: { rows: Record<string, unknown>[]; keys: st
   )
 }
 
+// Counts (n_prompts, n_*_spans) and the secondary measures stay in the table, not on the chart.
+const isChartKey = (k: string) => !/(^n_|_n_|unchanged|token)/.test(k)
+const metricOf = (k: string) => k.replace(/^(selective|whole)_/, '')
+
 function SweepChart({ points }: { points: Record<string, unknown>[] }) {
-  const keys = numericKeys(points, ['epsilon'])
+  const all = numericKeys(points, ['epsilon'])
+  const keys = all.filter(isChartKey).length ? all.filter(isChartKey) : all
+  const metrics = [...new Set(keys.map(metricOf))]
+  const colorOf = (k: string) => SERIES[metrics.indexOf(metricOf(k)) % SERIES.length]
   const data = [...points].sort((a, b) => Number(a.epsilon) - Number(b.epsilon))
   return (
     <div className="h-72">
@@ -81,8 +91,10 @@ function SweepChart({ points }: { points: Record<string, unknown>[] }) {
           <YAxis {...axisProps} axisLine={false} />
           <Tooltip {...chartTooltipProps} labelFormatter={(v) => `ε = ${String(v)}`} />
           <RLegend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: colors.muted, paddingTop: 8 }} />
-          {keys.map((k, i) => (
-            <Line key={k} dataKey={k} name={k.replace(/_/g, ' ')} stroke={SERIES[i % SERIES.length]} strokeWidth={2} dot={{ r: 3, strokeWidth: 0, fill: SERIES[i % SERIES.length] }} type="monotone" />
+          {keys.map((k) => (
+            <Line key={k} dataKey={k} name={k.replace(/_/g, ' ')} stroke={colorOf(k)} strokeWidth={2}
+              strokeDasharray={k.startsWith('whole') ? '5 4' : undefined}
+              dot={{ r: 3, strokeWidth: 0, fill: colorOf(k) }} type="monotone" connectNulls />
           ))}
         </LineChart>
       </ResponsiveContainer>
@@ -109,13 +121,20 @@ function RawView({ data }: { data: unknown }) {
 
 const TITLES: Record<ResultSection['kind'], string> = {
   baselines: 'Baselines vs PromptGate',
+  ablation: 'Ablations',
+  per_type: 'Per entity type',
   language: 'English vs Hinglish F1',
   epsilon_sweep: 'Epsilon sweep',
   raw: 'Other results',
 }
 
 export function ResultSectionView({ section }: { section: ResultSection }) {
-  const description = <span className="font-mono">{section.file}</span>
+  const description = (
+    <>
+      <span className="font-mono">{section.file}</span>
+      {section.note && <span> · {section.note}</span>}
+    </>
+  )
   const title = section.title ? `${TITLES[section.kind]} · ${section.title}` : TITLES[section.kind]
 
   return (
@@ -123,6 +142,12 @@ export function ResultSectionView({ section }: { section: ResultSection }) {
       {section.kind === 'baselines' && (
         <div className="space-y-5">
           <GroupedBars rows={section.rows} keys={numericKeys(section.rows).filter((k) => ['precision', 'recall', 'f1'].includes(k)).length ? numericKeys(section.rows).filter((k) => ['precision', 'recall', 'f1'].includes(k)) : numericKeys(section.rows)} />
+          <MetricTable rows={section.rows} />
+        </div>
+      )}
+      {(section.kind === 'ablation' || section.kind === 'per_type') && (
+        <div className="space-y-5">
+          <GroupedBars rows={section.rows} keys={['precision', 'recall', 'f1'].filter((k) => numericKeys(section.rows).includes(k))} />
           <MetricTable rows={section.rows} />
         </div>
       )}

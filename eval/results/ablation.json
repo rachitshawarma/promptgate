@@ -1,0 +1,98 @@
+{
+  "kind": "ablation",
+  "title": "PromptGate ablations",
+  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
+  "rows": [
+    {
+      "system": "PromptGate (full)",
+      "precision": 0.7647,
+      "recall": 0.8041,
+      "f1": 0.7839,
+      "partial_precision": 0.8235,
+      "partial_recall": 0.866,
+      "partial_f1": 0.8442,
+      "leak_rate": 0.0722,
+      "fpr_negative": 0.1,
+      "latency_median_ms": 16.3,
+      "latency_p95_ms": 19.13
+    },
+    {
+      "system": "Regex only (no validation)",
+      "precision": 0.9322,
+      "recall": 0.567,
+      "f1": 0.7051,
+      "partial_precision": 0.9661,
+      "partial_recall": 0.5876,
+      "partial_f1": 0.7308,
+      "leak_rate": 0.4124,
+      "fpr_negative": 0.2,
+      "latency_median_ms": 0.45,
+      "latency_p95_ms": 0.69
+    },
+    {
+      "system": "Regex + validation",
+      "precision": 0.9649,
+      "recall": 0.567,
+      "f1": 0.7143,
+      "partial_precision": 1.0,
+      "partial_recall": 0.5876,
+      "partial_f1": 0.7403,
+      "leak_rate": 0.4124,
+      "fpr_negative": 0.0,
+      "latency_median_ms": 0.57,
+      "latency_p95_ms": 0.78
+    },
+    {
+      "system": "NER only (spaCy + gazetteer)",
+      "precision": 0.5111,
+      "recall": 0.2371,
+      "f1": 0.3239,
+      "partial_precision": 0.6,
+      "partial_recall": 0.2784,
+      "partial_f1": 0.3803,
+      "leak_rate": 0.6392,
+      "fpr_negative": 0.1,
+      "latency_median_ms": 18.79,
+      "latency_p95_ms": 21.99
+    },
+    {
+      "system": "Regex + validation + spaCy only",
+      "precision": 0.7475,
+      "recall": 0.7629,
+      "f1": 0.7551,
+      "partial_precision": 0.8081,
+      "partial_recall": 0.8247,
+      "partial_f1": 0.8163,
+      "leak_rate": 0.0825,
+      "fpr_negative": 0.1,
+      "latency_median_ms": 15.85,
+      "latency_p95_ms": 18.52
+    },
+    {
+      "system": "PromptGate: uncertain redacted",
+      "precision": 0.7647,
+      "recall": 0.8041,
+      "f1": 0.7839,
+      "partial_precision": 0.8235,
+      "partial_recall": 0.866,
+      "partial_f1": 0.8442,
+      "leak_rate": 0.0722,
+      "fpr_negative": 0.1,
+      "latency_median_ms": 15.95,
+      "latency_p95_ms": 18.51
+    },
+    {
+      "system": "PromptGate: uncertain unchanged",
+      "precision": 0.7647,
+      "recall": 0.8041,
+      "f1": 0.7839,
+      "partial_precision": 0.8235,
+      "partial_recall": 0.866,
+      "partial_f1": 0.8442,
+      "leak_rate": 0.299,
+      "fpr_negative": 0.1,
+      "latency_median_ms": 16.35,
+      "latency_p95_ms": 20.12
+    }
+  ]
+}

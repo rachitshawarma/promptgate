@@ -1,0 +1,8 @@
+# Eval-only packages. Install into the backend venv:
+#   backend\.venv\Scripts\python.exe -m pip install -r eval\requirements-eval.txt
+# (llm-guard is optional: if it fails to install on Windows, the harness skips that system cleanly.)
+faker>=25.0
+presidio-analyzer>=2.2
+presidio-anonymizer>=2.2
+seqeval>=1.2
+bert-score>=0.3.13

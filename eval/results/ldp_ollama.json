@@ -1,0 +1,41 @@
+{
+  "kind": "epsilon_sweep",
+  "title": "selective vs whole-prompt LDP, reconstruction by ollama (qwen2.5:3b)",
+  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified. 20 prompts; LLM errors: 0",
+  "points": [
+    {
+      "epsilon": 2,
+      "selective_sensitive_recon_rate": 0.0,
+      "selective_fp_recovery_rate": 0.3636,
+      "selective_unchanged_rate": 0.0,
+      "selective_bertscore_f1": 0.7805,
+      "selective_token_f1": 0.2778,
+      "selective_n_prompts": 20,
+      "n_sensitive_spans": 8,
+      "n_fp_spans": 22,
+      "whole_sensitive_recon_rate": 0.0,
+      "whole_fp_recovery_rate": 0.0,
+      "whole_unchanged_rate": 0.0,
+      "whole_bertscore_f1": 0.7083,
+      "whole_token_f1": 0.1323,
+      "whole_n_prompts": 20
+    },
+    {
+      "epsilon": 6,
+      "selective_sensitive_recon_rate": 0.625,
+      "selective_fp_recovery_rate": 0.6818,
+      "selective_unchanged_rate": 0.7,
+      "selective_bertscore_f1": 0.8065,
+      "selective_token_f1": 0.3499,
+      "selective_n_prompts": 20,
+      "n_sensitive_spans": 8,
+      "n_fp_spans": 22,
+      "whole_sensitive_recon_rate": 0.25,
+      "whole_fp_recovery_rate": 0.6364,
+      "whole_unchanged_rate": 0.6333,
+      "whole_bertscore_f1": 0.7948,
+      "whole_token_f1": 0.3031,
+      "whole_n_prompts": 20
+    }
+  ]
+}

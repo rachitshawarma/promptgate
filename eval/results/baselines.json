@@ -1,0 +1,59 @@
+{
+  "kind": "baselines",
+  "title": "span detection, exact match",
+  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
+  "rows": [
+    {
+      "system": "PromptGate (full)",
+      "precision": 0.7647,
+      "recall": 0.8041,
+      "f1": 0.7839,
+      "partial_precision": 0.8235,
+      "partial_recall": 0.866,
+      "partial_f1": 0.8442,
+      "leak_rate": 0.0722,
+      "fpr_negative": 0.1,
+      "latency_median_ms": 16.3,
+      "latency_p95_ms": 19.13
+    },
+    {
+      "system": "Presidio (default)",
+      "precision": 0.3385,
+      "recall": 0.4536,
+      "f1": 0.3877,
+      "partial_precision": 0.3615,
+      "partial_recall": 0.4845,
+      "partial_f1": 0.4141,
+      "leak_rate": 0.3711,
+      "fpr_negative": 0.9,
+      "latency_median_ms": 18.66,
+      "latency_p95_ms": 27.0
+    },
+    {
+      "system": "Presidio + Indian regex (no validation)",
+      "precision": 0.4388,
+      "recall": 0.6289,
+      "f1": 0.5169,
+      "partial_precision": 0.4604,
+      "partial_recall": 0.6598,
+      "partial_f1": 0.5424,
+      "leak_rate": 0.2474,
+      "fpr_negative": 0.9,
+      "latency_median_ms": 18.33,
+      "latency_p95_ms": 20.98
+    },
+    {
+      "system": "LLM Guard (Anonymize)",
+      "precision": 0.6512,
+      "recall": 0.2887,
+      "f1": 0.4,
+      "partial_precision": 0.8372,
+      "partial_recall": 0.3711,
+      "partial_f1": 0.5143,
+      "leak_rate": 0.6186,
+      "fpr_negative": 0.1,
+      "latency_median_ms": 163.48,
+      "latency_p95_ms": 219.91
+    }
+  ]
+}

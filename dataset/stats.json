@@ -1,0 +1,72 @@
+{
+  "seed": 42,
+  "train": {
+    "prompts": 2000,
+    "negatives": 400,
+    "english": 1000,
+    "hinglish": 1000,
+    "spans": 3936,
+    "spans_by_type": {
+      "AADHAAR": 191,
+      "API_KEY": 124,
+      "EMAIL": 380,
+      "GSTIN": 167,
+      "IFSC": 148,
+      "IP_ADDRESS": 126,
+      "LOCATION": 378,
+      "ORG": 416,
+      "PAN": 233,
+      "PASSWORD": 148,
+      "PERSON": 946,
+      "PHONE_IN": 318,
+      "UPI_ID": 189,
+      "VEHICLE_IN": 172
+    }
+  },
+  "val": {
+    "prompts": 300,
+    "negatives": 60,
+    "english": 150,
+    "hinglish": 150,
+    "spans": 586,
+    "spans_by_type": {
+      "AADHAAR": 27,
+      "API_KEY": 19,
+      "EMAIL": 56,
+      "GSTIN": 26,
+      "IFSC": 23,
+      "IP_ADDRESS": 21,
+      "LOCATION": 54,
+      "ORG": 59,
+      "PAN": 34,
+      "PASSWORD": 26,
+      "PERSON": 138,
+      "PHONE_IN": 48,
+      "UPI_ID": 32,
+      "VEHICLE_IN": 23
+    }
+  },
+  "test": {
+    "prompts": 500,
+    "negatives": 100,
+    "english": 250,
+    "hinglish": 250,
+    "spans": 983,
+    "spans_by_type": {
+      "AADHAAR": 49,
+      "API_KEY": 32,
+      "EMAIL": 93,
+      "GSTIN": 43,
+      "IFSC": 37,
+      "IP_ADDRESS": 32,
+      "LOCATION": 90,
+      "ORG": 104,
+      "PAN": 57,
+      "PASSWORD": 39,
+      "PERSON": 236,
+      "PHONE_IN": 82,
+      "UPI_ID": 47,
+      "VEHICLE_IN": 42
+    }
+  }
+}

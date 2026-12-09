@@ -1,0 +1,57 @@
+{
+  "kind": "language",
+  "title": "exact-match F1 by language",
+  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
+  "rows": [
+    {
+      "system": "PromptGate (full)",
+      "english_f1": 0.8293,
+      "hinglish_f1": 0.7521
+    },
+    {
+      "system": "Presidio (default)",
+      "english_f1": 0.5,
+      "hinglish_f1": 0.3311
+    },
+    {
+      "system": "Presidio + Indian regex (no validation)",
+      "english_f1": 0.7179,
+      "hinglish_f1": 0.4177
+    },
+    {
+      "system": "LLM Guard (Anonymize)",
+      "english_f1": 0.4138,
+      "hinglish_f1": 0.3902
+    },
+    {
+      "system": "Regex only (no validation)",
+      "english_f1": 0.75,
+      "hinglish_f1": 0.6739
+    },
+    {
+      "system": "Regex + validation",
+      "english_f1": 0.7619,
+      "hinglish_f1": 0.6813
+    },
+    {
+      "system": "NER only (spaCy + gazetteer)",
+      "english_f1": 0.3448,
+      "hinglish_f1": 0.3095
+    },
+    {
+      "system": "Regex + validation + spaCy only",
+      "english_f1": 0.8148,
+      "hinglish_f1": 0.713
+    },
+    {
+      "system": "PromptGate: uncertain redacted",
+      "english_f1": 0.8293,
+      "hinglish_f1": 0.7521
+    },
+    {
+      "system": "PromptGate: uncertain unchanged",
+      "english_f1": 0.8293,
+      "hinglish_f1": 0.7521
+    }
+  ]
+}

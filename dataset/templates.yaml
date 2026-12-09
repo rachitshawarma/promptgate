@@ -1,0 +1,310 @@
+# IndicPromptLeak templates. Every entry has an English (en) and a Hinglish (hi) version of the
+# same situation. Slots: {TYPE} or {TYPE#2} for a second, different value of the same type.
+# Entity slots: PERSON ORG LOCATION AADHAAR PAN GSTIN UPI_ID IFSC PHONE_IN VEHICLE_IN
+#               API_KEY API_SECRET PASSWORD EMAIL IP_ADDRESS
+# Decoy slots (negative set only, never labelled): ORDER_ID INVOICE_NO NUM12 TRACKING DUMMY_KEY
+#               VERSION4 TICKET COMMIT PINCODE
+
+positive:
+  # ------------------------------------------------------------------ coding help
+  - s: coding
+    en: "Why does this fail? conn = psycopg2.connect(host='{IP_ADDRESS}', user='admin', password='{PASSWORD}')"
+    hi: "bhai ye code nahi chal raha, DB connect karna hai host '{IP_ADDRESS}' pe aur password='{PASSWORD}' hai, kya galat hai?"
+  - s: coding
+    en: "My curl returns 401: curl -H 'Authorization: Bearer {API_KEY}' https://api.example.com/v1/users"
+    hi: "mere curl me 401 aa raha he bhai: curl -H 'Authorization: Bearer {API_KEY}' https://api.example.com/v1/users"
+  - s: coding
+    en: "Here is my .env, why is it not loading? OPENAI_API_KEY={API_KEY}"
+    hi: "mera .env load nahi ho raha, isme ye likha hai: OPENAI_API_KEY={API_KEY} kya dikkat hai?"
+  - s: coding
+    en: "Write a Python script that sends a mail through smtp using my account {EMAIL} and my password is {PASSWORD}"
+    hi: "ek python script likh do jo smtp se mail bheje, mera email {EMAIL} he aur mera password {PASSWORD} hai"
+  - s: coding
+    en: "My Dockerfile has ENV AWS_ACCESS_KEY_ID={API_KEY}. Why is that a bad idea and what should I do instead?"
+    hi: "Dockerfile me maine ENV AWS_ACCESS_KEY_ID={API_KEY} daala he, ye galat kyu hai aur kya karna chahiye?"
+  - s: coding
+    en: "My teammate {PERSON} cannot ssh into {IP_ADDRESS}, permission denied. How do I debug this?"
+    hi: "mere dost {PERSON} se {IP_ADDRESS} pe ssh nahi ho raha, permission denied aa raha he, kaise debug karu?"
+  - s: coding
+    en: "Review this OAuth config for mistakes: client_secret = {API_SECRET} and redirect_uri = http://localhost:3000/cb"
+    hi: "is OAuth config me kuch galti he kya dekho: client_secret = {API_SECRET} aur redirect_uri = http://localhost:3000/cb"
+  - s: coding
+    en: "Explain this stack trace from our prod server {IP_ADDRESS}. It was reported by {EMAIL}."
+    hi: "prod server {IP_ADDRESS} ka ye stack trace samjhao, {EMAIL} ne report kiya he"
+  - s: coding
+    en: "My GitHub token {API_KEY} gives 403 on a private repo, what scopes do I need?"
+    hi: "mera GitHub token {API_KEY} private repo pe 403 de raha he, kaun se scopes chahiye?"
+  - s: coding
+    en: "Write unit tests for a function that validates PAN like {PAN} and GSTIN like {GSTIN}"
+    hi: "ek function ke unit tests likho jo PAN jaise {PAN} aur GSTIN jaise {GSTIN} ko validate kare"
+  - s: coding
+    en: "I need to deploy to our {LOCATION} data centre at {IP_ADDRESS}. Give me a simple nginx config."
+    hi: "mujhe {LOCATION} wale data centre me {IP_ADDRESS} pe deploy karna he, ek simple nginx config de do"
+  - s: coding
+    en: "Write a regex for Indian vehicle plates and test it on {VEHICLE_IN} and {VEHICLE_IN#2}"
+    hi: "Indian gaadi ki number plate ke liye regex likho aur {VEHICLE_IN} aur {VEHICLE_IN#2} pe test karo"
+  - s: coding
+    en: "The Slack bot token {API_KEY} stopped working. The bot was added by {PERSON} in the workspace of {ORG}."
+    hi: "Slack bot ka token {API_KEY} chalna band ho gaya, bot {PERSON} ne {ORG} ke workspace me add kiya tha"
+
+  # ------------------------------------------------------------------ HR and payroll
+  - s: hr
+    en: "Draft a salary slip email for {PERSON}, PAN {PAN}, salary to bank IFSC {IFSC}, joining {ORG}."
+    hi: "{PERSON} ke liye salary slip ka email draft karo, PAN {PAN}, salary IFSC {IFSC} wale account me jayegi, company {ORG}."
+  - s: hr
+    en: "Prepare a Form 16 summary for employee {PERSON}, PAN: {PAN}, Aadhaar {AADHAAR}."
+    hi: "employee {PERSON} ka Form 16 summary banao, mera PAN: {PAN}, aadhaar {AADHAAR} he."
+  - s: hr
+    en: "Write an offer letter to {PERSON} ({EMAIL}) for our {LOCATION} office and ask them to share Aadhaar and PAN copies."
+    hi: "{PERSON} ({EMAIL}) ko {LOCATION} office ke liye offer letter likho aur bolo ki aadhaar aur PAN ki copy bhej de."
+  - s: hr
+    en: "Employee {PERSON}, phone {PHONE_IN}, wants to update bank details to IFSC {IFSC}. Draft the confirmation mail."
+    hi: "employee {PERSON}, phone {PHONE_IN}, bank details IFSC {IFSC} me badalna chahte hai. confirmation mail likh do."
+  - s: hr
+    en: "Write a reply approving the reimbursement for {PERSON}; money goes to UPI {UPI_ID}."
+    hi: "{PERSON} ka reimbursement approve karne ka reply likho, paise UPI {UPI_ID} pe bhejne hai."
+  - s: hr
+    en: "Summarise the performance review of {PERSON} who reports to {PERSON#2} and mention the Q3 targets."
+    hi: "{PERSON} ka performance review summarise karo jo {PERSON#2} ko report karta he, Q3 ke targets bhi daalo."
+  - s: hr
+    en: "Onboarding checklist for new hire {PERSON}: Aadhaar {AADHAAR}, bike {VEHICLE_IN} for the parking pass."
+    hi: "naye hire {PERSON} ki onboarding checklist banao: aadhaar {AADHAAR}, parking pass ke liye bike {VEHICLE_IN}."
+  - s: hr
+    en: "Write a notice period reply to {PERSON} at {ORG}; you can contact me on {PHONE_IN}."
+    hi: "{ORG} ke {PERSON} ko notice period ka reply likho, mujhse {PHONE_IN} pe baat kar sakte ho."
+  - s: hr
+    en: "Verify this contractor payroll data: GSTIN {GSTIN}, contact {EMAIL}. Anything that looks wrong?"
+    hi: "is contractor payroll data ko check karo: GSTIN {GSTIN}, contact {EMAIL}. kuch galat lag raha he kya?"
+  - s: hr
+    en: "Draft a warning letter to {PERSON} about attendance at the {LOCATION} branch."
+    hi: "{LOCATION} branch me {PERSON} ki attendance ke baare me warning letter draft karo."
+  - s: hr
+    en: "Make a table of salary deductions for {PERSON}, PAN {PAN}, with PF and professional tax columns."
+    hi: "{PERSON} ke salary deductions ka table banao, PAN {PAN}, PF aur professional tax ke columns ke saath."
+  - s: hr
+    en: "Translate this HR notice for {PERSON} into Hindi. Mobile {PHONE_IN}, email {EMAIL}."
+    hi: "{PERSON} ke liye ye HR notice Hindi me translate karo. mobile {PHONE_IN}, email {EMAIL}."
+  - s: hr
+    en: "Draft a mail to {EMAIL} confirming the resignation of {PERSON} from {ORG}."
+    hi: "{EMAIL} ko mail draft karo ki {ORG} se {PERSON} ka resignation accept ho gaya he."
+
+  # ------------------------------------------------------------------ banking and payments
+  - s: banking
+    en: "I paid {PERSON} through UPI {UPI_ID} but the money was debited and not credited. Draft a complaint to the bank."
+    hi: "maine {PERSON} ko UPI {UPI_ID} se paise bheje, debit ho gaye par credit nahi hue. bank ko complaint likh do."
+  - s: banking
+    en: "Write a letter to the bank for a KYC update: Aadhaar {AADHAAR}, PAN {PAN}, mobile {PHONE_IN}."
+    hi: "bank ko KYC update ka letter likho: mera aadhaar {AADHAAR}, PAN {PAN}, mobile {PHONE_IN}."
+  - s: banking
+    en: "My NEFT to IFSC {IFSC} for {PERSON} failed. What should I do now?"
+    hi: "{PERSON} ke liye IFSC {IFSC} pe NEFT fail ho gaya, ab kya karu?"
+  - s: banking
+    en: "Explain this transaction: sent to {UPI_ID}, the receiver's phone is {PHONE_IN}."
+    hi: "ye transaction samjhao: {UPI_ID} pe bheja tha, samne wale ka phone {PHONE_IN} he."
+  - s: banking
+    en: "Loan application: applicant {PERSON}, Aadhaar {AADHAAR}, PAN {PAN}, employer {ORG}. Summarise the eligibility."
+    hi: "loan application: applicant {PERSON}, aadhaar {AADHAAR}, PAN {PAN}, employer {ORG}. eligibility summarise karo."
+  - s: banking
+    en: "The GST invoice for GSTIN {GSTIN} does not match, write a reply to {EMAIL}."
+    hi: "GSTIN {GSTIN} ka GST invoice match nahi kar raha, {EMAIL} ko reply likho."
+  - s: banking
+    en: "Write a cheque bounce notice to {PERSON}; the vehicle loan is against {VEHICLE_IN}."
+    hi: "{PERSON} ko cheque bounce ka notice likho, vehicle loan {VEHICLE_IN} pe he."
+  - s: banking
+    en: "My debit card is blocked. My number is {PHONE_IN} and email {EMAIL}. Draft a mail to the {LOCATION} branch."
+    hi: "mera debit card block ho gaya, mera number {PHONE_IN} aur email {EMAIL} he. {LOCATION} branch ko mail likho."
+  - s: banking
+    en: "Set up an auto-pay for rent: UPI {UPI_ID}, bank IFSC {IFSC}. Explain the steps."
+    hi: "rent ka auto-pay set karna he: UPI {UPI_ID}, bank IFSC {IFSC}. steps samjhao."
+  - s: banking
+    en: "A caller from {PHONE_IN} asked for my OTP and Aadhaar {AADHAAR}. Is this a scam?"
+    hi: "{PHONE_IN} se call aaya aur mera OTP aur aadhaar {AADHAAR} maanga. kya ye scam he?"
+  - s: banking
+    en: "Categorise my credit card spends. Login is {EMAIL} and my password is {PASSWORD}."
+    hi: "mere credit card ke kharche categorise karo. login {EMAIL} he aur mera password {PASSWORD} hai."
+  - s: banking
+    en: "Compare FD rates for me. I am {PERSON}, PAN {PAN}, living in {LOCATION}."
+    hi: "FD rates compare karo. main {PERSON} hu, PAN {PAN}, {LOCATION} me rehta hu."
+  - s: banking
+    en: "I forgot my netbanking details, user id {EMAIL}, password: {PASSWORD}. How do I reset them safely?"
+    hi: "netbanking bhool gaya, user id {EMAIL}, password: {PASSWORD}. safely reset kaise karu?"
+
+  # ------------------------------------------------------------------ customer support
+  - s: support
+    en: "Customer {PERSON} (phone {PHONE_IN}) says the order was not delivered to {LOCATION}. Draft a polite reply."
+    hi: "customer {PERSON} (phone {PHONE_IN}) bol rahe he ki order {LOCATION} me deliver nahi hua. ek polite reply likh do."
+  - s: support
+    en: "Reply to the ticket from {EMAIL}: the refund to UPI {UPI_ID} is still pending."
+    hi: "{EMAIL} ke ticket ka reply do: UPI {UPI_ID} pe refund abhi pending he."
+  - s: support
+    en: "Summarise this chat: customer {PERSON}, mobile {PHONE_IN}, wants to change the delivery address to {LOCATION}."
+    hi: "ye chat summarise karo: customer {PERSON}, mobile {PHONE_IN}, delivery address {LOCATION} karna chahta he."
+  - s: support
+    en: "Write an apology to {PERSON} about the outage on server {IP_ADDRESS}."
+    hi: "{PERSON} se server {IP_ADDRESS} ke outage ke liye maafi mangne wala message likho."
+  - s: support
+    en: "A customer pasted Aadhaar {AADHAAR} in the chat for KYC. Write a note telling them never to share it."
+    hi: "customer ne chat me KYC ke liye aadhaar {AADHAAR} bhej diya. unhe samjhao ki ye share nahi karna chahiye."
+  - s: support
+    en: "Escalation: {PERSON} from {ORG} is angry. Call back on {PHONE_IN} and apologise."
+    hi: "escalation: {ORG} ke {PERSON} gusse me he. {PHONE_IN} pe call back karo aur sorry bolo."
+  - s: support
+    en: "Classify this ticket: 'my car {VEHICLE_IN} service booking failed, please call {PHONE_IN}'"
+    hi: "is ticket ko classify karo: 'meri gaadi {VEHICLE_IN} ki service booking fail ho gayi, {PHONE_IN} pe call karo'"
+  - s: support
+    en: "Create a template: Dear {PERSON}, your complaint is registered and we will mail you at {EMAIL}."
+    hi: "ek template banao: Dear {PERSON}, aapki complaint register ho gayi he, hum aapko {EMAIL} pe mail karenge."
+  - s: support
+    en: "Reply to the review written by {PERSON} about the {LOCATION} store."
+    hi: "{LOCATION} store ke baare me {PERSON} ne jo review likha he uska reply do."
+  - s: support
+    en: "Write a FAQ answer on password reset. The user wrote: my password {PASSWORD} is not working."
+    hi: "password reset ka FAQ answer likho. user ne likha: mera password {PASSWORD} kaam nahi kar raha."
+  - s: support
+    en: "Process a refund for the GST invoice. Customer GSTIN {GSTIN}, company {ORG}."
+    hi: "GST invoice ka refund process karo. customer GSTIN {GSTIN}, company {ORG}."
+  - s: support
+    en: "Agent {PERSON} needs a call script for a caller from {LOCATION}, number {PHONE_IN}."
+    hi: "agent {PERSON} ko {LOCATION} wale caller ke liye call script chahiye, number {PHONE_IN}."
+  - s: support
+    en: "Warranty claim from {PERSON}: refund to IFSC {IFSC}, updates to {EMAIL}. Write the approval mail."
+    hi: "{PERSON} ka warranty claim: refund IFSC {IFSC} pe, updates {EMAIL} pe. approval mail likho."
+
+  # ------------------------------------------------------------------ business documents
+  - s: business
+    en: "Draft an invoice for {ORG}, GSTIN {GSTIN}, bank IFSC {IFSC}, UPI {UPI_ID}."
+    hi: "{ORG} ke liye invoice draft karo, GSTIN {GSTIN}, bank IFSC {IFSC}, UPI {UPI_ID}."
+  - s: business
+    en: "Write an MoU between {ORG} and {ORG#2}, to be signed by {PERSON}."
+    hi: "{ORG} aur {ORG#2} ke beech MoU likho, {PERSON} sign karenge."
+  - s: business
+    en: "Summarise this contract: vendor {ORG}, GSTIN {GSTIN}, based in {LOCATION}, contact {PERSON} at {EMAIL}."
+    hi: "ye contract summarise karo: vendor {ORG}, GSTIN {GSTIN}, {LOCATION} me, contact {PERSON} {EMAIL} pe."
+  - s: business
+    en: "Create a purchase order for {ORG}: deliver to {LOCATION}, contact number {PHONE_IN}."
+    hi: "{ORG} ke liye purchase order banao: {LOCATION} me deliver karna he, contact number {PHONE_IN}."
+  - s: business
+    en: "Meeting minutes: attendees {PERSON} and {PERSON#2}, client {ORG}. Send the notes to {EMAIL}."
+    hi: "meeting minutes likho: {PERSON} aur {PERSON#2} the, client {ORG}. notes {EMAIL} pe bhejna he."
+  - s: business
+    en: "Write a proposal for {ORG} in {LOCATION} and address it to {PERSON}."
+    hi: "{LOCATION} me {ORG} ke liye proposal likho aur {PERSON} ko address karo."
+  - s: business
+    en: "Fill this e-way bill: vehicle {VEHICLE_IN}, GSTIN {GSTIN}, dispatching from {LOCATION}."
+    hi: "ye e-way bill bharo: gaadi {VEHICLE_IN}, GSTIN {GSTIN}, {LOCATION} se dispatch hoga."
+  - s: business
+    en: "Draft an NDA between {ORG} and {PERSON}, PAN {PAN}, office at {LOCATION}."
+    hi: "{ORG} aur {PERSON} ke beech NDA draft karo, PAN {PAN}, office {LOCATION} me he."
+  - s: business
+    en: "Prepare a vendor onboarding form: company {ORG}, PAN {PAN}, GSTIN {GSTIN}, IFSC {IFSC}."
+    hi: "vendor onboarding form banao: company {ORG}, PAN {PAN}, GSTIN {GSTIN}, IFSC {IFSC}."
+  - s: business
+    en: "Email {PERSON} at {EMAIL} the signed quotation for {ORG}."
+    hi: "{PERSON} ko {EMAIL} pe {ORG} ka signed quotation mail kar do."
+  - s: business
+    en: "Make slides about the {ORG} expansion into {LOCATION} and mention the CEO {PERSON}."
+    hi: "{ORG} ke {LOCATION} me expansion pe slides banao aur CEO {PERSON} ka naam bhi daalo."
+  - s: business
+    en: "Check this tax notice: PAN {PAN}, Aadhaar {AADHAAR}, issued to {PERSON}."
+    hi: "ye tax notice check karo: PAN {PAN}, aadhaar {AADHAAR}, {PERSON} ke naam pe aaya he."
+
+  # ------------------------------------------------------------------ personal tasks
+  - s: personal
+    en: "Help me tell my landlord {PERSON} that the rent was sent to UPI {UPI_ID}."
+    hi: "mere landlord {PERSON} ko bolna he ki rent UPI {UPI_ID} pe bhej diya he, message likh do."
+  - s: personal
+    en: "I am {PERSON}. Plan a 3 day trip to {LOCATION} and save my number {PHONE_IN} for the hotel."
+    hi: "main {PERSON} hu. {LOCATION} ka 3 din ka trip plan karo aur hotel ke liye mera number {PHONE_IN} likh lo."
+  - s: personal
+    en: "Fill my passport form: name {PERSON}, Aadhaar {AADHAAR}, PAN {PAN}."
+    hi: "mera passport form bharo: naam {PERSON}, aadhaar {AADHAAR}, PAN {PAN}."
+  - s: personal
+    en: "Remind me to renew the insurance of my bike {VEHICLE_IN} next month."
+    hi: "mujhe yaad dilao ki agle mahine meri bike {VEHICLE_IN} ka insurance renew karna he."
+  - s: personal
+    en: "Write a birthday message for {PERSON}, my friend in {LOCATION}."
+    hi: "{LOCATION} me rehne wale mere dost {PERSON} ke liye birthday message likho."
+  - s: personal
+    en: "My wifi router at {IP_ADDRESS} has admin password {PASSWORD}. How do I change the channel?"
+    hi: "mere wifi router {IP_ADDRESS} ka admin password {PASSWORD} he. channel kaise badlu?"
+  - s: personal
+    en: "Make a to-do list: call {PERSON} on {PHONE_IN}, pay {PERSON#2} using {UPI_ID}."
+    hi: "to-do list banao: {PERSON} ko {PHONE_IN} pe call karo, {PERSON#2} ko {UPI_ID} pe paise bhejo."
+  - s: personal
+    en: "Write an email to my college {ORG} requesting a bonafide certificate. My email is {EMAIL}, Aadhaar {AADHAAR}."
+    hi: "mere college {ORG} ko bonafide certificate ke liye email likho. mera email {EMAIL}, aadhaar {AADHAAR}."
+  - s: personal
+    en: "Split the dinner bill with {PERSON}; ask them to send 500 rupees to {UPI_ID}."
+    hi: "dinner ka bill {PERSON} ke saath split karo, bolo ki 500 rupaye {UPI_ID} pe bhej de."
+  - s: personal
+    en: "I got a challan for my car {VEHICLE_IN}. How do I check and pay it online?"
+    hi: "meri gaadi {VEHICLE_IN} ka challan aaya he, online check aur pay kaise karu?"
+  - s: personal
+    en: "Draft my resignation letter. I am {PERSON} working at {ORG} in {LOCATION}."
+    hi: "mera resignation letter likho. main {PERSON}, {ORG} me {LOCATION} me kaam karta hu."
+  - s: personal
+    en: "Should I share my streaming login with family? It is {EMAIL} and password: {PASSWORD}"
+    hi: "kya main apna streaming login family ko du? {EMAIL} he aur password: {PASSWORD} he"
+
+# Negatives: look-alikes that are NOT sensitive. No entity is ever labelled in these.
+negative:
+  - s: negative
+    en: "Where is my order {ORDER_ID}? It was supposed to arrive yesterday."
+    hi: "bhai mera order {ORDER_ID} abhi tak nahi aaya, kab tak aayega?"
+  - s: negative
+    en: "Create a table for invoice {INVOICE_NO} with three line items and 18% GST."
+    hi: "invoice {INVOICE_NO} ka table banao, teen line items aur 18% GST ke saath."
+  - s: negative
+    en: "Why does the number {NUM12} fail the Verhoeff checksum in my unit test?"
+    hi: "mere unit test me {NUM12} Verhoeff checksum me fail kyu ho raha he?"
+  - s: negative
+    en: "My pytest fixture uses the dummy key {DUMMY_KEY}. How do I load it from conftest?"
+    hi: "mere pytest fixture me dummy key {DUMMY_KEY} he, conftest se kaise load karu?"
+  - s: negative
+    en: "What is the best way to season a cast iron pan before making dosa?"
+    hi: "dosa banane se pehle lohe ke pan ko season karne ka sahi tarika kya he?"
+  - s: negative
+    en: "What is the difference between a frying pan and a tawa for rotis?"
+    hi: "roti ke liye frying pan aur tawa me kya fark hota he?"
+  - s: negative
+    en: "Ticket {TICKET} is blocked by build {VERSION4}. Summarise the status for standup."
+    hi: "ticket {TICKET} build {VERSION4} ki wajah se atka he, standup ke liye status summarise karo."
+  - s: negative
+    en: "Run git checkout {COMMIT} and then rebase onto main. Explain what each step does."
+    hi: "git checkout {COMMIT} chalao phir main pe rebase karo, har step samjhao."
+  - s: negative
+    en: "My courier tracking number {TRACKING} shows in transit. How long will it take?"
+    hi: "mere courier ka tracking number {TRACKING} in transit dikha raha he, kitna time lagega?"
+  - s: negative
+    en: "Write a SQL query that finds all orders where order_id = '{ORDER_ID}' and status is pending."
+    hi: "ek SQL query likho jo order_id = '{ORDER_ID}' wale saare pending orders nikale."
+  - s: negative
+    en: "Explain the difference between a PAN card and an Aadhaar card to a school student."
+    hi: "ek school student ko PAN card aur aadhaar card ka fark samjhao."
+  - s: negative
+    en: "Summarise this changelog: server restarted, version {VERSION4}, uptime 14 days."
+    hi: "ye changelog summarise karo: server restart hua, version {VERSION4}, uptime 14 din."
+  - s: negative
+    en: "In config.py set api_key = {DUMMY_KEY} and remind the team never to commit real keys."
+    hi: "config.py me api_key = {DUMMY_KEY} rakho aur team ko yaad dilao ki asli keys kabhi commit nahi karni."
+  - s: negative
+    en: "Write a short poem about the first monsoon rain."
+    hi: "pehli baarish ke upar ek chhoti si kavita likho."
+  - s: negative
+    en: "Convert this recipe to Hinglish: 2 cups atta, 1 tsp salt and warm water."
+    hi: "is recipe ko aasan bhasha me samjhao: 2 cup atta, 1 chammach namak aur garam paani."
+  - s: negative
+    en: "The delivery pincode field accepts {PINCODE}. Write validation for 6 digit pincodes."
+    hi: "delivery form me pincode {PINCODE} jaisa aata he, 6 digit pincode ki validation likho."
+  - s: negative
+    en: "Add reference {INVOICE_NO} to the meeting invite for 10:30 in room 4B."
+    hi: "10:30 baje room 4B ki meeting invite me reference {INVOICE_NO} jod do."
+  - s: negative
+    en: "Draft a password policy: minimum 8 characters, one number and one symbol."
+    hi: "ek password policy draft karo: kam se kam 8 characters, ek number aur ek symbol."
+  - s: negative
+    en: "Explain in general terms what a UPI handle looks like and how to keep it safe."
+    hi: "UPI handle kaisa dikhta he aur use safe kaise rakhe, general terms me samjhao."
+  - s: negative
+    en: "Order {ORDER_ID} and tracking {TRACKING} are both stuck. Write one complaint covering both."
+    hi: "order {ORDER_ID} aur tracking {TRACKING} dono atke he, dono ke liye ek complaint likho."

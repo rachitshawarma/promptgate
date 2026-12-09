@@ -1,0 +1,41 @@
+{
+  "kind": "epsilon_sweep",
+  "title": "selective vs whole-prompt LDP, reconstruction by gemini (gemini-flash-lite-latest)",
+  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified. 20 prompts; LLM errors: 0",
+  "points": [
+    {
+      "epsilon": 2,
+      "selective_sensitive_recon_rate": 0.0,
+      "selective_fp_recovery_rate": 0.6818,
+      "selective_unchanged_rate": 0.0,
+      "selective_bertscore_f1": 0.8415,
+      "selective_token_f1": 0.4842,
+      "selective_n_prompts": 20,
+      "n_sensitive_spans": 8,
+      "n_fp_spans": 22,
+      "whole_sensitive_recon_rate": 0.0,
+      "whole_fp_recovery_rate": 0.0,
+      "whole_unchanged_rate": 0.0,
+      "whole_bertscore_f1": 0.6753,
+      "whole_token_f1": 0.1204,
+      "whole_n_prompts": 20
+    },
+    {
+      "epsilon": 6,
+      "selective_sensitive_recon_rate": 0.75,
+      "selective_fp_recovery_rate": 0.9091,
+      "selective_unchanged_rate": 0.7,
+      "selective_bertscore_f1": 0.8541,
+      "selective_token_f1": 0.5142,
+      "selective_n_prompts": 20,
+      "n_sensitive_spans": 8,
+      "n_fp_spans": 22,
+      "whole_sensitive_recon_rate": 0.75,
+      "whole_fp_recovery_rate": 0.8636,
+      "whole_unchanged_rate": 0.6333,
+      "whole_bertscore_f1": 0.8203,
+      "whole_token_f1": 0.4263,
+      "whole_n_prompts": 20
+    }
+  ]
+}

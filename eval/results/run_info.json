@@ -1,0 +1,33 @@
+{
+  "kind": "run_info",
+  "title": "how this run was made",
+  "status": "PRELIMINARY",
+  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
+  "mode": "quick",
+  "verified_test_set": false,
+  "generated_at": "2026-12-09 20:08 UTC",
+  "n_prompts": 50,
+  "n_negative": 10,
+  "n_gold_spans": 97,
+  "dataset_seed": 42,
+  "systems": [
+    "PromptGate (full)",
+    "Presidio (default)",
+    "Presidio + Indian regex (no validation)",
+    "LLM Guard (Anonymize)",
+    "Regex only (no validation)",
+    "Regex + validation",
+    "NER only (spaCy + gazetteer)",
+    "Regex + validation + spaCy only",
+    "PromptGate: uncertain redacted",
+    "PromptGate: uncertain unchanged"
+  ],
+  "skipped": {},
+  "promptgate_actions": {
+    "SANITIZE": 30,
+    "ALLOW": 7,
+    "PRIVATE_ROUTE": 4,
+    "BLOCK": 9
+  },
+  "runtime_s": 1576
+}

@@ -1,0 +1,119 @@
+{
+  "kind": "per_type",
+  "title": "PromptGate (full) per entity type",
+  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
+  "rows": [
+    {
+      "system": "AADHAAR",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 3
+    },
+    {
+      "system": "API_KEY",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 4
+    },
+    {
+      "system": "EMAIL",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 12
+    },
+    {
+      "system": "GSTIN",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 5
+    },
+    {
+      "system": "IFSC",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 4
+    },
+    {
+      "system": "IP_ADDRESS",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 2
+    },
+    {
+      "system": "LOCATION",
+      "precision": 0.5,
+      "recall": 0.2857,
+      "f1": 0.3636,
+      "partial_f1": 0.3636,
+      "support": 7
+    },
+    {
+      "system": "ORG",
+      "precision": 0.3889,
+      "recall": 0.6364,
+      "f1": 0.4828,
+      "partial_f1": 0.5517,
+      "support": 11
+    },
+    {
+      "system": "PAN",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 7
+    },
+    {
+      "system": "PASSWORD",
+      "precision": 0.5,
+      "recall": 0.4,
+      "f1": 0.4444,
+      "partial_f1": 0.8889,
+      "support": 5
+    },
+    {
+      "system": "PERSON",
+      "precision": 0.6087,
+      "recall": 0.6667,
+      "f1": 0.6364,
+      "partial_f1": 0.7727,
+      "support": 21
+    },
+    {
+      "system": "PHONE_IN",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 9
+    },
+    {
+      "system": "UPI_ID",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 4
+    },
+    {
+      "system": "VEHICLE_IN",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "partial_f1": 1.0,
+      "support": 3
+    }
+  ]
+}

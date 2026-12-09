@@ -142,11 +142,15 @@ promptgate/
 ├─ frontend/               # Vite + React + TS + Tailwind v4 + shadcn/ui (radix-nova, dark)
 │  └─ src/  pages/ (Home, Playground, Chat, Audit, Policy, Results), components/{layout,scan,chat,audit,policy,results,common,ui},
 │           lib/ (api.ts typed client via VITE_API_URL, types.ts, theme.ts colour tokens, segments.ts), hooks/; theme vars in index.css
-├─ dataset/                # generated (fake) labelled prompts
-├─ eval/results/           # evaluation JSON read by GET /v1/results
+├─ dataset/                # IndicPromptLeak: templates.yaml, generator.py, verify_tool.py, train/val/test.jsonl (fake data only)
+├─ eval/                   # harness: systems.py, metrics.py, ldp_experiment.py, llm.py, run_all.py, requirements-eval.txt
+│  ├─ results/             # evaluation JSON read by GET /v1/results (+ results.md for the paper)
+│  └─ cache/               # LLM reply cache (gitignored)
+├─ pytest.ini              # tests for dataset/ and eval/ (backend tests live in backend/tests)
 ├─ notebooks/
 └─ scripts/
    ├─ setup.ps1            # one-time setup (venv, pip, spaCy model, npm install)
+   ├─ setup-eval.ps1       # optional: eval-only packages (presidio, bert-score, llm-guard ...)
    └─ start.ps1            # opens backend + frontend windows and the browser
 ```
 
@@ -165,6 +169,13 @@ powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 
 # backend tests
 cd backend; .\.venv\Scripts\python.exe -m pytest
+
+# dataset + evaluation tests (from the repo root)
+backend\.venv\Scripts\python.exe -m pytest
+
+# dataset and evaluation (see dataset\README.md and eval\README.md)
+backend\.venv\Scripts\python.exe dataset\generator.py
+backend\.venv\Scripts\python.exe eval\run_all.py --quick
 
 # frontend type-check + build
 cd frontend; npm run build

@@ -2,10 +2,12 @@ import type { ResultFile } from './types'
 
 /** Normalised result sections. Unknown shapes are kept as `raw` so nothing is hidden. */
 export type ResultSection =
-  | { kind: 'baselines'; file: string; title: string; rows: Record<string, unknown>[] }
-  | { kind: 'language'; file: string; title: string; rows: Record<string, unknown>[] }
-  | { kind: 'epsilon_sweep'; file: string; title: string; points: Record<string, unknown>[] }
-  | { kind: 'raw'; file: string; title: string; data: unknown }
+  | { kind: 'baselines'; file: string; title: string; note: string; rows: Record<string, unknown>[] }
+  | { kind: 'ablation'; file: string; title: string; note: string; rows: Record<string, unknown>[] }
+  | { kind: 'per_type'; file: string; title: string; note: string; rows: Record<string, unknown>[] }
+  | { kind: 'language'; file: string; title: string; note: string; rows: Record<string, unknown>[] }
+  | { kind: 'epsilon_sweep'; file: string; title: string; note: string; points: Record<string, unknown>[] }
+  | { kind: 'raw'; file: string; title: string; note: string; data: unknown }
 
 type Obj = Record<string, unknown>
 
@@ -16,19 +18,22 @@ const objArray = (v: unknown): Obj[] | null =>
 function classify(file: string, key: string | null, value: unknown): ResultSection | null {
   const obj = isObj(value) ? value : null
   const title = obj && typeof obj.title === 'string' ? obj.title : ''
+  const note = obj && typeof obj.note === 'string' ? obj.note : ''
   const kind = (obj && typeof obj.kind === 'string' ? obj.kind : key) ?? ''
   const rows = objArray(obj ? (obj.rows ?? obj.points) : value)
   if (!rows) return null
 
   const has = (k: string) => rows.every((r) => k in r)
   if (kind.includes('epsilon') || has('epsilon')) {
-    return { kind: 'epsilon_sweep', file, title, points: rows }
+    return { kind: 'epsilon_sweep', file, title, note, points: rows }
   }
   if (kind.includes('language') || has('english_f1') || has('hinglish_f1')) {
-    return { kind: 'language', file, title, rows }
+    return { kind: 'language', file, title, note, rows }
   }
+  if (kind.includes('ablation')) return { kind: 'ablation', file, title, note, rows }
+  if (kind.includes('per_type')) return { kind: 'per_type', file, title, note, rows }
   if (kind.includes('baseline') || has('f1')) {
-    return { kind: 'baselines', file, title, rows }
+    return { kind: 'baselines', file, title, note, rows }
   }
   return null
 }
@@ -51,7 +56,12 @@ export function normaliseResults(files: ResultFile[]): ResultSection[] {
         continue
       }
     }
-    out.push({ kind: 'raw', file: f.file, title: '', data: f.data })
+    const meta = isObj(f.data) ? f.data : null
+    out.push({
+      kind: 'raw', file: f.file, data: f.data,
+      title: meta && typeof meta.title === 'string' ? meta.title : '',
+      note: meta && typeof meta.note === 'string' ? meta.note : '',
+    })
   }
   return out
 }
