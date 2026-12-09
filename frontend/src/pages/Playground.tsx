@@ -1,0 +1,249 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { toast } from 'sonner'
+import { Clock, Loader2, ScanSearch, Sparkles, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { PageHeader } from '@/components/layout/PageHeader'
+import { Panel } from '@/components/common/Panel'
+import { EmptyState } from '@/components/common/EmptyState'
+import { ActionBadge } from '@/components/scan/ActionBadge'
+import { DetectionsTable } from '@/components/scan/DetectionsTable'
+import { HighlightedText } from '@/components/scan/HighlightedText'
+import { Legend } from '@/components/scan/Legend'
+import { ProtectedText } from '@/components/scan/ProtectedText'
+import { RiskMeter } from '@/components/scan/RiskMeter'
+import { api, isOffline } from '@/lib/api'
+import { EXAMPLES } from '@/lib/examples'
+import { actionMeta, actionOf, ease } from '@/lib/theme'
+import type { ScanResult } from '@/lib/types'
+import { useHealth } from '@/hooks/useHealth'
+import { cn } from '@/lib/utils'
+
+type View = 'split' | 'protected'
+
+export default function Playground() {
+  const [text, setText] = useState(EXAMPLES[0].text)
+  const [result, setResult] = useState<ScanResult | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [view, setView] = useState<View>('split')
+  const [runId, setRunId] = useState(0)
+  const { refresh } = useHealth()
+  const inputRef = useRef<HTMLTextAreaElement>(null)
+
+  const scan = async () => {
+    const value = text.trim()
+    if (!value || loading) return
+    setLoading(true)
+    try {
+      const r = await api.scan(text)
+      setResult(r)
+      setRunId((n) => n + 1)
+    } catch (e) {
+      if (isOffline(e)) {
+        refresh()
+        toast.error('Backend not reachable', { description: 'Start the API, then scan again.' })
+      } else {
+        toast.error('Scan failed', { description: e instanceof Error ? e.message : String(e) })
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const pick = (value: string) => {
+    setText(value)
+    inputRef.current?.focus()
+  }
+
+  const isMac = typeof navigator !== 'undefined' && /Mac/i.test(navigator.platform)
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Playground"
+        title="Scan a prompt"
+        description="See exactly what PromptGate finds, how risky it is, what the policy decides, and the text that would actually leave your machine."
+      />
+
+      <Panel bodyClassName="p-0" className="mb-6">
+        <div className="flex flex-wrap gap-2 border-b border-line px-4 py-3">
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex.id}
+              type="button"
+              onClick={() => pick(ex.text)}
+              className={cn(
+                'rounded-full border px-3 py-1 text-xs transition-colors',
+                text === ex.text
+                  ? 'border-brand/40 bg-brand/10 text-brand'
+                  : 'border-line text-muted-foreground hover:border-white/20 hover:text-foreground',
+              )}
+            >
+              {ex.label}
+            </button>
+          ))}
+        </div>
+        <label htmlFor="prompt" className="sr-only">Prompt to scan</label>
+        <textarea
+          id="prompt"
+          ref={inputRef}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+              e.preventDefault()
+              void scan()
+            }
+          }}
+          spellCheck={false}
+          rows={6}
+          maxLength={50000}
+          placeholder="Paste a prompt, e.g. a message with a phone number, a PAN or an API key…"
+          className="block min-h-40 w-full resize-y bg-transparent px-5 py-4 font-mono text-[13px] leading-6 outline-none placeholder:text-muted-foreground/60 focus-visible:outline-none"
+        />
+        <div className="flex items-center gap-3 border-t border-line px-4 py-3">
+          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{text.length} chars</span>
+          {text && (
+            <Button variant="ghost" size="sm" onClick={() => pick('')} className="text-muted-foreground">
+              <X /> Clear
+            </Button>
+          )}
+          <span className="ml-auto hidden text-[11px] text-muted-foreground sm:inline">
+            <kbd className="rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono">{isMac ? '⌘' : 'Ctrl'}</kbd>
+            {' + '}
+            <kbd className="rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono">Enter</kbd>
+          </span>
+          <Button onClick={() => void scan()} disabled={!text.trim() || loading} className="ml-auto sm:ml-0">
+            {loading ? <Loader2 className="animate-spin" /> : <ScanSearch />}
+            Scan
+          </Button>
+        </div>
+      </Panel>
+
+      <div aria-live="polite" aria-busy={loading}>
+        <AnimatePresence mode="wait" initial={false}>
+          {loading && !result ? (
+            <motion.div key="skeleton" exit={{ opacity: 0 }}>
+              <ResultsSkeleton />
+            </motion.div>
+          ) : result ? (
+            <motion.div
+              key={`result-${runId}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: loading ? 0.6 : 1, y: 0 }}
+              transition={{ duration: 0.2, ease }}
+            >
+              <ScanResults result={result} view={view} setView={setView} />
+            </motion.div>
+          ) : (
+            <motion.div key="empty" exit={{ opacity: 0 }}>
+              <Panel>
+                <EmptyState
+                  icon={Sparkles}
+                  title="Nothing scanned yet"
+                  description="Pick an example above or paste your own text, then press Scan. Results appear here: highlights, risk, the policy decision and the protected text."
+                />
+              </Panel>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </>
+  )
+}
+
+function ScanResults({ result, view, setView }: { result: ScanResult; view: View; setView: (v: View) => void }) {
+  const action = actionOf(result.action)
+  const nothing = result.spans.length === 0
+
+  return (
+    <div className="space-y-6">
+      <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
+        <Panel title="Risk" bodyClassName="pt-6">
+          <RiskMeter score={result.risk_score} level={result.risk_level} />
+          <div className="mt-5 flex items-center justify-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+            <Clock className="size-3" /> scanned in {result.latency_ms.toFixed(1)} ms
+          </div>
+        </Panel>
+
+        <Panel title="Decision">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <ActionBadge action={action} size="lg" className="self-start" />
+            <p className="text-sm text-muted-foreground">{actionMeta[action].blurb}</p>
+          </div>
+          <ul className="mt-5 space-y-2 border-t border-line pt-4">
+            {(result.reasons.length ? result.reasons : ['No sensitive entities detected.']).map((r, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: -4 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.1 + i * 0.05 }}
+                className="flex gap-2.5 text-sm"
+              >
+                <span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground" />
+                <span className="break-words">{r}</span>
+              </motion.li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+
+      <Panel
+        title="Text"
+        description={nothing ? 'No detections, so the text is sent unchanged.' : 'Hover or focus a highlight for details.'}
+        actions={
+          <Tabs value={view} onValueChange={(v) => setView(v as View)}>
+            <TabsList>
+              <TabsTrigger value="split">Side by side</TabsTrigger>
+              <TabsTrigger value="protected">Protected only</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        }
+      >
+        <div className={cn('grid gap-5', view === 'split' && 'md:grid-cols-2')}>
+          {view === 'split' && (
+            <div className="min-w-0">
+              <p className="mb-2 font-mono text-[10.5px] tracking-[0.14em] text-muted-foreground uppercase">Original · stays local</p>
+              <div className="rounded-lg border border-line bg-black/20 p-4">
+                <HighlightedText text={result.original} spans={result.spans} />
+              </div>
+            </div>
+          )}
+          <div className="min-w-0">
+            <p className="mb-2 font-mono text-[10.5px] tracking-[0.14em] text-muted-foreground uppercase">
+              {action === 'BLOCK' ? 'Would be sent · blocked, nothing leaves' : action === 'PRIVATE_ROUTE' ? 'Sent to local model only' : 'Sent to cloud model'}
+            </p>
+            <div className={cn('rounded-lg border bg-black/20 p-4', action === 'BLOCK' ? 'border-act-block/25 opacity-70' : 'border-line')}>
+              <ProtectedText original={result.original} protectedText={result.protected_text} spans={result.spans} />
+            </div>
+          </div>
+        </div>
+        <div className="mt-5 border-t border-line pt-4">
+          <Legend />
+        </div>
+      </Panel>
+
+      <Panel title="Detections" description={`${result.spans.length} span${result.spans.length === 1 ? '' : 's'} found`}>
+        {nothing ? (
+          <p className="text-sm text-muted-foreground">Nothing sensitive was found in this prompt.</p>
+        ) : (
+          <DetectionsTable spans={result.spans} />
+        )}
+      </Panel>
+    </div>
+  )
+}
+
+function ResultsSkeleton() {
+  return (
+    <div className="space-y-6">
+      <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
+        <Skeleton className="h-64 rounded-xl" />
+        <Skeleton className="h-64 rounded-xl" />
+      </div>
+      <Skeleton className="h-48 rounded-xl" />
+    </div>
+  )
+}

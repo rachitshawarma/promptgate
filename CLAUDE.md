@@ -140,7 +140,8 @@ promptgate/
 │  ├─ requirements.txt
 │  └─ pytest.ini
 ├─ frontend/               # Vite + React + TS + Tailwind v4 + shadcn/ui (radix-nova, dark)
-│  └─ src/  (App.tsx, lib/api.ts, lib/utils.ts, components/ui/*)
+│  └─ src/  pages/ (Home, Playground, Chat, Audit, Policy, Results), components/{layout,scan,chat,audit,policy,results,common,ui},
+│           lib/ (api.ts typed client via VITE_API_URL, types.ts, theme.ts colour tokens, segments.ts), hooks/; theme vars in index.css
 ├─ dataset/                # generated (fake) labelled prompts
 ├─ eval/results/           # evaluation JSON read by GET /v1/results
 ├─ notebooks/

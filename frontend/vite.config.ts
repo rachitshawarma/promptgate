@@ -11,6 +11,10 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  build: {
+    // Charts (Recharts) and motion libraries are large; pages are already lazy-loaded.
+    chunkSizeWarningLimit: 700,
+  },
   server: {
     port: 5173,
     strictPort: true,

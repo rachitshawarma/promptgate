@@ -2,12 +2,42 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * PromptGate theme. Every colour used in the app lives here.
+ * Components reference these via Tailwind utilities (bg-surface, text-accent-brand, …)
+ * or via src/lib/theme.ts (charts, inline styles).
+ */
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+    /* PromptGate tokens */
+    --color-surface: var(--pg-surface);
+    --color-surface-2: var(--pg-surface-2);
+    --color-line: var(--pg-line);
+    --color-brand: var(--pg-brand);
+    --color-brand-fg: var(--pg-brand-fg);
+    --color-grp-id: var(--pg-grp-id);
+    --color-grp-secret: var(--pg-grp-secret);
+    --color-grp-name: var(--pg-grp-name);
+    --color-ldp: var(--pg-ldp);
+    --color-act-allow: var(--pg-act-allow);
+    --color-act-sanitize: var(--pg-act-sanitize);
+    --color-act-private: var(--pg-act-private);
+    --color-act-block: var(--pg-act-block);
+    --color-lvl-low: var(--pg-lvl-low);
+    --color-lvl-medium: var(--pg-lvl-medium);
+    --color-lvl-high: var(--pg-lvl-high);
+    --color-lvl-critical: var(--pg-lvl-critical);
+    --color-warn: var(--pg-warn);
+    --color-ok: var(--pg-ok);
+
+    /* shadcn mappings */
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,83 +78,120 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
-
+/* The app is dark-only; :root and .dark share the same palette. */
+:root,
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    color-scheme: dark;
+
+    --pg-bg: #0a0b0d;
+    --pg-surface: #101215;
+    --pg-surface-2: #15181c;
+    --pg-line: rgb(255 255 255 / 0.08);
+    --pg-brand: #2dd4bf;
+    --pg-brand-fg: #04201c;
+
+    --pg-grp-id: #f5b544;
+    --pg-grp-secret: #f2667a;
+    --pg-grp-name: #6cb6ff;
+    --pg-ldp: #a78bfa;
+
+    --pg-act-allow: #a3adbb;
+    --pg-act-sanitize: #2dd4bf;
+    --pg-act-private: #8b93ff;
+    --pg-act-block: #f0524f;
+
+    --pg-lvl-low: #3fcf8e;
+    --pg-lvl-medium: #f5b544;
+    --pg-lvl-high: #f98a4b;
+    --pg-lvl-critical: #f0524f;
+
+    --pg-warn: #f5b544;
+    --pg-ok: #3fcf8e;
+
+    --background: var(--pg-bg);
+    --foreground: #ececef;
+    --card: var(--pg-surface);
+    --card-foreground: #ececef;
+    --popover: #14171b;
+    --popover-foreground: #ececef;
+    --primary: var(--pg-brand);
+    --primary-foreground: var(--pg-brand-fg);
+    --secondary: #1a1d22;
+    --secondary-foreground: #ececef;
+    --muted: #1a1d22;
+    --muted-foreground: #8b919c;
+    --accent: #1c2026;
+    --accent-foreground: #ececef;
+    --destructive: var(--pg-act-block);
+    --border: var(--pg-line);
+    --input: rgb(255 255 255 / 0.1);
+    --ring: var(--pg-brand);
+    --chart-1: var(--pg-brand);
+    --chart-2: var(--pg-grp-name);
+    --chart-3: var(--pg-grp-id);
+    --chart-4: var(--pg-act-private);
+    --chart-5: var(--pg-grp-secret);
+    --radius: 0.625rem;
+    --sidebar: var(--pg-surface);
+    --sidebar-foreground: #ececef;
+    --sidebar-primary: var(--pg-brand);
+    --sidebar-primary-foreground: var(--pg-brand-fg);
+    --sidebar-accent: #1c2026;
+    --sidebar-accent-foreground: #ececef;
+    --sidebar-border: var(--pg-line);
+    --sidebar-ring: var(--pg-brand);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
+  html {
+    @apply font-sans antialiased;
+    background: var(--pg-bg);
+  }
   body {
     @apply bg-background text-foreground;
-    }
-  html {
-    @apply font-sans;
-    }
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--pg-brand) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--pg-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Faint grid that fades toward the edges, plus a whisper of noise. */
+  .pg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .pg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+  }
+  /* Subtle glass card used across pages. */
+  .pg-card {
+    background: color-mix(in oklab, var(--pg-surface) 85%, transparent);
+    border: 1px solid var(--pg-line);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(10px);
+  }
+  .pg-hero-glow {
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--pg-brand) 18%, transparent), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
