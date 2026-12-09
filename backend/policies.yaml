@@ -1,0 +1,26 @@
+# PromptGate policy. Edited via PUT /v1/policy (validated) or by hand.
+# action: ALLOW | SANITIZE | PRIVATE_ROUTE | BLOCK   (strongest wins: BLOCK > PRIVATE_ROUTE > SANITIZE > ALLOW)
+# severity: LOW | MEDIUM | HIGH | CRITICAL
+# epsilon: LDP privacy budget used when a span is perturbed (lower = more noise)
+# min_confidence (optional): the action applies only at/above this confidence; below it -> SANITIZE
+
+global:
+  tau_high: 0.85
+  tau_low: 0.40
+  demo_seed: null
+
+entities:
+  AADHAAR:    { severity: CRITICAL, action: BLOCK,         epsilon: 1.0, min_confidence: 0.85 }
+  API_KEY:    { severity: CRITICAL, action: BLOCK,         epsilon: 1.0 }
+  PASSWORD:   { severity: HIGH,     action: PRIVATE_ROUTE, epsilon: 1.0 }
+  PAN:        { severity: HIGH,     action: SANITIZE,      epsilon: 1.0 }
+  GSTIN:      { severity: MEDIUM,   action: SANITIZE,      epsilon: 1.0 }
+  UPI_ID:     { severity: MEDIUM,   action: SANITIZE,      epsilon: 1.0 }
+  PHONE_IN:   { severity: MEDIUM,   action: SANITIZE,      epsilon: 1.0 }
+  EMAIL:      { severity: MEDIUM,   action: SANITIZE,      epsilon: 1.0 }
+  IP_ADDRESS: { severity: MEDIUM,   action: SANITIZE,      epsilon: 1.0 }
+  PERSON:     { severity: MEDIUM,   action: SANITIZE,      epsilon: 1.0 }
+  ORG:        { severity: LOW,      action: SANITIZE,      epsilon: 1.0 }
+  IFSC:       { severity: LOW,      action: SANITIZE,      epsilon: 1.0 }
+  VEHICLE_IN: { severity: LOW,      action: SANITIZE,      epsilon: 1.0 }
+  LOCATION:   { severity: LOW,      action: ALLOW,         epsilon: 1.0 }

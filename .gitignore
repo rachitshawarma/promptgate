@@ -1,0 +1,24 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+
+# Secrets & local data
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+
+# OS / IDE
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

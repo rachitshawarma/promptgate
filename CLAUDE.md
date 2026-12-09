@@ -1,0 +1,171 @@
+# PromptGate — project guide for Claude
+
+College project (VIT Pune, CSE-AI, team of 4). The user is a beginner on **Windows**: set things up so they just work, and explain any command the user has to run themselves.
+
+## Working rules for every session
+- **Commit with git yourself at the end of every task**, with a clear message.
+- Never ask the user to paste API keys or secrets into chat. Secrets go in `backend/.env`, which is gitignored. Open it for the user with `notepad backend\.env`.
+- Always call the venv's Python directly as `backend\.venv\Scripts\python.exe`. Never rely on `Activate.ps1`, because PowerShell's execution policy often blocks it.
+- npm quirk on this machine: the user's global npm config sets `allow-scripts`, which breaks `npx shadcn ...`. shadcn is installed locally, so run it as `frontend\node_modules\.bin\shadcn.cmd add <component>`.
+- Do not implement features before they are asked for. Build one prompt or step at a time.
+
+---
+
+## Product
+PromptGate is a privacy middleware that sits between users and cloud LLMs. Every prompt is scanned before it leaves the machine. PromptGate:
+- detects Indian identifiers, technical secrets and names, including in Hinglish (romanised Hindi mixed with English)
+- scores the risk
+- applies a YAML policy (ALLOW / SANITIZE / PRIVATE_ROUTE / BLOCK)
+- protects the prompt with typed redaction or confidence-gated selective LDP
+- routes it to a cloud or local LLM
+- restores placeholders in the reply
+- logs metadata only
+
+## Entity types (14)
+**Indian identifiers** (regex plus validation):
+- **AADHAAR**: 12 digits, optionally grouped 4-4-4 with spaces or hyphens. The first digit is 2-9 and the Verhoeff checksum must pass.
+- **PAN**: `[A-Z]{5}[0-9]{4}[A-Z]`. The 4th letter is one of {P,C,H,F,A,T,B,L,J,G}.
+- **GSTIN**: a 2-digit state code (01-38), then a PAN, then 1 alphanumeric character, then `Z`, then 1 check character. Validate it with the official GSTIN check-character algorithm.
+- **UPI_ID**: `handle@psp`, where psp comes from a configurable list (okaxis, oksbi, okhdfcbank, okicici, ybl, ibl, axl, paytm, upi, apl).
+- **IFSC**: `[A-Z]{4}0[A-Z0-9]{6}`.
+- **PHONE_IN**: an optional +91 / 91 / 0, then 10 digits starting with 6-9. Spaces and hyphens are allowed.
+- **VEHICLE_IN**: a state code (from a list of valid codes), then 1-2 digits, then 1-3 letters, then 4 digits. Spaces and hyphens are optional.
+
+**Technical secrets:**
+- **API_KEY**: known prefixes (`sk-`, `sk-ant-`, `AKIA`, `AIza`, `ghp_`, `gho_`, `xox[bp]-`, Bearer tokens), plus generic `key=value` pairs whose Shannon entropy is ≥ 3.5.
+- **PASSWORD**: `password`/`passwd`/`pwd`/`pass` followed by `:` or `=`, AND natural phrasings in English and Hinglish ("my password is X", "mera password X hai", "pwd X").
+- **EMAIL**, **IP_ADDRESS** (IPv4 with an octet range check, and IPv6).
+
+**Named entities:** PERSON, ORG, LOCATION. For now these use spaCy `en_core_web_sm` plus an Indian name gazetteer (`backend/data/gazetteer/`). A fine-tuned MuRIL model will be added later behind the same interface.
+
+## Confidence
+- Every detection has a confidence between 0 and 1.
+- A rule match that passes validation gets **0.97**.
+- A value in the correct format that fails validation (e.g. 12 digits failing Verhoeff) gets **0.55**. It is kept, not dropped.
+- Context words nearby (aadhaar, aadhar, pan card, upi, password, mera number, phone) add **+0.10**.
+- Words like example, sample, dummy, test or xxxx subtract **0.30**.
+- Clamp the result to [0,1].
+- NER confidence comes from the model. Matches found only in the gazetteer get **0.60**.
+
+## Risk
+Severity weights: LOW 0.20, MEDIUM 0.50, HIGH 0.80, CRITICAL 1.00.
+
+Default severities:
+
+| Severity | Entity types |
+|---|---|
+| CRITICAL | AADHAAR, API_KEY |
+| HIGH | PASSWORD, PAN |
+| MEDIUM | GSTIN, UPI_ID, PHONE_IN, EMAIL, IP_ADDRESS, PERSON |
+| LOW | ORG, IFSC, VEHICLE_IN, LOCATION |
+
+`risk_score = 1 - Π(1 - weight_i * confidence_i)`
+
+Bands: < 0.50 LOW, < 0.75 MEDIUM, < 0.90 HIGH, otherwise CRITICAL.
+
+## Policy (`backend/policies.yaml`)
+- Each entity type has a severity, an action and an epsilon.
+- Default actions:
+  - AADHAAR (when confidence ≥ 0.85): BLOCK
+  - API_KEY: BLOCK
+  - PASSWORD: PRIVATE_ROUTE
+  - LOCATION: ALLOW
+  - everything else: SANITIZE
+- The strongest action wins: **BLOCK > PRIVATE_ROUTE > SANITIZE > ALLOW**.
+- Global settings: `tau_high: 0.85`, `tau_low: 0.40`, `demo_seed: null`.
+
+## Protection (only when the action is SANITIZE)
+A confidence gate runs on each span:
+- **API_KEY / PASSWORD**: never LDP. Always typed redaction.
+- **confidence ≥ tau_high**: typed redaction with numbered placeholders such as `[PERSON_1]` or `[PAN_1]`. The same value gets the same placeholder within one request.
+- **tau_low ≤ confidence < tau_high**: character-level LDP on that span only (k-ary randomized response).
+  - Keep each character with probability p = e^ε / (e^ε + k − 1). Otherwise replace it with a uniformly random *different* character from the span's alphabet: digits k=10, letters k=26 (case kept), alphanumeric k=62.
+  - Spaces and punctuation are kept.
+  - Use `secrets.SystemRandom`. If `demo_seed` is set, use `random.Random(demo_seed)` so demos are repeatable.
+- **confidence < tau_low**: leave the span unchanged.
+
+Each span reports its treatment: `redacted` | `perturbed` | `kept`.
+
+After the LLM replies, swap the placeholders back to their original values. Perturbed spans are not restored. When the text sent to the LLM contains perturbed spans, add a short system note: *some words contain deliberate character noise; read them from context.*
+
+## Routing
+- **ALLOW / SANITIZE** go to the cloud: Gemini via LiteLLM if `GEMINI_API_KEY` is set, otherwise a realistic mock reply.
+- **PRIVATE_ROUTE** goes to local Ollama (`OLLAMA_MODEL`, default `qwen2.5:3b`) if it is reachable, otherwise a mock reply.
+- **BLOCK**: nothing is sent. Return the reason.
+- Every reply says which route and model was really used (`gemini` | `ollama` | `mock`).
+- `PROMPTGATE_DEMO_MODE=true` forces the mock everywhere.
+
+## API (FastAPI, JSON, CORS for http://localhost:5173)
+- `GET /health` returns the status of the NER model, Gemini, Ollama and demo mode. *(Implemented.)*
+- `POST /v1/scan {text}` returns `{original, protected_text, spans:[{start,end,type,text,confidence,severity,source,treatment}], risk_score, risk_level, action, reasons, latency_ms}`.
+- `POST /v1/chat {messages:[...]}` returns the scan result plus `{sent_text, route, model, reply, restored_reply}`.
+- `GET /v1/audit?limit=100`
+- `GET /v1/stats` returns counts by action, entity type and risk level, the average latency, and counts over time.
+- `GET /v1/policy` and `PUT /v1/policy` (validated, then saved to `policies.yaml`).
+- `GET /v1/results` reads `eval/results/*.json` if any exist.
+
+## Audit (SQLite, `backend/promptgate.db`)
+- Store: id, timestamp, risk_score, risk_level, action, entity counts by type, treatment counts, epsilon used, route, model, prompt_length, latency_ms.
+- **NEVER store prompt text, detected values or replies.**
+
+## Rules
+- No paid services. Everything must run on a normal Windows laptop.
+- The API must never crash. If spaCy, Gemini or Ollama is missing, degrade gracefully and report it in `/health`.
+- Load models once at startup (FastAPI lifespan), never inside a request.
+- Python 3.11, type hints everywhere, a pytest test for every module, small focused files.
+- Never put real personal data anywhere. Tests and demos use generated fake values. Aadhaar, PAN and GSTIN values in tests must be generated so that their checksums are valid.
+- Frontend: React + Vite + TypeScript + Tailwind CSS + shadcn/ui + Framer Motion + Recharts + Lucide icons, dark theme. The full UI is built later in its own step.
+
+---
+
+## Folder layout
+```
+promptgate/
+├─ CLAUDE.md
+├─ .env.example            # template; the real one is backend/.env (gitignored)
+├─ backend/
+│  ├─ app/
+│  │  ├─ main.py           # FastAPI app, lifespan (loads spaCy once), /health
+│  │  ├─ config.py         # env settings (GEMINI_API_KEY, OLLAMA_MODEL, PROMPTGATE_DEMO_MODE)
+│  │  ├─ detection.py      # (stub) regex + validators + NER
+│  │  ├─ risk.py           # (stub) risk scoring
+│  │  ├─ policy.py         # (stub) policies.yaml load/validate/resolve
+│  │  ├─ protect.py        # (stub) redaction + selective LDP + restore
+│  │  ├─ router.py         # (stub) gemini / ollama / mock
+│  │  └─ audit.py          # (stub) SQLite metadata log
+│  ├─ tests/               # pytest
+│  ├─ data/gazetteer/      # Indian name lists
+│  ├─ policies.yaml
+│  ├─ requirements.txt
+│  └─ pytest.ini
+├─ frontend/               # Vite + React + TS + Tailwind v4 + shadcn/ui (radix-nova, dark)
+│  └─ src/  (App.tsx, lib/api.ts, lib/utils.ts, components/ui/*)
+├─ dataset/                # generated (fake) labelled prompts
+├─ eval/results/           # evaluation JSON read by GET /v1/results
+├─ notebooks/
+└─ scripts/
+   ├─ setup.ps1            # one-time setup (venv, pip, spaCy model, npm install)
+   └─ start.ps1            # opens backend + frontend windows and the browser
+```
+
+As modules grow, split them into packages (e.g. `app/detection/aadhaar.py`, `app/detection/verhoeff.py`) instead of writing long files.
+
+## How to run (Windows, PowerShell, from the repo root)
+```powershell
+# one-time setup (fresh clone)
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+
+# add the Gemini key (optional; without it the cloud route uses the mock)
+notepad backend\.env
+
+# start everything (two windows + browser)
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+
+# backend tests
+cd backend; .\.venv\Scripts\python.exe -m pytest
+
+# frontend type-check + build
+cd frontend; npm run build
+```
+- Backend: http://localhost:8000 (API docs at `/docs`)
+- Frontend: http://localhost:5173
