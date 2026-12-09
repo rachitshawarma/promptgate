@@ -201,3 +201,17 @@ def test_notebook_uses_the_same_word_regex_as_the_backend() -> None:
     cells = json.loads(nb_path.read_text(encoding="utf-8"))["cells"]
     code = "".join("".join(c["source"]) for c in cells if c["cell_type"] == "code")
     assert f'WORD_RE = re.compile(r"{WORD_RE.pattern}")' in code
+
+
+def test_notebook_rescales_murils_tiny_final_layernorm() -> None:
+    # google/muril-base-cased's last LayerNorm has weights ~0.015 (other layers ~0.45); without rescaling
+    # it the classifier barely trains and predicts "O" everywhere (all-zero val scores).
+    from app.config import BACKEND_DIR
+
+    nb_path = BACKEND_DIR.parent / "notebooks" / "muril_ner_finetune.ipynb"
+    cells = json.loads(nb_path.read_text(encoding="utf-8"))["cells"]
+    code = "".join("".join(c["source"]) for c in cells if c["cell_type"] == "code")
+    train_at = code.index("trainer.train()")
+    assert -1 < code.index("final_ln.weight.mul_(ln_scale)") < train_at
+    assert "final_ln.bias.mul_(ln_scale)" in code
+    assert "predicts only 'O'" in code  # the Step 8 sanity check
