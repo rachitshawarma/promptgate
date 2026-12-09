@@ -4,6 +4,7 @@ College project (VIT Pune, CSE-AI, team of 4). The user is a beginner on **Windo
 
 ## Working rules for every session
 - **Commit with git yourself at the end of every task**, with a clear message.
+- **Do all testing and verification yourself** (pytest, start servers and hit endpoints, `npm run build`, dev-server checks). Never hand the user a "please run X to check" step. When a task is done, tell the user you are ready for the next prompt.
 - Never ask the user to paste API keys or secrets into chat. Secrets go in `backend/.env`, which is gitignored. Open it for the user with `notepad backend\.env`.
 - Always call the venv's Python directly as `backend\.venv\Scripts\python.exe`. Never rely on `Activate.ps1`, because PowerShell's execution policy often blocks it.
 - npm quirk on this machine: the user's global npm config sets `allow-scripts`, which breaks `npx shadcn ...`. shadcn is installed locally, so run it as `frontend\node_modules\.bin\shadcn.cmd add <component>`.
