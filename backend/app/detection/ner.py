@@ -1,8 +1,10 @@
 """NER behind a swappable interface.
 
-`NERBackend` is the interface; `SpacyNER` is the current implementation
-(en_core_web_sm + the Indian-name gazetteer). A fine-tuned MuRIL model can later
-be added as another subclass and selected with `set_backend(...)`.
+`NERBackend` is the interface. Implementations:
+  * `SpacyNER`  (this file): en_core_web_sm + the Indian-name gazetteer
+  * `MurilNER`  (ner_muril.py): fine-tuned MuRIL + the gazetteer
+Both return model spans (source "ner") together with gazetteer spans (source "gazetteer");
+merge.py combines the two when they agree.
 """
 
 from __future__ import annotations
@@ -21,6 +23,10 @@ class NERBackend(ABC):
     """Interface: PERSON / ORG / LOCATION detection on (normalised) text."""
 
     name: str = "base"
+    model: str = ""  # what /health shows as the model in use
+    # merge.py: bonus when this backend and the gazetteer flag the same entity, and whose bounds win
+    agreement_bonus: float = 0.10
+    prefer_model_bounds: bool = False
 
     @property
     @abstractmethod
@@ -46,6 +52,7 @@ class SpacyNER(NERBackend):
 
     def __init__(self, model_name: str | None = None, lazy: bool = True) -> None:
         self.model_name = model_name or get_settings().spacy_model
+        self.model = self.model_name
         self._nlp: Any | None = None
         self._error: str | None = None
         self._tried = False
@@ -108,6 +115,6 @@ def get_backend() -> NERBackend:
 
 
 def set_backend(backend: NERBackend | None) -> None:
-    """Swap the NER implementation (e.g. a MuRIL backend later)."""
+    """Swap the NER implementation (main.py picks spaCy or MuRIL at startup)."""
     global _backend
     _backend = backend

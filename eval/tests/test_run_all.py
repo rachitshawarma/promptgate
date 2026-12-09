@@ -60,3 +60,14 @@ def test_quick_sample_is_seeded() -> None:
     a, _ = ra.load_test(True, None)
     b, _ = ra.load_test(True, None)
     assert len(a) == 50 and [r["id"] for r in a] == [r["id"] for r in b]
+
+
+def test_ner_comparison_table_only_when_muril_ran() -> None:
+    meta = {"note": "n", "status": "PRELIMINARY", "generated_at": "now", "mode": "quick", "n_prompts": 4,
+            "n_negative": 1, "n_gold_spans": 3, "dataset_seed": 42}
+    spacy = {"pg_full": {"info": sy.SystemInfo("pg_full", "PromptGate (full)", "", "both", "spacy"), "summary": _summary()}}
+    assert "Table 2b" not in ra.results_md(spacy, meta, None, {})
+    both = {**spacy, "pg_full_muril": {"info": sy.SystemInfo("pg_full_muril", "PromptGate (full, MuRIL)", "", "both", "muril"),
+                                       "summary": _summary()}}
+    md = ra.results_md(both, meta, None, {})
+    assert "Table 2b" in md and "| PromptGate (full, MuRIL) | muril |" in md

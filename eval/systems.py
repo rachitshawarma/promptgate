@@ -3,6 +3,10 @@
 Every system turns a prompt into a `Prediction`: the spans it flags, the text that would be
 sent to the cloud LLM, and the latency. `get_systems()` returns the adapters that could be set up;
 the rest are reported as skipped with the reason (e.g. llm-guard not installable on Windows).
+
+`ner_backend` ("spacy" | "muril") picks the NER behind the PromptGate systems, so results compare
+spaCy+gazetteer against MuRIL+gazetteer. MuRIL systems are skipped when backend/models/muril-ner
+is missing.
 """
 
 from __future__ import annotations
@@ -24,7 +28,8 @@ sys.path.insert(0, str(ROOT.parent / "backend"))
 from app.detection import detect, indian_ids, secrets  # noqa: E402
 from app.detection.context import adjust_confidence  # noqa: E402
 from app.detection.merge import merge_spans  # noqa: E402
-from app.detection.ner import _LABELS, SpacyNER, get_backend  # noqa: E402
+from app.detection.ner import _LABELS, NERBackend, SpacyNER  # noqa: E402
+from app.detection.ner_muril import MurilNER  # noqa: E402
 from app.detection.normalise import normalise  # noqa: E402
 from app.detection.types import Span  # noqa: E402
 from app.policy import Policy, PolicyStore, resolve  # noqa: E402
@@ -32,6 +37,25 @@ from app.protect import apply_gate  # noqa: E402
 from app.config import BACKEND_DIR  # noqa: E402
 
 EVAL_SEED = 1234
+NER_BACKENDS = ("spacy", "muril")
+MURIL_DIR = BACKEND_DIR / "models" / "muril-ner"
+_ner_cache: dict[str, NERBackend] = {}
+
+
+def ner_for(name: str) -> NERBackend:
+    """One shared instance per NER backend, loaded on first use."""
+    if name not in NER_BACKENDS:
+        raise ValueError(f"unknown ner_backend {name!r}; expected one of {NER_BACKENDS}")
+    if name not in _ner_cache:
+        _ner_cache[name] = SpacyNER(lazy=False) if name == "spacy" else MurilNER(MURIL_DIR, lazy=False)
+    return _ner_cache[name]
+
+
+def _ner_skip_reason(name: str) -> str | None:
+    backend = ner_for(name)
+    if backend.available:
+        return None
+    return ("spaCy model unavailable" if name == "spacy" else "MuRIL model unavailable") + f": {backend.error}"
 
 
 @dataclass
@@ -49,6 +73,7 @@ class SystemInfo:
     name: str
     description: str
     group: str  # "baseline" | "ablation" | "both"
+    ner_backend: str | None = None  # "spacy" | "muril" for PromptGate systems that use NER
 
 
 class System(ABC):
@@ -93,7 +118,7 @@ def _policy() -> Policy:
 
 def _spacy_only(text: str) -> list[Span]:
     """spaCy entities without the Indian-name gazetteer (for the 'regex + validation + spaCy' ablation)."""
-    backend = get_backend()
+    backend = ner_for("spacy")
     if not isinstance(backend, SpacyNER) or not backend.available:
         return []
     from app.detection.severity import severity_for
@@ -108,8 +133,9 @@ def _spacy_only(text: str) -> list[Span]:
     return spans
 
 
-def custom_detect(text: str, *, rules: bool, ner: str | None, validated_only: bool, tau_low: float, tau_high: float) -> list[Span]:
-    """Rebuild of detect() with parts switched off. ner: None | 'full' | 'spacy'."""
+def custom_detect(text: str, *, rules: bool, ner: str | None, validated_only: bool, tau_low: float, tau_high: float,
+                  ner_backend: str = "spacy") -> list[Span]:
+    """Rebuild of detect() with parts switched off. ner: None | 'full' (backend + gazetteer) | 'spacy'."""
     norm = normalise(text)
     cands: list[Span] = []
     if rules:
@@ -120,14 +146,15 @@ def custom_detect(text: str, *, rules: bool, ner: str | None, validated_only: bo
                     if not s.validated or s.confidence < tau_high:
                         continue
                 cands.append(s)
+    backend = ner_for(ner_backend) if ner == "full" else ner_for("spacy")
     if ner == "full":
-        cands.extend(get_backend().detect(norm.text))
+        cands.extend(backend.detect(norm.text))
     elif ner == "spacy":
         cands.extend(_spacy_only(norm.text))
     if ner:
         cands = [s for s in cands if s.source == "rule" or s.confidence >= tau_low]
     out = []
-    for s in merge_spans(cands):
+    for s in merge_spans(cands, agreement_bonus=backend.agreement_bonus, prefer_model_bounds=backend.prefer_model_bounds):
         start, end = norm.to_original(s.start, s.end)
         out.append(replace(s, start=start, end=end, text=text[start:end]))
     return out
@@ -138,9 +165,11 @@ class PromptGateSystem(System):
     """The real pipeline: detect -> policy -> gate. `uncertain` picks the treatment of the
     uncertain band (tau_low <= confidence < tau_high): 'ldp' (full), 'redact' or 'keep'."""
 
-    def __init__(self, key: str, name: str, uncertain: str, group: str) -> None:
-        self.info = SystemInfo(key, name, f"PromptGate, uncertain spans: {uncertain}", group)
+    def __init__(self, key: str, name: str, uncertain: str, group: str, ner_backend: str = "spacy") -> None:
+        label = "spaCy + gazetteer" if ner_backend == "spacy" else "MuRIL + gazetteer"
+        self.info = SystemInfo(key, name, f"PromptGate ({label} NER), uncertain spans: {uncertain}", group, ner_backend)
         self.uncertain = uncertain
+        self.ner_backend = ner_backend
         self.policy = _policy()
         g = self.policy.global_
         if uncertain == "redact":  # no uncertain band: everything >= tau_low is redacted
@@ -151,11 +180,11 @@ class PromptGateSystem(System):
             self.policy.global_.tau_low = g.tau_high
 
     def setup(self) -> str | None:
-        return None if get_backend().available else f"spaCy model unavailable: {get_backend().error}"
+        return _ner_skip_reason(self.ner_backend)
 
     def run(self, text: str, key: str) -> Prediction:
         t0 = time.perf_counter()
-        spans = detect(text).spans
+        spans = detect(text, ner=ner_for(self.ner_backend)).spans
         decision = resolve(self.policy, spans)
         rng = random.Random(zlib.crc32(f"{EVAL_SEED}-{key}".encode()))
         gate = apply_gate(text, spans, decision.span_actions, decision.action, self.policy, rng)
@@ -169,15 +198,17 @@ class PromptGateSystem(System):
 class PartsSystem(System):
     """Detection-only ablations (no policy): flagged spans are redacted with typed placeholders."""
 
-    def __init__(self, key: str, name: str, description: str, *, rules: bool, ner: str | None, validated_only: bool) -> None:
-        self.info = SystemInfo(key, name, description, "ablation")
-        self.kw = {"rules": rules, "ner": ner, "validated_only": validated_only}
+    def __init__(self, key: str, name: str, description: str, *, rules: bool, ner: str | None, validated_only: bool,
+                 ner_backend: str = "spacy") -> None:
+        backend = (ner_backend if ner == "full" else "spacy") if ner else None
+        self.info = SystemInfo(key, name, description, "ablation", backend)
+        self.kw: dict[str, Any] = {"rules": rules, "ner": ner, "validated_only": validated_only, "ner_backend": backend or "spacy"}
         g = _policy().global_
         self.kw.update(tau_low=g.tau_low, tau_high=g.tau_high)
 
     def setup(self) -> str | None:
-        if self.kw["ner"] and not get_backend().available:
-            return f"spaCy model unavailable: {get_backend().error}"
+        if self.kw["ner"]:
+            return _ner_skip_reason(self.kw["ner_backend"])
         return None
 
     def run(self, text: str, key: str) -> Prediction:
@@ -325,6 +356,7 @@ class LLMGuardSystem(System):
 def all_systems() -> list[System]:
     return [
         PromptGateSystem("pg_full", "PromptGate (full)", "ldp", "both"),
+        PromptGateSystem("pg_full_muril", "PromptGate (full, MuRIL)", "ldp", "both", ner_backend="muril"),
         PresidioSystem(with_regex=False),
         PresidioSystem(with_regex=True),
         LLMGuardSystem(),
@@ -334,6 +366,8 @@ def all_systems() -> list[System]:
                     rules=True, ner=None, validated_only=True),
         PartsSystem("abl_ner_only", "NER only (spaCy + gazetteer)", "No rules; spaCy NER plus Indian-name gazetteer",
                     rules=False, ner="full", validated_only=False),
+        PartsSystem("abl_ner_only_muril", "NER only (MuRIL + gazetteer)", "No rules; fine-tuned MuRIL NER plus Indian-name gazetteer",
+                    rules=False, ner="full", validated_only=False, ner_backend="muril"),
         PartsSystem("abl_regex_val_spacy", "Regex + validation + spaCy only", "Validated rules plus spaCy NER, no gazetteer",
                     rules=True, ner="spacy", validated_only=True),
         PromptGateSystem("pg_redact_uncertain", "PromptGate: uncertain redacted", "redact", "ablation"),
@@ -341,12 +375,17 @@ def all_systems() -> list[System]:
     ]
 
 
-def get_systems(only: list[str] | None = None) -> tuple[list[System], dict[str, str]]:
-    """Set up every system; returns (ready systems, {key: skip reason})."""
+def get_systems(only: list[str] | None = None, ner_backend: str = "both") -> tuple[list[System], dict[str, str]]:
+    """Set up every system; returns (ready systems, {key: skip reason}).
+
+    ner_backend: "both" (default) | "spacy" | "muril" keeps only PromptGate systems with that NER
+    (systems without NER, like the baselines, are always kept)."""
     ready: list[System] = []
     skipped: dict[str, str] = {}
     for system in all_systems():
         if only and system.info.key not in only:
+            continue
+        if ner_backend != "both" and system.info.ner_backend not in {None, ner_backend}:
             continue
         reason = system.setup()
         if reason:

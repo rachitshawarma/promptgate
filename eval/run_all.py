@@ -63,8 +63,9 @@ def evaluate_system(system: systems_mod.System, rows: list[dict[str, Any]], log:
     return records
 
 
-def evaluate_all(rows: list[dict[str, Any]], only: list[str] | None, log: Any = print) -> tuple[dict[str, dict[str, Any]], dict[str, str], dict[str, Any]]:
-    ready, skipped = systems_mod.get_systems(only)
+def evaluate_all(rows: list[dict[str, Any]], only: list[str] | None, log: Any = print,
+                 ner_backend: str = "both") -> tuple[dict[str, dict[str, Any]], dict[str, str], dict[str, Any]]:
+    ready, skipped = systems_mod.get_systems(only, ner_backend)
     out: dict[str, dict[str, Any]] = {}
     pg_actions: dict[str, int] = {}
     for system in ready:
@@ -160,8 +161,10 @@ def results_md(results: dict[str, dict[str, Any]], meta: dict[str, Any], ldp: di
           "so it counts as leaked for PromptGate). *FPR (neg.)* = share of negative prompts with at least one flagged span.", ""]
     L += ["## Table 2 · Ablations", ""]
     table(abl, main_cols)
-    L += ["The three PromptGate rows detect identically; they differ in how the uncertain band (0.40 ≤ confidence < 0.85) is treated, "
-          "which shows up in the leak rate (redact < selective LDP < unchanged).", ""]
+    L += ["The three spaCy-based PromptGate rows (full / uncertain redacted / uncertain unchanged) detect identically; they differ "
+          "in how the uncertain band (0.40 ≤ confidence < 0.85) is treated, which shows up in the leak rate "
+          "(redact < selective LDP < unchanged).", ""]
+    ner_table(L, results, table)
     L += ["## Table 3 · English vs Hinglish (exact-match F1; partial in brackets)", ""]
     lang_rows = [{"system": r["info"].name,
                   "en": f"{r['summary']['language']['en_exact_f1']:.3f} ({r['summary']['language']['en_partial_f1']:.3f})",
@@ -219,6 +222,27 @@ def results_md(results: dict[str, dict[str, Any]], meta: dict[str, Any], ldp: di
     return "\n".join(L)
 
 
+NER_PAIRS = [("pg_full", "pg_full_muril"), ("abl_ner_only", "abl_ner_only_muril")]
+NER_TYPES = ("PERSON", "ORG", "LOCATION")
+
+
+def ner_table(L: list[str], results: dict[str, dict[str, Any]], table: Any) -> None:
+    """spaCy+gazetteer vs MuRIL+gazetteer, only when at least one MuRIL system ran."""
+    pairs = [(a, b) for a, b in NER_PAIRS if a in results and b in results]
+    if not pairs:
+        return
+    rows = []
+    for key in [k for pair in pairs for k in pair]:
+        r = results[key]
+        per = r["summary"]["exact"]["per_type"]
+        rows.append({"system": r["info"].name, "ner": r["info"].ner_backend,
+                     **{t: per.get(t, {}).get("f1", 0.0) for t in NER_TYPES},
+                     "f1": r["summary"]["exact"]["overall"]["f1"],
+                     "en": r["summary"]["language"]["en_exact_f1"], "hi": r["summary"]["language"]["hi_exact_f1"]})
+    L += ["## Table 2b · NER backend: spaCy + gazetteer vs MuRIL + gazetteer (exact-match F1)", ""]
+    table(rows, [("ner", "NER"), *[(t, t) for t in NER_TYPES], ("f1", "All types"), ("en", "English"), ("hi", "Hinglish")])
+
+
 # ------------------------------------------------------------------------------ main
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -227,6 +251,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--ldp-limit", type=int, default=None, help="prompts in the LDP experiment (default 200; 20 with --quick)")
     ap.add_argument("--epsilons", type=float, nargs="+", default=None)
     ap.add_argument("--systems", nargs="+", default=None, help="only these system keys")
+    ap.add_argument("--ner-backend", choices=["both", "spacy", "muril"], default="both",
+                    help="NER behind the PromptGate systems: compare both (default), or only one. "
+                         "MuRIL systems are skipped when backend/models/muril-ner is missing")
     ap.add_argument("--skip-ldp", action="store_true", help="detection metrics only")
     ap.add_argument("--no-ollama", action="store_true", help="skip the local-model LDP comparison")
     ap.add_argument("--delay", type=float, default=4.5, help="seconds between uncached Gemini calls")
@@ -238,7 +265,7 @@ def main(argv: list[str] | None = None) -> None:
     t0 = time.perf_counter()
     rows, verified = load_test(args.quick, args.limit)
     print(f"Evaluating {len(rows)} test prompts ({'hand-verified' if verified else 'NOT yet hand-verified'})")
-    results, skipped, extra = evaluate_all(rows, args.systems)
+    results, skipped, extra = evaluate_all(rows, args.systems, ner_backend=args.ner_backend)
 
     ldp: dict[str, Any] | None = None
     if not args.skip_ldp:
@@ -256,7 +283,8 @@ def main(argv: list[str] | None = None) -> None:
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "n_prompts": len(rows), "n_negative": sum(r["negative"] for r in rows),
         "n_gold_spans": sum(len(r["spans"]) for r in rows), "dataset_seed": 42,
-        "systems": [r["info"].name for r in results.values()], "skipped": {**skipped, **(ldp or {}).get("skipped", {})},
+        "systems": [r["info"].name for r in results.values()], "ner_backend_flag": args.ner_backend,
+        "ner_backends": {r["info"].name: r["info"].ner_backend for r in results.values() if r["info"].ner_backend}, "skipped": {**skipped, **(ldp or {}).get("skipped", {})},
         "promptgate_actions": extra["pg_actions"], "runtime_s": round(time.perf_counter() - t0),
     }
     files = build_files(results, meta, ldp)
@@ -268,7 +296,8 @@ def main(argv: list[str] | None = None) -> None:
     detail = args.out / "detail"
     detail.mkdir(exist_ok=True)
     (detail / "all_systems.json").write_text(json.dumps(
-        {k: {"name": v["info"].name, "description": v["info"].description, **v["summary"]} for k, v in results.items()},
+        {k: {"name": v["info"].name, "description": v["info"].description, "ner_backend": v["info"].ner_backend,
+             **v["summary"]} for k, v in results.items()},
         indent=2), encoding="utf-8")
     md = results_md(results, meta, ldp, skipped)
     (args.out / "results.md").write_text(md, encoding="utf-8")

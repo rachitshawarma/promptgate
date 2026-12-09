@@ -55,7 +55,11 @@ def detect(text: str, *, ner: NERBackend | None = None, use_ner: bool = True) ->
     timing["ner"] = _ms(t)
 
     t = time.perf_counter()
-    merged = merge_spans(candidates)
+    merged = merge_spans(
+        candidates,
+        agreement_bonus=backend.agreement_bonus if backend else 0.0,
+        prefer_model_bounds=backend.prefer_model_bounds if backend else False,
+    )
     timing["merge"] = _ms(t)
 
     spans: list[Span] = []

@@ -82,3 +82,38 @@ def test_registry_reports_skips_instead_of_crashing() -> None:
     assert "pg_full" in keys
     assert ("llm_guard" in keys) != ("llm_guard" in skipped)
     assert set(sy.__dict__) >= {"get_systems", "all_systems"}
+
+
+# ------------------------------------------------------------------------------ ner_backend flag
+def test_ner_backend_flag_is_recorded_on_systems() -> None:
+    by_key = {s.info.key: s.info for s in sy.all_systems()}
+    assert by_key["pg_full"].ner_backend == "spacy"
+    assert by_key["pg_full_muril"].ner_backend == "muril"
+    assert by_key["abl_ner_only"].ner_backend == "spacy"
+    assert by_key["abl_ner_only_muril"].ner_backend == "muril"
+    assert by_key["abl_regex_val"].ner_backend is None  # no NER at all
+    assert by_key["presidio_default"].ner_backend is None
+
+
+def test_muril_systems_skip_cleanly_without_model(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    monkeypatch.setattr(sy, "MURIL_DIR", tmp_path / "missing")
+    monkeypatch.setattr(sy, "_ner_cache", {})
+    ready, skipped = sy.get_systems(["pg_full", "pg_full_muril", "abl_ner_only_muril"])
+    assert [s.info.key for s in ready] == ["pg_full"]
+    assert set(skipped) == {"pg_full_muril", "abl_ner_only_muril"}
+    assert "MuRIL" in skipped["pg_full_muril"]
+
+
+def test_ner_backend_filter_keeps_systems_without_ner() -> None:
+    ready, skipped = sy.get_systems(["pg_full", "pg_full_muril", "abl_regex_val"], ner_backend="spacy")
+    assert {s.info.key for s in ready} | set(skipped) == {"pg_full", "abl_regex_val"}
+    with pytest.raises(ValueError):
+        sy.ner_for("bert")
+
+
+@pytest.mark.skipif(sy.ner_for("muril").available is False, reason="backend/models/muril-ner not installed")
+def test_muril_system_runs_when_model_installed() -> None:
+    s = sy.PromptGateSystem("pg_full_muril", "m", "ldp", "both", ner_backend="muril")
+    assert s.setup() is None
+    pred = s.run("my aadhaar number is 234123412346, ask Priyanka Menon", "t")
+    assert pred.action == "BLOCK"

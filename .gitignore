@@ -25,3 +25,6 @@ Thumbs.db
 
 # Evaluation caches (LLM replies; regenerable)
 eval/cache/
+
+# Fine-tuned MuRIL NER model (~0.5 GB, made in Colab; install with scripts\install-muril.ps1)
+backend/models/

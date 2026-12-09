@@ -37,7 +37,10 @@ PromptGate is a privacy middleware that sits between users and cloud LLMs. Every
 - **PASSWORD**: `password`/`passwd`/`pwd`/`pass` followed by `:` or `=`, AND natural phrasings in English and Hinglish ("my password is X", "mera password X hai", "pwd X").
 - **EMAIL**, **IP_ADDRESS** (IPv4 with an octet range check, and IPv6).
 
-**Named entities:** PERSON, ORG, LOCATION. For now these use spaCy `en_core_web_sm` plus an Indian name gazetteer (`backend/data/gazetteer/`). A fine-tuned MuRIL model will be added later behind the same interface.
+**Named entities:** PERSON, ORG, LOCATION, behind the `NERBackend` interface (`app/detection/ner.py`), always combined with an Indian name/place gazetteer (`backend/data/gazetteer/`):
+- **MuRIL + gazetteer** (`ner_muril.py`): `google/muril-base-cased` fine-tuned in Colab (`notebooks/muril_ner_finetune.ipynb`), temperature-calibrated, loaded once on CPU from `backend/models/muril-ner/` (gitignored; install with `scripts\install-muril.ps1`). Used automatically when that folder exists.
+- **spaCy + gazetteer** (`en_core_web_sm`): the fallback when the folder is missing or fails to load. `PROMPTGATE_NER=auto|spacy|muril` overrides; `/health` reports the active backend under `ner.backend`.
+- `merge.py`: the model and the gazetteer agreeing on a span raises confidence (+0.10 for spaCy, +0.05 for calibrated MuRIL, capped at 0.95).
 
 ## Confidence
 - Every detection has a confidence between 0 and 1.
@@ -46,7 +49,7 @@ PromptGate is a privacy middleware that sits between users and cloud LLMs. Every
 - Context words nearby (aadhaar, aadhar, pan card, upi, password, mera number, phone) add **+0.10**.
 - Words like example, sample, dummy, test or xxxx subtract **0.30**.
 - Clamp the result to [0,1].
-- NER confidence comes from the model. Matches found only in the gazetteer get **0.60**.
+- NER confidence comes from the model (MuRIL: softmax(logits / T), averaged over the entity's words). Matches found only in the gazetteer get **0.60**.
 
 ## Risk
 Severity weights: LOW 0.20, MEDIUM 0.50, HIGH 0.80, CRITICAL 1.00.
@@ -136,6 +139,7 @@ promptgate/
 │  │  └─ audit.py          # (stub) SQLite metadata log
 │  ├─ tests/               # pytest
 │  ├─ data/gazetteer/      # Indian name lists
+│  ├─ models/muril-ner/    # fine-tuned MuRIL (gitignored; made by the Colab notebook)
 │  ├─ policies.yaml
 │  ├─ requirements.txt
 │  └─ pytest.ini
@@ -147,10 +151,11 @@ promptgate/
 │  ├─ results/             # evaluation JSON read by GET /v1/results (+ results.md for the paper)
 │  └─ cache/               # LLM reply cache (gitignored)
 ├─ pytest.ini              # tests for dataset/ and eval/ (backend tests live in backend/tests)
-├─ notebooks/
+├─ notebooks/             # muril_ner_finetune.ipynb (Google Colab, free T4 GPU)
 └─ scripts/
    ├─ setup.ps1            # one-time setup (venv, pip, spaCy model, npm install)
    ├─ setup-eval.ps1       # optional: eval-only packages (presidio, bert-score, llm-guard ...)
+   ├─ install-muril.ps1    # unzips Downloads\muril-ner.zip to backend\models\muril-ner and checks it loads
    └─ start.ps1            # opens backend + frontend windows and the browser
 ```
 
@@ -176,6 +181,10 @@ backend\.venv\Scripts\python.exe -m pytest
 # dataset and evaluation (see dataset\README.md and eval\README.md)
 backend\.venv\Scripts\python.exe dataset\generator.py
 backend\.venv\Scripts\python.exe eval\run_all.py --quick
+backend\.venv\Scripts\python.exe eval\run_all.py --quick --ner-backend both   # spaCy vs MuRIL (both is the default)
+
+# install the MuRIL model downloaded from Colab (Downloads\muril-ner.zip)
+powershell -ExecutionPolicy Bypass -File scripts\install-muril.ps1
 
 # frontend type-check + build
 cd frontend; npm run build

@@ -16,17 +16,38 @@ from app import router as llm_router
 from app.audit import AuditLog
 from app.config import Settings, get_settings
 from app.detection.ner import NERBackend, SpacyNER, set_backend
+from app.detection.ner_muril import MurilNER, resolve_model_dir
 from app.pipeline import run_scan
 from app.policy import Policy, PolicyStore
 from app.protect import restore
 from app.schemas import ChatRequest, ChatResponse, ScanRequest, ScanResponse
 
 
-def load_ner(model_name: str) -> NERBackend:
-    """Load the NER backend once. A missing spaCy/model degrades to gazetteer-only."""
-    backend = SpacyNER(model_name, lazy=False)
+def load_ner(settings: Settings) -> tuple[NERBackend, dict[str, Any]]:
+    """Load the NER backend once, at startup.
+
+    PROMPTGATE_NER=auto (default): fine-tuned MuRIL if backend/models/muril-ner exists and loads,
+    otherwise spaCy + gazetteer. A missing spaCy model degrades further to gazetteer-only.
+    Returns (backend, MuRIL status for /health).
+    """
+    choice = settings.ner_backend if settings.ner_backend in {"auto", "spacy", "muril"} else "auto"
+    muril_status: dict[str, Any] = {
+        "folder": str(settings.muril_dir),
+        "found": resolve_model_dir(settings.muril_dir) is not None,
+        "loaded": False, "temperature": None, "error": None,
+    }
+    backend: NERBackend | None = None
+    if choice != "spacy":
+        if muril_status["found"] or choice == "muril":
+            muril = MurilNER(settings.muril_dir, lazy=False)
+            muril_status.update(loaded=muril.available, error=muril.error,
+                                temperature=muril.temperature if muril.available else None)
+            if muril.available:
+                backend = muril
+    if backend is None:
+        backend = SpacyNER(settings.spacy_model, lazy=False)
     set_backend(backend)
-    return backend
+    return backend, muril_status
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -35,7 +56,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.settings = cfg
-        app.state.ner = load_ner(cfg.spacy_model)
+        app.state.ner, app.state.muril_status = load_ner(cfg)
         app.state.policy_store = PolicyStore(cfg.policies_path)
         app.state.audit = AuditLog(cfg.db_path)
         if cfg.gemini_api_key and not cfg.demo_mode:
@@ -76,7 +97,11 @@ def _add_routes(app: FastAPI) -> None:
         store: PolicyStore = request.app.state.policy_store
         return {
             "status": "ok",
-            "ner": {"loaded": ner.available, "model": settings.spacy_model, "error": ner.error},
+            "ner": {
+                "backend": ner.name,  # "muril+gazetteer" | "spacy+gazetteer"
+                "loaded": ner.available, "model": ner.model, "error": ner.error,
+                "muril": request.app.state.muril_status,
+            },
             "gemini": {"configured": bool(settings.gemini_api_key), "model": settings.gemini_model},
             "ollama": {"reachable": await ollama_reachable(settings), "model": settings.ollama_model},
             "demo_mode": settings.demo_mode,

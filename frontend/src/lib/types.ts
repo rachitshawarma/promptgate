@@ -18,7 +18,13 @@ export const SEVERITIES: Severity[] = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']
 
 export interface Health {
   status: string
-  ner: { loaded: boolean; model: string; error: string | null }
+  ner: {
+    backend: string // "muril+gazetteer" | "spacy+gazetteer"
+    loaded: boolean
+    model: string
+    error: string | null
+    muril: { folder: string; found: boolean; loaded: boolean; temperature: number | null; error: string | null }
+  }
   gemini: { configured: boolean; model: string }
   ollama: { reachable: boolean; model: string }
   demo_mode: boolean

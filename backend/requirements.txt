@@ -7,3 +7,7 @@ httpx>=0.27
 spacy>=3.7,<4
 litellm>=1.50
 pytest>=8.0
+# Fine-tuned MuRIL NER (backend/models/muril-ner, see notebooks/muril_ner_finetune.ipynb).
+# Optional at runtime: without the model folder (or these packages) the API falls back to spaCy.
+torch>=2.2
+transformers>=4.51,<5

@@ -28,6 +28,8 @@ class Settings:
     ollama_url: str
     demo_mode: bool
     spacy_model: str
+    ner_backend: str  # "auto" (MuRIL if backend/models/muril-ner exists, else spaCy) | "spacy" | "muril"
+    muril_dir: Path
     policies_path: Path
     db_path: Path
     results_dir: Path
@@ -42,6 +44,8 @@ def get_settings() -> Settings:
         ollama_url=os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/"),
         demo_mode=_bool(os.getenv("PROMPTGATE_DEMO_MODE")),
         spacy_model="en_core_web_sm",
+        ner_backend=(os.getenv("PROMPTGATE_NER", "auto").strip().lower() or "auto"),
+        muril_dir=BACKEND_DIR / "models" / "muril-ner",
         policies_path=BACKEND_DIR / "policies.yaml",
         db_path=BACKEND_DIR / "promptgate.db",
         results_dir=BACKEND_DIR.parent / "eval" / "results",
