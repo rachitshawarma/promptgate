@@ -1,57 +1,67 @@
 {
   "kind": "language",
   "title": "exact-match F1 by language",
-  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
+  "note": "Preliminary numbers: test set is NOT yet hand-verified.",
   "rows": [
     {
       "system": "PromptGate (full)",
-      "english_f1": 0.8293,
-      "hinglish_f1": 0.7521
+      "english_f1": 0.7925,
+      "hinglish_f1": 0.8086
+    },
+    {
+      "system": "PromptGate (full, MuRIL)",
+      "english_f1": 0.9726,
+      "hinglish_f1": 0.9754
     },
     {
       "system": "Presidio (default)",
-      "english_f1": 0.5,
-      "hinglish_f1": 0.3311
+      "english_f1": 0.5185,
+      "hinglish_f1": 0.3097
     },
     {
       "system": "Presidio + Indian regex (no validation)",
-      "english_f1": 0.7179,
-      "hinglish_f1": 0.4177
+      "english_f1": 0.6858,
+      "hinglish_f1": 0.4348
     },
     {
       "system": "LLM Guard (Anonymize)",
-      "english_f1": 0.4138,
-      "hinglish_f1": 0.3902
+      "english_f1": 0.4286,
+      "hinglish_f1": 0.3433
     },
     {
       "system": "Regex only (no validation)",
-      "english_f1": 0.75,
-      "hinglish_f1": 0.6739
+      "english_f1": 0.6856,
+      "hinglish_f1": 0.6832
     },
     {
       "system": "Regex + validation",
-      "english_f1": 0.7619,
-      "hinglish_f1": 0.6813
+      "english_f1": 0.6841,
+      "hinglish_f1": 0.6808
     },
     {
       "system": "NER only (spaCy + gazetteer)",
-      "english_f1": 0.3448,
-      "hinglish_f1": 0.3095
+      "english_f1": 0.3434,
+      "hinglish_f1": 0.3405
+    },
+    {
+      "system": "NER only (MuRIL + gazetteer)",
+      "english_f1": 0.6045,
+      "hinglish_f1": 0.6062
     },
     {
       "system": "Regex + validation + spaCy only",
-      "english_f1": 0.8148,
-      "hinglish_f1": 0.713
+      "english_f1": 0.7177,
+      "hinglish_f1": 0.696
     },
     {
       "system": "PromptGate: uncertain redacted",
-      "english_f1": 0.8293,
-      "hinglish_f1": 0.7521
+      "english_f1": 0.7925,
+      "hinglish_f1": 0.8086
     },
     {
       "system": "PromptGate: uncertain unchanged",
-      "english_f1": 0.8293,
-      "hinglish_f1": 0.7521
+      "english_f1": 0.7925,
+      "hinglish_f1": 0.8086
     }
   ]
 }

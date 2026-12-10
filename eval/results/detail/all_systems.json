@@ -1,320 +1,617 @@
 {
   "pg_full": {
     "name": "PromptGate (full)",
-    "description": "PromptGate, uncertain spans: ldp",
+    "description": "PromptGate (spaCy + gazetteer NER), uncertain spans: ldp",
+    "ner_backend": "spacy",
     "exact": {
       "overall": {
-        "precision": 0.7647,
-        "recall": 0.8041,
-        "f1": 0.7839,
-        "tp": 78,
-        "fp": 24,
-        "fn": 19,
-        "macro_f1": 0.8519
+        "precision": 0.7932,
+        "recall": 0.8077,
+        "f1": 0.8004,
+        "tp": 794,
+        "fp": 207,
+        "fn": 189,
+        "macro_f1": 0.8641
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9423,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.8667,
+          "recall": 0.8125,
+          "f1": 0.8387,
+          "tp": 26,
+          "fp": 4,
+          "fn": 6,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6933,
+          "recall": 0.5778,
+          "f1": 0.6303,
+          "tp": 52,
+          "fp": 23,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.3889,
-          "recall": 0.6364,
-          "f1": 0.4828,
-          "tp": 7,
-          "fp": 11,
-          "fn": 4,
-          "support": 11
+          "precision": 0.4027,
+          "recall": 0.5769,
+          "f1": 0.4743,
+          "tp": 60,
+          "fp": 89,
+          "fn": 44,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
-          "precision": 0.5,
-          "recall": 0.4,
-          "f1": 0.4444,
-          "tp": 2,
-          "fp": 2,
-          "fn": 3,
-          "support": 5
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "tp": 24,
+          "fp": 6,
+          "fn": 15,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.6087,
-          "recall": 0.6667,
-          "f1": 0.6364,
-          "tp": 14,
-          "fp": 9,
-          "fn": 7,
-          "support": 21
+          "precision": 0.6798,
+          "recall": 0.6568,
+          "f1": 0.6681,
+          "tp": 155,
+          "fp": 73,
+          "fn": 81,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.8235,
-        "recall": 0.866,
-        "f1": 0.8442,
-        "tp": 84,
-        "fp": 18,
-        "fn": 13,
-        "macro_f1": 0.8983
+        "precision": 0.8332,
+        "recall": 0.8484,
+        "f1": 0.8407,
+        "tp": 834,
+        "fp": 167,
+        "fn": 149,
+        "macro_f1": 0.8944
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9423,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.9333,
+          "recall": 0.875,
+          "f1": 0.9032,
+          "tp": 28,
+          "fp": 2,
+          "fn": 4,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6933,
+          "recall": 0.5778,
+          "f1": 0.6303,
+          "tp": 52,
+          "fp": 23,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.4444,
-          "recall": 0.7273,
-          "f1": 0.5517,
-          "tp": 8,
-          "fp": 10,
-          "fn": 3,
-          "support": 11
+          "precision": 0.4899,
+          "recall": 0.7019,
+          "f1": 0.5771,
+          "tp": 73,
+          "fp": 76,
+          "fn": 31,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 1.0,
-          "recall": 0.8,
-          "f1": 0.8889,
-          "tp": 4,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "tp": 30,
           "fp": 0,
-          "fn": 1,
-          "support": 5
+          "fn": 9,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.7391,
-          "recall": 0.8095,
-          "f1": 0.7727,
-          "tp": 17,
-          "fp": 6,
-          "fn": 4,
-          "support": 21
+          "precision": 0.7632,
+          "recall": 0.7373,
+          "f1": 0.75,
+          "tp": 174,
+          "fp": 54,
+          "fn": 62,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.8293,
-      "hi_exact_f1": 0.7521,
-      "en_partial_f1": 0.8293,
-      "hi_partial_f1": 0.8547
+      "en_exact_f1": 0.7925,
+      "hi_exact_f1": 0.8086,
+      "en_partial_f1": 0.8241,
+      "hi_partial_f1": 0.858
     },
-    "leak_rate": 0.0722,
-    "prompt_leak_rate": 0.175,
-    "fpr_negative": 0.1,
-    "fp_spans_per_negative": 0.1,
-    "latency_median_ms": 16.3,
-    "latency_p95_ms": 19.13
+    "leak_rate": 0.1251,
+    "prompt_leak_rate": 0.27,
+    "fpr_negative": 0.2,
+    "fp_spans_per_negative": 0.24,
+    "latency_median_ms": 38.92,
+    "latency_p95_ms": 62.23
+  },
+  "pg_full_muril": {
+    "name": "PromptGate (full, MuRIL)",
+    "description": "PromptGate (MuRIL + gazetteer NER), uncertain spans: ldp",
+    "ner_backend": "muril",
+    "exact": {
+      "overall": {
+        "precision": 0.9765,
+        "recall": 0.9715,
+        "f1": 0.974,
+        "tp": 955,
+        "fp": 23,
+        "fn": 28,
+        "macro_f1": 0.951
+      },
+      "per_type": {
+        "AADHAAR": {
+          "precision": 0.9423,
+          "recall": 1.0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
+          "fn": 0,
+          "support": 49
+        },
+        "API_KEY": {
+          "precision": 0.8667,
+          "recall": 0.8125,
+          "f1": 0.8387,
+          "tp": 26,
+          "fp": 4,
+          "fn": 6,
+          "support": 32
+        },
+        "EMAIL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 93,
+          "fp": 0,
+          "fn": 0,
+          "support": 93
+        },
+        "GSTIN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 43,
+          "fp": 0,
+          "fn": 0,
+          "support": 43
+        },
+        "IFSC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 37,
+          "fp": 0,
+          "fn": 0,
+          "support": 37
+        },
+        "IP_ADDRESS": {
+          "precision": 0.7805,
+          "recall": 1.0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
+          "fn": 0,
+          "support": 32
+        },
+        "LOCATION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "support": 90
+        },
+        "ORG": {
+          "precision": 0.9904,
+          "recall": 0.9904,
+          "f1": 0.9904,
+          "tp": 103,
+          "fp": 1,
+          "fn": 1,
+          "support": 104
+        },
+        "PAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 57,
+          "fp": 0,
+          "fn": 0,
+          "support": 57
+        },
+        "PASSWORD": {
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "tp": 24,
+          "fp": 6,
+          "fn": 15,
+          "support": 39
+        },
+        "PERSON": {
+          "precision": 1.0,
+          "recall": 0.9958,
+          "f1": 0.9979,
+          "tp": 235,
+          "fp": 0,
+          "fn": 1,
+          "support": 236
+        },
+        "PHONE_IN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 82,
+          "fp": 0,
+          "fn": 0,
+          "support": 82
+        },
+        "UPI_ID": {
+          "precision": 1.0,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
+          "fp": 0,
+          "fn": 5,
+          "support": 47
+        },
+        "VEHICLE_IN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 42,
+          "fp": 0,
+          "fn": 0,
+          "support": 42
+        }
+      }
+    },
+    "partial": {
+      "overall": {
+        "precision": 0.9857,
+        "recall": 0.9807,
+        "f1": 0.9832,
+        "tp": 964,
+        "fp": 14,
+        "fn": 19,
+        "macro_f1": 0.9687
+      },
+      "per_type": {
+        "AADHAAR": {
+          "precision": 0.9423,
+          "recall": 1.0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
+          "fn": 0,
+          "support": 49
+        },
+        "API_KEY": {
+          "precision": 0.9333,
+          "recall": 0.875,
+          "f1": 0.9032,
+          "tp": 28,
+          "fp": 2,
+          "fn": 4,
+          "support": 32
+        },
+        "EMAIL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 93,
+          "fp": 0,
+          "fn": 0,
+          "support": 93
+        },
+        "GSTIN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 43,
+          "fp": 0,
+          "fn": 0,
+          "support": 43
+        },
+        "IFSC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 37,
+          "fp": 0,
+          "fn": 0,
+          "support": 37
+        },
+        "IP_ADDRESS": {
+          "precision": 0.7805,
+          "recall": 1.0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
+          "fn": 0,
+          "support": 32
+        },
+        "LOCATION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "support": 90
+        },
+        "ORG": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 104,
+          "fp": 0,
+          "fn": 0,
+          "support": 104
+        },
+        "PAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 57,
+          "fp": 0,
+          "fn": 0,
+          "support": 57
+        },
+        "PASSWORD": {
+          "precision": 1.0,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "tp": 30,
+          "fp": 0,
+          "fn": 9,
+          "support": 39
+        },
+        "PERSON": {
+          "precision": 1.0,
+          "recall": 0.9958,
+          "f1": 0.9979,
+          "tp": 235,
+          "fp": 0,
+          "fn": 1,
+          "support": 236
+        },
+        "PHONE_IN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 82,
+          "fp": 0,
+          "fn": 0,
+          "support": 82
+        },
+        "UPI_ID": {
+          "precision": 1.0,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
+          "fp": 0,
+          "fn": 5,
+          "support": 47
+        },
+        "VEHICLE_IN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 42,
+          "fp": 0,
+          "fn": 0,
+          "support": 42
+        }
+      }
+    },
+    "language": {
+      "en_exact_f1": 0.9726,
+      "hi_exact_f1": 0.9754,
+      "en_partial_f1": 0.9807,
+      "hi_partial_f1": 0.9857
+    },
+    "leak_rate": 0.1109,
+    "prompt_leak_rate": 0.27,
+    "fpr_negative": 0.14,
+    "fp_spans_per_negative": 0.14,
+    "latency_median_ms": 188.01,
+    "latency_p95_ms": 467.72
   },
   "presidio_default": {
     "name": "Presidio (default)",
     "description": "Presidio analyzer with default recognizers",
+    "ner_backend": null,
     "exact": {
       "overall": {
-        "precision": 0.3385,
-        "recall": 0.4536,
-        "f1": 0.3877,
-        "tp": 44,
-        "fp": 86,
-        "fn": 53,
-        "macro_f1": 0.3146
+        "precision": 0.356,
+        "recall": 0.4415,
+        "f1": 0.3942,
+        "tp": 434,
+        "fp": 785,
+        "fn": 549,
+        "macro_f1": 0.3352
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
-          "tp": 0,
+          "precision": 1.0,
+          "recall": 0.3061,
+          "f1": 0.4687,
+          "tp": 15,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 34,
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -322,17 +619,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 0.0,
@@ -340,8 +637,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 43,
+          "support": 43
         },
         "IFSC": {
           "precision": 0.0,
@@ -349,26 +646,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 37,
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.0714,
-          "recall": 0.1429,
-          "f1": 0.0952,
-          "tp": 1,
-          "fp": 13,
-          "fn": 6,
-          "support": 7
+          "precision": 0.125,
+          "recall": 0.2111,
+          "f1": 0.157,
+          "tp": 19,
+          "fp": 133,
+          "fn": 71,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -376,17 +673,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
-          "precision": 0.3333,
+          "precision": 0.3081,
           "recall": 1.0,
-          "f1": 0.5,
-          "tp": 7,
-          "fp": 14,
+          "f1": 0.4711,
+          "tp": 57,
+          "fp": 128,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -394,26 +691,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.1719,
-          "recall": 0.5238,
-          "f1": 0.2588,
-          "tp": 11,
-          "fp": 53,
-          "fn": 10,
-          "support": 21
+          "precision": 0.1963,
+          "recall": 0.5,
+          "f1": 0.282,
+          "tp": 118,
+          "fp": 483,
+          "fn": 118,
+          "support": 236
         },
         "PHONE_IN": {
-          "precision": 0.6,
+          "precision": 0.7193,
           "recall": 1.0,
-          "f1": 0.75,
-          "tp": 9,
-          "fp": 6,
+          "f1": 0.8367,
+          "tp": 82,
+          "fp": 32,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 0.0,
@@ -421,39 +718,39 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 47,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
-          "recall": 0.6667,
-          "f1": 0.8,
-          "tp": 2,
+          "recall": 0.4286,
+          "f1": 0.6,
+          "tp": 18,
           "fp": 0,
-          "fn": 1,
-          "support": 3
+          "fn": 24,
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.3615,
-        "recall": 0.4845,
-        "f1": 0.4141,
-        "tp": 47,
-        "fp": 83,
-        "fn": 50,
-        "macro_f1": 0.3196
+        "precision": 0.3847,
+        "recall": 0.4771,
+        "f1": 0.426,
+        "tp": 469,
+        "fp": 750,
+        "fn": 514,
+        "macro_f1": 0.3415
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
-          "tp": 0,
+          "precision": 1.0,
+          "recall": 0.3061,
+          "f1": 0.4687,
+          "tp": 15,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 34,
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -461,17 +758,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 0.0,
@@ -479,8 +776,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 43,
+          "support": 43
         },
         "IFSC": {
           "precision": 0.0,
@@ -488,26 +785,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 37,
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.0714,
-          "recall": 0.1429,
-          "f1": 0.0952,
-          "tp": 1,
-          "fp": 13,
-          "fn": 6,
-          "support": 7
+          "precision": 0.1316,
+          "recall": 0.2222,
+          "f1": 0.1653,
+          "tp": 20,
+          "fp": 132,
+          "fn": 70,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -515,17 +812,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
-          "precision": 0.3333,
+          "precision": 0.3081,
           "recall": 1.0,
-          "f1": 0.5,
-          "tp": 7,
-          "fp": 14,
+          "f1": 0.4711,
+          "tp": 57,
+          "fp": 128,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -533,26 +830,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.2188,
-          "recall": 0.6667,
-          "f1": 0.3294,
-          "tp": 14,
-          "fp": 50,
-          "fn": 7,
-          "support": 21
+          "precision": 0.2529,
+          "recall": 0.6441,
+          "f1": 0.3632,
+          "tp": 152,
+          "fp": 449,
+          "fn": 84,
+          "support": 236
         },
         "PHONE_IN": {
-          "precision": 0.6,
+          "precision": 0.7193,
           "recall": 1.0,
-          "f1": 0.75,
-          "tp": 9,
-          "fp": 6,
+          "f1": 0.8367,
+          "tp": 82,
+          "fp": 32,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 0.0,
@@ -560,55 +857,56 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 47,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
-          "recall": 0.6667,
-          "f1": 0.8,
-          "tp": 2,
+          "recall": 0.4286,
+          "f1": 0.6,
+          "tp": 18,
           "fp": 0,
-          "fn": 1,
-          "support": 3
+          "fn": 24,
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.5,
-      "hi_exact_f1": 0.3311,
-      "en_partial_f1": 0.5,
-      "hi_partial_f1": 0.3709
+      "en_exact_f1": 0.5185,
+      "hi_exact_f1": 0.3097,
+      "en_partial_f1": 0.5297,
+      "hi_partial_f1": 0.3555
     },
-    "leak_rate": 0.3711,
-    "prompt_leak_rate": 0.65,
-    "fpr_negative": 0.9,
-    "fp_spans_per_negative": 2.1,
-    "latency_median_ms": 18.66,
-    "latency_p95_ms": 27.0
+    "leak_rate": 0.3927,
+    "prompt_leak_rate": 0.705,
+    "fpr_negative": 0.62,
+    "fp_spans_per_negative": 1.3,
+    "latency_median_ms": 28.2,
+    "latency_p95_ms": 56.62
   },
   "presidio_regex": {
     "name": "Presidio + Indian regex (no validation)",
     "description": "Presidio analyzer plus our Indian-identifier regexes without checksum validation",
+    "ner_backend": null,
     "exact": {
       "overall": {
-        "precision": 0.4388,
-        "recall": 0.6289,
-        "f1": 0.5169,
-        "tp": 61,
-        "fp": 78,
-        "fn": 36,
-        "macro_f1": 0.5975
+        "precision": 0.4727,
+        "recall": 0.6246,
+        "f1": 0.5381,
+        "tp": 614,
+        "fp": 685,
+        "fn": 369,
+        "macro_f1": 0.6161
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 0.375,
+          "precision": 0.6447,
           "recall": 1.0,
-          "f1": 0.5455,
-          "tp": 3,
-          "fp": 5,
+          "f1": 0.784,
+          "tp": 49,
+          "fp": 27,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -616,53 +914,53 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.0714,
-          "recall": 0.1429,
-          "f1": 0.0952,
-          "tp": 1,
-          "fp": 13,
-          "fn": 6,
-          "support": 7
+          "precision": 0.1293,
+          "recall": 0.2111,
+          "f1": 0.1603,
+          "tp": 19,
+          "fp": 128,
+          "fn": 71,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -670,17 +968,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
-          "precision": 0.5,
+          "precision": 0.5135,
           "recall": 1.0,
-          "f1": 0.6667,
-          "tp": 7,
-          "fp": 7,
+          "f1": 0.6786,
+          "tp": 57,
+          "fp": 54,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -688,66 +986,66 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.1864,
-          "recall": 0.5238,
-          "f1": 0.275,
-          "tp": 11,
-          "fp": 48,
-          "fn": 10,
-          "support": 21
+          "precision": 0.2092,
+          "recall": 0.5,
+          "f1": 0.295,
+          "tp": 118,
+          "fp": 446,
+          "fn": 118,
+          "support": 236
         },
         "PHONE_IN": {
-          "precision": 0.6429,
+          "precision": 0.7961,
           "recall": 1.0,
-          "f1": 0.7826,
-          "tp": 9,
-          "fp": 5,
+          "f1": 0.8865,
+          "tp": 82,
+          "fp": 21,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.4604,
-        "recall": 0.6598,
-        "f1": 0.5424,
-        "tp": 64,
-        "fp": 75,
-        "fn": 33,
-        "macro_f1": 0.6029
+        "precision": 0.4988,
+        "recall": 0.6592,
+        "f1": 0.5679,
+        "tp": 648,
+        "fp": 651,
+        "fn": 335,
+        "macro_f1": 0.6226
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 0.375,
+          "precision": 0.6447,
           "recall": 1.0,
-          "f1": 0.5455,
-          "tp": 3,
-          "fp": 5,
+          "f1": 0.784,
+          "tp": 49,
+          "fp": 27,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -755,53 +1053,53 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.0714,
-          "recall": 0.1429,
-          "f1": 0.0952,
-          "tp": 1,
-          "fp": 13,
-          "fn": 6,
-          "support": 7
+          "precision": 0.1361,
+          "recall": 0.2222,
+          "f1": 0.1688,
+          "tp": 20,
+          "fp": 127,
+          "fn": 70,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -809,17 +1107,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
-          "precision": 0.5,
+          "precision": 0.5135,
           "recall": 1.0,
-          "f1": 0.6667,
-          "tp": 7,
-          "fp": 7,
+          "f1": 0.6786,
+          "tp": 57,
+          "fp": 54,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -827,72 +1125,73 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.2373,
-          "recall": 0.6667,
-          "f1": 0.35,
-          "tp": 14,
-          "fp": 45,
-          "fn": 7,
-          "support": 21
+          "precision": 0.2677,
+          "recall": 0.6398,
+          "f1": 0.3775,
+          "tp": 151,
+          "fp": 413,
+          "fn": 85,
+          "support": 236
         },
         "PHONE_IN": {
-          "precision": 0.6429,
+          "precision": 0.7961,
           "recall": 1.0,
-          "f1": 0.7826,
-          "tp": 9,
-          "fp": 5,
+          "f1": 0.8865,
+          "tp": 82,
+          "fp": 21,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.7179,
-      "hi_exact_f1": 0.4177,
-      "en_partial_f1": 0.7179,
-      "hi_partial_f1": 0.4557
+      "en_exact_f1": 0.6858,
+      "hi_exact_f1": 0.4348,
+      "en_partial_f1": 0.6965,
+      "hi_partial_f1": 0.478
     },
-    "leak_rate": 0.2474,
-    "prompt_leak_rate": 0.5,
-    "fpr_negative": 0.9,
-    "fp_spans_per_negative": 2.1,
-    "latency_median_ms": 18.33,
-    "latency_p95_ms": 20.98
+    "leak_rate": 0.2655,
+    "prompt_leak_rate": 0.51,
+    "fpr_negative": 0.65,
+    "fp_spans_per_negative": 1.35,
+    "latency_median_ms": 39.7,
+    "latency_p95_ms": 69.35
   },
   "llm_guard": {
     "name": "LLM Guard (Anonymize)",
     "description": "llm-guard Anonymize input scanner",
+    "ner_backend": null,
     "exact": {
       "overall": {
-        "precision": 0.6512,
-        "recall": 0.2887,
-        "f1": 0.4,
-        "tp": 28,
-        "fp": 15,
-        "fn": 69,
-        "macro_f1": 0.223
+        "precision": 0.6349,
+        "recall": 0.2777,
+        "f1": 0.3864,
+        "tp": 273,
+        "fp": 157,
+        "fn": 710,
+        "macro_f1": 0.2187
       },
       "per_type": {
         "AADHAAR": {
@@ -901,8 +1200,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 49,
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -910,17 +1209,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
+        },
+        "CREDIT_CARD_RE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "support": 0
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 0.0,
@@ -928,8 +1236,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 43,
+          "support": 43
         },
         "IFSC": {
           "precision": 0.0,
@@ -937,17 +1245,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 37,
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
           "precision": 0.0,
@@ -955,8 +1263,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 90,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -964,8 +1272,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
           "precision": 0.0,
@@ -973,8 +1281,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 57,
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -982,26 +1290,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.3636,
-          "recall": 0.381,
-          "f1": 0.3721,
-          "tp": 8,
-          "fp": 14,
-          "fn": 13,
-          "support": 21
+          "precision": 0.3915,
+          "recall": 0.3898,
+          "f1": 0.3907,
+          "tp": 92,
+          "fp": 143,
+          "fn": 144,
+          "support": 236
         },
         "PHONE_IN": {
-          "precision": 0.8571,
-          "recall": 0.6667,
-          "f1": 0.75,
-          "tp": 6,
-          "fp": 1,
-          "fn": 3,
-          "support": 9
+          "precision": 0.9492,
+          "recall": 0.6829,
+          "f1": 0.7943,
+          "tp": 56,
+          "fp": 3,
+          "fn": 26,
+          "support": 82
         },
         "UPI_ID": {
           "precision": 0.0,
@@ -1009,8 +1317,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 47,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 0.0,
@@ -1018,20 +1326,20 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 42,
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.8372,
-        "recall": 0.3711,
-        "f1": 0.5143,
-        "tp": 36,
-        "fp": 7,
-        "fn": 61,
-        "macro_f1": 0.2496
+        "precision": 0.8605,
+        "recall": 0.3764,
+        "f1": 0.5237,
+        "tp": 370,
+        "fp": 60,
+        "fn": 613,
+        "macro_f1": 0.2481
       },
       "per_type": {
         "AADHAAR": {
@@ -1040,8 +1348,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 49,
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -1049,17 +1357,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
+        },
+        "CREDIT_CARD_RE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "support": 0
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 0.0,
@@ -1067,8 +1384,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 43,
+          "support": 43
         },
         "IFSC": {
           "precision": 0.0,
@@ -1076,17 +1393,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 37,
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
           "precision": 0.0,
@@ -1094,8 +1411,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 90,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -1103,8 +1420,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
           "precision": 0.0,
@@ -1112,8 +1429,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 57,
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -1121,26 +1438,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.7273,
-          "recall": 0.7619,
-          "f1": 0.7442,
-          "tp": 16,
-          "fp": 6,
-          "fn": 5,
-          "support": 21
+          "precision": 0.8043,
+          "recall": 0.8008,
+          "f1": 0.8025,
+          "tp": 189,
+          "fp": 46,
+          "fn": 47,
+          "support": 236
         },
         "PHONE_IN": {
-          "precision": 0.8571,
-          "recall": 0.6667,
-          "f1": 0.75,
-          "tp": 6,
-          "fp": 1,
-          "fn": 3,
-          "support": 9
+          "precision": 0.9492,
+          "recall": 0.6829,
+          "f1": 0.7943,
+          "tp": 56,
+          "fp": 3,
+          "fn": 26,
+          "support": 82
         },
         "UPI_ID": {
           "precision": 0.0,
@@ -1148,8 +1465,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 47,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 0.0,
@@ -1157,91 +1474,92 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 42,
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.4138,
-      "hi_exact_f1": 0.3902,
-      "en_partial_f1": 0.5172,
-      "hi_partial_f1": 0.5122
+      "en_exact_f1": 0.4286,
+      "hi_exact_f1": 0.3433,
+      "en_partial_f1": 0.5462,
+      "hi_partial_f1": 0.5007
     },
-    "leak_rate": 0.6186,
-    "prompt_leak_rate": 0.9,
-    "fpr_negative": 0.1,
-    "fp_spans_per_negative": 0.1,
-    "latency_median_ms": 163.48,
-    "latency_p95_ms": 219.91
+    "leak_rate": 0.6134,
+    "prompt_leak_rate": 0.9075,
+    "fpr_negative": 0.16,
+    "fp_spans_per_negative": 0.16,
+    "latency_median_ms": 295.4,
+    "latency_p95_ms": 680.55
   },
   "abl_regex_noval": {
     "name": "Regex only (no validation)",
     "description": "All rule detectors, every format match accepted",
+    "ner_backend": null,
     "exact": {
       "overall": {
-        "precision": 0.9322,
-        "recall": 0.567,
-        "f1": 0.7051,
-        "tp": 55,
-        "fp": 4,
-        "fn": 42,
-        "macro_f1": 0.7317
+        "precision": 0.9461,
+        "recall": 0.5361,
+        "f1": 0.6844,
+        "tp": 527,
+        "fp": 30,
+        "fn": 456,
+        "macro_f1": 0.7309
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9074,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9515,
+          "tp": 49,
+          "fp": 5,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 0.6667,
-          "recall": 1.0,
-          "f1": 0.8,
-          "tp": 4,
-          "fp": 2,
-          "fn": 0,
-          "support": 4
+          "precision": 0.7222,
+          "recall": 0.8125,
+          "f1": 0.7647,
+          "tp": 26,
+          "fp": 10,
+          "fn": 6,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
           "precision": 0.0,
@@ -1249,8 +1567,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 90,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -1258,26 +1576,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
-          "precision": 0.5,
-          "recall": 0.4,
-          "f1": 0.4444,
-          "tp": 2,
-          "fp": 2,
-          "fn": 3,
-          "support": 5
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "tp": 24,
+          "fp": 6,
+          "fn": 15,
+          "support": 39
         },
         "PERSON": {
           "precision": 0.0,
@@ -1285,102 +1603,102 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 21,
-          "support": 21
+          "fn": 236,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.9661,
-        "recall": 0.5876,
-        "f1": 0.7308,
-        "tp": 57,
-        "fp": 2,
-        "fn": 40,
-        "macro_f1": 0.7635
+        "precision": 0.9605,
+        "recall": 0.5443,
+        "f1": 0.6948,
+        "tp": 535,
+        "fp": 22,
+        "fn": 448,
+        "macro_f1": 0.7475
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9074,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9515,
+          "tp": 49,
+          "fp": 5,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 0.6667,
-          "recall": 1.0,
-          "f1": 0.8,
-          "tp": 4,
-          "fp": 2,
-          "fn": 0,
-          "support": 4
+          "precision": 0.7778,
+          "recall": 0.875,
+          "f1": 0.8235,
+          "tp": 28,
+          "fp": 8,
+          "fn": 4,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
           "precision": 0.0,
@@ -1388,8 +1706,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 90,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -1397,26 +1715,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 1.0,
-          "recall": 0.8,
-          "f1": 0.8889,
-          "tp": 4,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "tp": 30,
           "fp": 0,
-          "fn": 1,
-          "support": 5
+          "fn": 9,
+          "support": 39
         },
         "PERSON": {
           "precision": 0.0,
@@ -1424,118 +1742,119 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 21,
-          "support": 21
+          "fn": 236,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.75,
-      "hi_exact_f1": 0.6739,
-      "en_partial_f1": 0.75,
-      "hi_partial_f1": 0.7174
+      "en_exact_f1": 0.6856,
+      "hi_exact_f1": 0.6832,
+      "en_partial_f1": 0.696,
+      "hi_partial_f1": 0.6936
     },
-    "leak_rate": 0.4124,
-    "prompt_leak_rate": 0.65,
-    "fpr_negative": 0.2,
-    "fp_spans_per_negative": 0.2,
-    "latency_median_ms": 0.45,
-    "latency_p95_ms": 0.69
+    "leak_rate": 0.4557,
+    "prompt_leak_rate": 0.69,
+    "fpr_negative": 0.22,
+    "fp_spans_per_negative": 0.22,
+    "latency_median_ms": 0.5,
+    "latency_p95_ms": 0.83
   },
   "abl_regex_val": {
     "name": "Regex + validation",
     "description": "Rule detectors, only validated matches at confidence >= tau_high",
+    "ner_backend": null,
     "exact": {
       "overall": {
-        "precision": 0.9649,
-        "recall": 0.567,
-        "f1": 0.7143,
-        "tp": 55,
-        "fp": 2,
-        "fn": 42,
-        "macro_f1": 0.746
+        "precision": 0.9682,
+        "recall": 0.527,
+        "f1": 0.6825,
+        "tp": 518,
+        "fp": 17,
+        "fn": 465,
+        "macro_f1": 0.7331
       },
       "per_type": {
         "AADHAAR": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 49,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.9286,
+          "recall": 0.8125,
+          "f1": 0.8667,
+          "tp": 26,
+          "fp": 2,
+          "fn": 6,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
           "precision": 0.0,
@@ -1543,8 +1862,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 90,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -1552,26 +1871,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
-          "precision": 0.5,
-          "recall": 0.4,
-          "f1": 0.4444,
-          "tp": 2,
-          "fp": 2,
-          "fn": 3,
-          "support": 5
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "tp": 24,
+          "fp": 6,
+          "fn": 15,
+          "support": 39
         },
         "PERSON": {
           "precision": 0.0,
@@ -1579,102 +1898,102 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 21,
-          "support": 21
+          "fn": 236,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
+          "recall": 0.7857,
+          "f1": 0.88,
+          "tp": 33,
           "fp": 0,
-          "fn": 0,
-          "support": 3
+          "fn": 9,
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 1.0,
-        "recall": 0.5876,
-        "f1": 0.7403,
-        "tp": 57,
-        "fp": 0,
-        "fn": 40,
-        "macro_f1": 0.7778
+        "precision": 0.9832,
+        "recall": 0.5351,
+        "f1": 0.693,
+        "tp": 526,
+        "fp": 9,
+        "fn": 457,
+        "macro_f1": 0.7502
       },
       "per_type": {
         "AADHAAR": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 49,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "tp": 28,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 4,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
           "precision": 0.0,
@@ -1682,8 +2001,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 90,
+          "support": 90
         },
         "ORG": {
           "precision": 0.0,
@@ -1691,26 +2010,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 11,
-          "support": 11
+          "fn": 104,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 1.0,
-          "recall": 0.8,
-          "f1": 0.8889,
-          "tp": 4,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "tp": 30,
           "fp": 0,
-          "fn": 1,
-          "support": 5
+          "fn": 9,
+          "support": 39
         },
         "PERSON": {
           "precision": 0.0,
@@ -1718,63 +2037,64 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 21,
-          "support": 21
+          "fn": 236,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
+          "recall": 0.7857,
+          "f1": 0.88,
+          "tp": 33,
           "fp": 0,
-          "fn": 0,
-          "support": 3
+          "fn": 9,
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.7619,
-      "hi_exact_f1": 0.6813,
-      "en_partial_f1": 0.7619,
-      "hi_partial_f1": 0.7253
+      "en_exact_f1": 0.6841,
+      "hi_exact_f1": 0.6808,
+      "en_partial_f1": 0.6946,
+      "hi_partial_f1": 0.6914
     },
-    "leak_rate": 0.4124,
-    "prompt_leak_rate": 0.65,
-    "fpr_negative": 0.0,
-    "fp_spans_per_negative": 0.0,
-    "latency_median_ms": 0.57,
-    "latency_p95_ms": 0.78
+    "leak_rate": 0.4649,
+    "prompt_leak_rate": 0.705,
+    "fpr_negative": 0.09,
+    "fp_spans_per_negative": 0.09,
+    "latency_median_ms": 0.66,
+    "latency_p95_ms": 1.15
   },
   "abl_ner_only": {
     "name": "NER only (spaCy + gazetteer)",
     "description": "No rules; spaCy NER plus Indian-name gazetteer",
+    "ner_backend": "spacy",
     "exact": {
       "overall": {
-        "precision": 0.5111,
-        "recall": 0.2371,
-        "f1": 0.3239,
-        "tp": 23,
-        "fp": 22,
-        "fn": 74,
-        "macro_f1": 0.1059
+        "precision": 0.4772,
+        "recall": 0.2665,
+        "f1": 0.342,
+        "tp": 262,
+        "fp": 287,
+        "fn": 721,
+        "macro_f1": 0.115
       },
       "per_type": {
         "AADHAAR": {
@@ -1783,8 +2103,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 49,
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -1792,8 +2112,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
         },
         "EMAIL": {
           "precision": 0.0,
@@ -1801,8 +2121,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 12,
-          "support": 12
+          "fn": 93,
+          "support": 93
         },
         "GSTIN": {
           "precision": 0.0,
@@ -1810,8 +2130,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 43,
+          "support": 43
         },
         "IFSC": {
           "precision": 0.0,
@@ -1819,8 +2139,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 37,
+          "support": 37
         },
         "IP_ADDRESS": {
           "precision": 0.0,
@@ -1828,26 +2148,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 2,
-          "support": 2
+          "fn": 32,
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6753,
+          "recall": 0.5778,
+          "f1": 0.6228,
+          "tp": 52,
+          "fp": 25,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.3889,
-          "recall": 0.6364,
-          "f1": 0.4828,
-          "tp": 7,
-          "fp": 11,
-          "fn": 4,
-          "support": 11
+          "precision": 0.2597,
+          "recall": 0.5769,
+          "f1": 0.3582,
+          "tp": 60,
+          "fp": 171,
+          "fn": 44,
+          "support": 104
         },
         "PAN": {
           "precision": 0.0,
@@ -1855,8 +2175,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 57,
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -1864,17 +2184,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.6087,
-          "recall": 0.6667,
-          "f1": 0.6364,
-          "tp": 14,
-          "fp": 9,
-          "fn": 7,
-          "support": 21
+          "precision": 0.6224,
+          "recall": 0.6356,
+          "f1": 0.6289,
+          "tp": 150,
+          "fp": 91,
+          "fn": 86,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 0.0,
@@ -1882,8 +2202,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 9,
-          "support": 9
+          "fn": 82,
+          "support": 82
         },
         "UPI_ID": {
           "precision": 0.0,
@@ -1891,8 +2211,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 47,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 0.0,
@@ -1900,20 +2220,20 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 42,
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.6,
-        "recall": 0.2784,
-        "f1": 0.3803,
-        "tp": 27,
-        "fp": 18,
-        "fn": 70,
-        "macro_f1": 0.1206
+        "precision": 0.5446,
+        "recall": 0.3042,
+        "f1": 0.3903,
+        "tp": 299,
+        "fp": 250,
+        "fn": 684,
+        "macro_f1": 0.1277
       },
       "per_type": {
         "AADHAAR": {
@@ -1922,8 +2242,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 49,
+          "support": 49
         },
         "API_KEY": {
           "precision": 0.0,
@@ -1931,8 +2251,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 32,
+          "support": 32
         },
         "EMAIL": {
           "precision": 0.0,
@@ -1940,8 +2260,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 12,
-          "support": 12
+          "fn": 93,
+          "support": 93
         },
         "GSTIN": {
           "precision": 0.0,
@@ -1949,8 +2269,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 43,
+          "support": 43
         },
         "IFSC": {
           "precision": 0.0,
@@ -1958,8 +2278,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 37,
+          "support": 37
         },
         "IP_ADDRESS": {
           "precision": 0.0,
@@ -1967,26 +2287,26 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 2,
-          "support": 2
+          "fn": 32,
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6753,
+          "recall": 0.5778,
+          "f1": 0.6228,
+          "tp": 52,
+          "fp": 25,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.4444,
-          "recall": 0.7273,
-          "f1": 0.5517,
-          "tp": 8,
-          "fp": 10,
-          "fn": 3,
-          "support": 11
+          "precision": 0.316,
+          "recall": 0.7019,
+          "f1": 0.4358,
+          "tp": 73,
+          "fp": 158,
+          "fn": 31,
+          "support": 104
         },
         "PAN": {
           "precision": 0.0,
@@ -1994,8 +2314,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 7,
-          "support": 7
+          "fn": 57,
+          "support": 57
         },
         "PASSWORD": {
           "precision": 0.0,
@@ -2003,17 +2323,17 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 5,
-          "support": 5
+          "fn": 39,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.7391,
-          "recall": 0.8095,
-          "f1": 0.7727,
-          "tp": 17,
-          "fp": 6,
-          "fn": 4,
-          "support": 21
+          "precision": 0.722,
+          "recall": 0.7373,
+          "f1": 0.7296,
+          "tp": 174,
+          "fp": 67,
+          "fn": 62,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 0.0,
@@ -2021,8 +2341,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 9,
-          "support": 9
+          "fn": 82,
+          "support": 82
         },
         "UPI_ID": {
           "precision": 0.0,
@@ -2030,8 +2350,8 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 4,
-          "support": 4
+          "fn": 47,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 0.0,
@@ -2039,904 +2359,1202 @@
           "f1": 0.0,
           "tp": 0,
           "fp": 0,
-          "fn": 3,
-          "support": 3
+          "fn": 42,
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.3448,
-      "hi_exact_f1": 0.3095,
-      "en_partial_f1": 0.3448,
-      "hi_partial_f1": 0.4048
+      "en_exact_f1": 0.3434,
+      "hi_exact_f1": 0.3405,
+      "en_partial_f1": 0.3737,
+      "hi_partial_f1": 0.4081
     },
-    "leak_rate": 0.6392,
-    "prompt_leak_rate": 0.95,
-    "fpr_negative": 0.1,
-    "fp_spans_per_negative": 0.1,
-    "latency_median_ms": 18.79,
-    "latency_p95_ms": 21.99
+    "leak_rate": 0.6022,
+    "prompt_leak_rate": 0.925,
+    "fpr_negative": 0.15,
+    "fp_spans_per_negative": 0.17,
+    "latency_median_ms": 26.3,
+    "latency_p95_ms": 36.29
+  },
+  "abl_ner_only_muril": {
+    "name": "NER only (MuRIL + gazetteer)",
+    "description": "No rules; fine-tuned MuRIL NER plus Indian-name gazetteer",
+    "ner_backend": "muril",
+    "exact": {
+      "overall": {
+        "precision": 0.993,
+        "recall": 0.4354,
+        "f1": 0.6054,
+        "tp": 428,
+        "fp": 3,
+        "fn": 555,
+        "macro_f1": 0.2129
+      },
+      "per_type": {
+        "AADHAAR": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 49,
+          "support": 49
+        },
+        "API_KEY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 32,
+          "support": 32
+        },
+        "EMAIL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 93,
+          "support": 93
+        },
+        "GSTIN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 43,
+          "support": 43
+        },
+        "IFSC": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 37,
+          "support": 37
+        },
+        "IP_ADDRESS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 32,
+          "support": 32
+        },
+        "LOCATION": {
+          "precision": 0.989,
+          "recall": 1.0,
+          "f1": 0.9945,
+          "tp": 90,
+          "fp": 1,
+          "fn": 0,
+          "support": 90
+        },
+        "ORG": {
+          "precision": 0.9904,
+          "recall": 0.9904,
+          "f1": 0.9904,
+          "tp": 103,
+          "fp": 1,
+          "fn": 1,
+          "support": 104
+        },
+        "PAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 57,
+          "support": 57
+        },
+        "PASSWORD": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 39,
+          "support": 39
+        },
+        "PERSON": {
+          "precision": 0.9958,
+          "recall": 0.9958,
+          "f1": 0.9958,
+          "tp": 235,
+          "fp": 1,
+          "fn": 1,
+          "support": 236
+        },
+        "PHONE_IN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 82,
+          "support": 82
+        },
+        "UPI_ID": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 47,
+          "support": 47
+        },
+        "VEHICLE_IN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "support": 42
+        }
+      }
+    },
+    "partial": {
+      "overall": {
+        "precision": 0.9954,
+        "recall": 0.4364,
+        "f1": 0.6068,
+        "tp": 429,
+        "fp": 2,
+        "fn": 554,
+        "macro_f1": 0.2136
+      },
+      "per_type": {
+        "AADHAAR": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 49,
+          "support": 49
+        },
+        "API_KEY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 32,
+          "support": 32
+        },
+        "EMAIL": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 93,
+          "support": 93
+        },
+        "GSTIN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 43,
+          "support": 43
+        },
+        "IFSC": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 37,
+          "support": 37
+        },
+        "IP_ADDRESS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 32,
+          "support": 32
+        },
+        "LOCATION": {
+          "precision": 0.989,
+          "recall": 1.0,
+          "f1": 0.9945,
+          "tp": 90,
+          "fp": 1,
+          "fn": 0,
+          "support": 90
+        },
+        "ORG": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 104,
+          "fp": 0,
+          "fn": 0,
+          "support": 104
+        },
+        "PAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 57,
+          "support": 57
+        },
+        "PASSWORD": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 39,
+          "support": 39
+        },
+        "PERSON": {
+          "precision": 0.9958,
+          "recall": 0.9958,
+          "f1": 0.9958,
+          "tp": 235,
+          "fp": 1,
+          "fn": 1,
+          "support": 236
+        },
+        "PHONE_IN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 82,
+          "support": 82
+        },
+        "UPI_ID": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 47,
+          "support": 47
+        },
+        "VEHICLE_IN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "support": 42
+        }
+      }
+    },
+    "language": {
+      "en_exact_f1": 0.6045,
+      "hi_exact_f1": 0.6062,
+      "en_partial_f1": 0.6045,
+      "hi_partial_f1": 0.6091
+    },
+    "leak_rate": 0.5615,
+    "prompt_leak_rate": 0.895,
+    "fpr_negative": 0.0,
+    "fp_spans_per_negative": 0.0,
+    "latency_median_ms": 192.98,
+    "latency_p95_ms": 422.97
   },
   "abl_regex_val_spacy": {
     "name": "Regex + validation + spaCy only",
     "description": "Validated rules plus spaCy NER, no gazetteer",
+    "ner_backend": "spacy",
     "exact": {
       "overall": {
-        "precision": 0.7475,
-        "recall": 0.7629,
-        "f1": 0.7551,
-        "tp": 74,
-        "fp": 25,
-        "fn": 23,
-        "macro_f1": 0.832
+        "precision": 0.6882,
+        "recall": 0.7274,
+        "f1": 0.7072,
+        "tp": 715,
+        "fp": 324,
+        "fn": 268,
+        "macro_f1": 0.8158
       },
       "per_type": {
         "AADHAAR": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 49,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.9286,
+          "recall": 0.8125,
+          "f1": 0.8667,
+          "tp": 26,
+          "fp": 2,
+          "fn": 6,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.3333,
-          "recall": 0.1429,
-          "f1": 0.2,
-          "tp": 1,
-          "fp": 2,
-          "fn": 6,
-          "support": 7
+          "precision": 0.4348,
+          "recall": 0.2222,
+          "f1": 0.2941,
+          "tp": 20,
+          "fp": 26,
+          "fn": 70,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.3684,
-          "recall": 0.6364,
-          "f1": 0.4667,
-          "tp": 7,
-          "fp": 12,
-          "fn": 4,
-          "support": 11
+          "precision": 0.251,
+          "recall": 0.5769,
+          "f1": 0.3499,
+          "tp": 60,
+          "fp": 179,
+          "fn": 44,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
-          "precision": 0.5,
-          "recall": 0.4,
-          "f1": 0.4444,
-          "tp": 2,
-          "fp": 2,
-          "fn": 3,
-          "support": 5
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "tp": 24,
+          "fp": 6,
+          "fn": 15,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.55,
-          "recall": 0.5238,
-          "f1": 0.5366,
-          "tp": 11,
-          "fp": 9,
-          "fn": 10,
-          "support": 21
+          "precision": 0.5342,
+          "recall": 0.4958,
+          "f1": 0.5143,
+          "tp": 117,
+          "fp": 102,
+          "fn": 119,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
+          "recall": 0.7857,
+          "f1": 0.88,
+          "tp": 33,
           "fp": 0,
-          "fn": 0,
-          "support": 3
+          "fn": 9,
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.8081,
-        "recall": 0.8247,
-        "f1": 0.8163,
-        "tp": 80,
-        "fp": 19,
-        "fn": 17,
-        "macro_f1": 0.8789
+        "precision": 0.7353,
+        "recall": 0.7772,
+        "f1": 0.7557,
+        "tp": 764,
+        "fp": 275,
+        "fn": 219,
+        "macro_f1": 0.8479
       },
       "per_type": {
         "AADHAAR": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 49,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "tp": 28,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 4,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.3333,
-          "recall": 0.1429,
-          "f1": 0.2,
-          "tp": 1,
-          "fp": 2,
-          "fn": 6,
-          "support": 7
+          "precision": 0.4565,
+          "recall": 0.2333,
+          "f1": 0.3088,
+          "tp": 21,
+          "fp": 25,
+          "fn": 69,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.4211,
-          "recall": 0.7273,
-          "f1": 0.5333,
-          "tp": 8,
-          "fp": 11,
-          "fn": 3,
-          "support": 11
+          "precision": 0.3054,
+          "recall": 0.7019,
+          "f1": 0.4257,
+          "tp": 73,
+          "fp": 166,
+          "fn": 31,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 1.0,
-          "recall": 0.8,
-          "f1": 0.8889,
-          "tp": 4,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "tp": 30,
           "fp": 0,
-          "fn": 1,
-          "support": 5
+          "fn": 9,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.7,
-          "recall": 0.6667,
-          "f1": 0.6829,
-          "tp": 14,
-          "fp": 6,
-          "fn": 7,
-          "support": 21
+          "precision": 0.6575,
+          "recall": 0.6102,
+          "f1": 0.633,
+          "tp": 144,
+          "fp": 75,
+          "fn": 92,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
+          "recall": 0.7857,
+          "f1": 0.88,
+          "tp": 33,
           "fp": 0,
-          "fn": 0,
-          "support": 3
+          "fn": 9,
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.8148,
-      "hi_exact_f1": 0.713,
-      "en_partial_f1": 0.8148,
-      "hi_partial_f1": 0.8174
+      "en_exact_f1": 0.7177,
+      "hi_exact_f1": 0.696,
+      "en_partial_f1": 0.7464,
+      "hi_partial_f1": 0.7656
     },
-    "leak_rate": 0.0825,
-    "prompt_leak_rate": 0.175,
-    "fpr_negative": 0.1,
-    "fp_spans_per_negative": 0.1,
-    "latency_median_ms": 15.85,
-    "latency_p95_ms": 18.52
+    "leak_rate": 0.1129,
+    "prompt_leak_rate": 0.235,
+    "fpr_negative": 0.23,
+    "fp_spans_per_negative": 0.26,
+    "latency_median_ms": 23.41,
+    "latency_p95_ms": 34.15
   },
   "pg_redact_uncertain": {
     "name": "PromptGate: uncertain redacted",
-    "description": "PromptGate, uncertain spans: redact",
+    "description": "PromptGate (spaCy + gazetteer NER), uncertain spans: redact",
+    "ner_backend": "spacy",
     "exact": {
       "overall": {
-        "precision": 0.7647,
-        "recall": 0.8041,
-        "f1": 0.7839,
-        "tp": 78,
-        "fp": 24,
-        "fn": 19,
-        "macro_f1": 0.8519
+        "precision": 0.7932,
+        "recall": 0.8077,
+        "f1": 0.8004,
+        "tp": 794,
+        "fp": 207,
+        "fn": 189,
+        "macro_f1": 0.8641
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9423,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.8667,
+          "recall": 0.8125,
+          "f1": 0.8387,
+          "tp": 26,
+          "fp": 4,
+          "fn": 6,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6933,
+          "recall": 0.5778,
+          "f1": 0.6303,
+          "tp": 52,
+          "fp": 23,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.3889,
-          "recall": 0.6364,
-          "f1": 0.4828,
-          "tp": 7,
-          "fp": 11,
-          "fn": 4,
-          "support": 11
+          "precision": 0.4027,
+          "recall": 0.5769,
+          "f1": 0.4743,
+          "tp": 60,
+          "fp": 89,
+          "fn": 44,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
-          "precision": 0.5,
-          "recall": 0.4,
-          "f1": 0.4444,
-          "tp": 2,
-          "fp": 2,
-          "fn": 3,
-          "support": 5
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "tp": 24,
+          "fp": 6,
+          "fn": 15,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.6087,
-          "recall": 0.6667,
-          "f1": 0.6364,
-          "tp": 14,
-          "fp": 9,
-          "fn": 7,
-          "support": 21
+          "precision": 0.6798,
+          "recall": 0.6568,
+          "f1": 0.6681,
+          "tp": 155,
+          "fp": 73,
+          "fn": 81,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.8235,
-        "recall": 0.866,
-        "f1": 0.8442,
-        "tp": 84,
-        "fp": 18,
-        "fn": 13,
-        "macro_f1": 0.8983
+        "precision": 0.8332,
+        "recall": 0.8484,
+        "f1": 0.8407,
+        "tp": 834,
+        "fp": 167,
+        "fn": 149,
+        "macro_f1": 0.8944
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9423,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.9333,
+          "recall": 0.875,
+          "f1": 0.9032,
+          "tp": 28,
+          "fp": 2,
+          "fn": 4,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6933,
+          "recall": 0.5778,
+          "f1": 0.6303,
+          "tp": 52,
+          "fp": 23,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.4444,
-          "recall": 0.7273,
-          "f1": 0.5517,
-          "tp": 8,
-          "fp": 10,
-          "fn": 3,
-          "support": 11
+          "precision": 0.4899,
+          "recall": 0.7019,
+          "f1": 0.5771,
+          "tp": 73,
+          "fp": 76,
+          "fn": 31,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 1.0,
-          "recall": 0.8,
-          "f1": 0.8889,
-          "tp": 4,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "tp": 30,
           "fp": 0,
-          "fn": 1,
-          "support": 5
+          "fn": 9,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.7391,
-          "recall": 0.8095,
-          "f1": 0.7727,
-          "tp": 17,
-          "fp": 6,
-          "fn": 4,
-          "support": 21
+          "precision": 0.7632,
+          "recall": 0.7373,
+          "f1": 0.75,
+          "tp": 174,
+          "fp": 54,
+          "fn": 62,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.8293,
-      "hi_exact_f1": 0.7521,
-      "en_partial_f1": 0.8293,
-      "hi_partial_f1": 0.8547
+      "en_exact_f1": 0.7925,
+      "hi_exact_f1": 0.8086,
+      "en_partial_f1": 0.8241,
+      "hi_partial_f1": 0.858
     },
-    "leak_rate": 0.0722,
-    "prompt_leak_rate": 0.175,
-    "fpr_negative": 0.1,
-    "fp_spans_per_negative": 0.1,
-    "latency_median_ms": 15.95,
-    "latency_p95_ms": 18.51
+    "leak_rate": 0.1251,
+    "prompt_leak_rate": 0.27,
+    "fpr_negative": 0.2,
+    "fp_spans_per_negative": 0.24,
+    "latency_median_ms": 21.33,
+    "latency_p95_ms": 30.13
   },
   "pg_keep_uncertain": {
     "name": "PromptGate: uncertain unchanged",
-    "description": "PromptGate, uncertain spans: keep",
+    "description": "PromptGate (spaCy + gazetteer NER), uncertain spans: keep",
+    "ner_backend": "spacy",
     "exact": {
       "overall": {
-        "precision": 0.7647,
-        "recall": 0.8041,
-        "f1": 0.7839,
-        "tp": 78,
-        "fp": 24,
-        "fn": 19,
-        "macro_f1": 0.8519
+        "precision": 0.7932,
+        "recall": 0.8077,
+        "f1": 0.8004,
+        "tp": 794,
+        "fp": 207,
+        "fn": 189,
+        "macro_f1": 0.8641
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9423,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.8667,
+          "recall": 0.8125,
+          "f1": 0.8387,
+          "tp": 26,
+          "fp": 4,
+          "fn": 6,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6933,
+          "recall": 0.5778,
+          "f1": 0.6303,
+          "tp": 52,
+          "fp": 23,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.3889,
-          "recall": 0.6364,
-          "f1": 0.4828,
-          "tp": 7,
-          "fp": 11,
-          "fn": 4,
-          "support": 11
+          "precision": 0.4027,
+          "recall": 0.5769,
+          "f1": 0.4743,
+          "tp": 60,
+          "fp": 89,
+          "fn": 44,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
-          "precision": 0.5,
-          "recall": 0.4,
-          "f1": 0.4444,
-          "tp": 2,
-          "fp": 2,
-          "fn": 3,
-          "support": 5
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "tp": 24,
+          "fp": 6,
+          "fn": 15,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.6087,
-          "recall": 0.6667,
-          "f1": 0.6364,
-          "tp": 14,
-          "fp": 9,
-          "fn": 7,
-          "support": 21
+          "precision": 0.6798,
+          "recall": 0.6568,
+          "f1": 0.6681,
+          "tp": 155,
+          "fp": 73,
+          "fn": 81,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "partial": {
       "overall": {
-        "precision": 0.8235,
-        "recall": 0.866,
-        "f1": 0.8442,
-        "tp": 84,
-        "fp": 18,
-        "fn": 13,
-        "macro_f1": 0.8983
+        "precision": 0.8332,
+        "recall": 0.8484,
+        "f1": 0.8407,
+        "tp": 834,
+        "fp": 167,
+        "fn": 149,
+        "macro_f1": 0.8944
       },
       "per_type": {
         "AADHAAR": {
-          "precision": 1.0,
+          "precision": 0.9423,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 3,
-          "fp": 0,
+          "f1": 0.9703,
+          "tp": 49,
+          "fp": 3,
           "fn": 0,
-          "support": 3
+          "support": 49
         },
         "API_KEY": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
-          "fp": 0,
-          "fn": 0,
-          "support": 4
+          "precision": 0.9333,
+          "recall": 0.875,
+          "f1": 0.9032,
+          "tp": 28,
+          "fp": 2,
+          "fn": 4,
+          "support": 32
         },
         "EMAIL": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 12,
+          "tp": 93,
           "fp": 0,
           "fn": 0,
-          "support": 12
+          "support": 93
         },
         "GSTIN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 5,
+          "tp": 43,
           "fp": 0,
           "fn": 0,
-          "support": 5
+          "support": 43
         },
         "IFSC": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 4,
+          "tp": 37,
           "fp": 0,
           "fn": 0,
-          "support": 4
+          "support": 37
         },
         "IP_ADDRESS": {
-          "precision": 1.0,
+          "precision": 0.7805,
           "recall": 1.0,
-          "f1": 1.0,
-          "tp": 2,
-          "fp": 0,
+          "f1": 0.8767,
+          "tp": 32,
+          "fp": 9,
           "fn": 0,
-          "support": 2
+          "support": 32
         },
         "LOCATION": {
-          "precision": 0.5,
-          "recall": 0.2857,
-          "f1": 0.3636,
-          "tp": 2,
-          "fp": 2,
-          "fn": 5,
-          "support": 7
+          "precision": 0.6933,
+          "recall": 0.5778,
+          "f1": 0.6303,
+          "tp": 52,
+          "fp": 23,
+          "fn": 38,
+          "support": 90
         },
         "ORG": {
-          "precision": 0.4444,
-          "recall": 0.7273,
-          "f1": 0.5517,
-          "tp": 8,
-          "fp": 10,
-          "fn": 3,
-          "support": 11
+          "precision": 0.4899,
+          "recall": 0.7019,
+          "f1": 0.5771,
+          "tp": 73,
+          "fp": 76,
+          "fn": 31,
+          "support": 104
         },
         "PAN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 7,
+          "tp": 57,
           "fp": 0,
           "fn": 0,
-          "support": 7
+          "support": 57
         },
         "PASSWORD": {
           "precision": 1.0,
-          "recall": 0.8,
-          "f1": 0.8889,
-          "tp": 4,
+          "recall": 0.7692,
+          "f1": 0.8696,
+          "tp": 30,
           "fp": 0,
-          "fn": 1,
-          "support": 5
+          "fn": 9,
+          "support": 39
         },
         "PERSON": {
-          "precision": 0.7391,
-          "recall": 0.8095,
-          "f1": 0.7727,
-          "tp": 17,
-          "fp": 6,
-          "fn": 4,
-          "support": 21
+          "precision": 0.7632,
+          "recall": 0.7373,
+          "f1": 0.75,
+          "tp": 174,
+          "fp": 54,
+          "fn": 62,
+          "support": 236
         },
         "PHONE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 9,
+          "tp": 82,
           "fp": 0,
           "fn": 0,
-          "support": 9
+          "support": 82
         },
         "UPI_ID": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 4,
+          "recall": 0.8936,
+          "f1": 0.9438,
+          "tp": 42,
           "fp": 0,
-          "fn": 0,
-          "support": 4
+          "fn": 5,
+          "support": 47
         },
         "VEHICLE_IN": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "tp": 3,
+          "tp": 42,
           "fp": 0,
           "fn": 0,
-          "support": 3
+          "support": 42
         }
       }
     },
     "language": {
-      "en_exact_f1": 0.8293,
-      "hi_exact_f1": 0.7521,
-      "en_partial_f1": 0.8293,
-      "hi_partial_f1": 0.8547
+      "en_exact_f1": 0.7925,
+      "hi_exact_f1": 0.8086,
+      "en_partial_f1": 0.8241,
+      "hi_partial_f1": 0.858
     },
-    "leak_rate": 0.299,
-    "prompt_leak_rate": 0.5,
-    "fpr_negative": 0.1,
-    "fp_spans_per_negative": 0.1,
-    "latency_median_ms": 16.35,
-    "latency_p95_ms": 20.12
+    "leak_rate": 0.3377,
+    "prompt_leak_rate": 0.525,
+    "fpr_negative": 0.2,
+    "fp_spans_per_negative": 0.24,
+    "latency_median_ms": 34.25,
+    "latency_p95_ms": 47.13
   }
 }

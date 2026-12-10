@@ -78,7 +78,9 @@ Go back to **Playground**, pick **Hinglish payment**, press **Scan**: it is now 
 **Click:** **Results**.
 
 **Say:** "We built IndicPromptLeak, a 2,800-prompt English and Hinglish benchmark, and compared PromptGate with
-Microsoft Presidio and LLM Guard. PromptGate has the best F1 and the lowest leak rate, at about 16 ms per prompt."
+Microsoft Presidio and LLM Guard. On the 500-prompt test set PromptGate with our fine-tuned MuRIL reaches F1 0.97
+and lets only 11 % of sensitive values reach the cloud, against F1 0.39 and 39 % for Presidio. It also keeps its accuracy
+on Hinglish, where the baselines drop."
 (The badge at the top shows whether these are preliminary or final numbers.)
 
 **Close:** "PromptGate: detect, decide, protect, and restore, without the sensitive data ever leaving the laptop."

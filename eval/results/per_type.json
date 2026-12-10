@@ -1,23 +1,23 @@
 {
   "kind": "per_type",
   "title": "PromptGate (full) per entity type",
-  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
+  "note": "Preliminary numbers: test set is NOT yet hand-verified.",
   "rows": [
     {
       "system": "AADHAAR",
-      "precision": 1.0,
+      "precision": 0.9423,
       "recall": 1.0,
-      "f1": 1.0,
-      "partial_f1": 1.0,
-      "support": 3
+      "f1": 0.9703,
+      "partial_f1": 0.9703,
+      "support": 49
     },
     {
       "system": "API_KEY",
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "partial_f1": 1.0,
-      "support": 4
+      "precision": 0.8667,
+      "recall": 0.8125,
+      "f1": 0.8387,
+      "partial_f1": 0.9032,
+      "support": 32
     },
     {
       "system": "EMAIL",
@@ -25,7 +25,7 @@
       "recall": 1.0,
       "f1": 1.0,
       "partial_f1": 1.0,
-      "support": 12
+      "support": 93
     },
     {
       "system": "GSTIN",
@@ -33,7 +33,7 @@
       "recall": 1.0,
       "f1": 1.0,
       "partial_f1": 1.0,
-      "support": 5
+      "support": 43
     },
     {
       "system": "IFSC",
@@ -41,31 +41,31 @@
       "recall": 1.0,
       "f1": 1.0,
       "partial_f1": 1.0,
-      "support": 4
+      "support": 37
     },
     {
       "system": "IP_ADDRESS",
-      "precision": 1.0,
+      "precision": 0.7805,
       "recall": 1.0,
-      "f1": 1.0,
-      "partial_f1": 1.0,
-      "support": 2
+      "f1": 0.8767,
+      "partial_f1": 0.8767,
+      "support": 32
     },
     {
       "system": "LOCATION",
-      "precision": 0.5,
-      "recall": 0.2857,
-      "f1": 0.3636,
-      "partial_f1": 0.3636,
-      "support": 7
+      "precision": 0.6933,
+      "recall": 0.5778,
+      "f1": 0.6303,
+      "partial_f1": 0.6303,
+      "support": 90
     },
     {
       "system": "ORG",
-      "precision": 0.3889,
-      "recall": 0.6364,
-      "f1": 0.4828,
-      "partial_f1": 0.5517,
-      "support": 11
+      "precision": 0.4027,
+      "recall": 0.5769,
+      "f1": 0.4743,
+      "partial_f1": 0.5771,
+      "support": 104
     },
     {
       "system": "PAN",
@@ -73,23 +73,23 @@
       "recall": 1.0,
       "f1": 1.0,
       "partial_f1": 1.0,
-      "support": 7
+      "support": 57
     },
     {
       "system": "PASSWORD",
-      "precision": 0.5,
-      "recall": 0.4,
-      "f1": 0.4444,
-      "partial_f1": 0.8889,
-      "support": 5
+      "precision": 0.8,
+      "recall": 0.6154,
+      "f1": 0.6957,
+      "partial_f1": 0.8696,
+      "support": 39
     },
     {
       "system": "PERSON",
-      "precision": 0.6087,
-      "recall": 0.6667,
-      "f1": 0.6364,
-      "partial_f1": 0.7727,
-      "support": 21
+      "precision": 0.6798,
+      "recall": 0.6568,
+      "f1": 0.6681,
+      "partial_f1": 0.75,
+      "support": 236
     },
     {
       "system": "PHONE_IN",
@@ -97,15 +97,15 @@
       "recall": 1.0,
       "f1": 1.0,
       "partial_f1": 1.0,
-      "support": 9
+      "support": 82
     },
     {
       "system": "UPI_ID",
       "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "partial_f1": 1.0,
-      "support": 4
+      "recall": 0.8936,
+      "f1": 0.9438,
+      "partial_f1": 0.9438,
+      "support": 47
     },
     {
       "system": "VEHICLE_IN",
@@ -113,7 +113,7 @@
       "recall": 1.0,
       "f1": 1.0,
       "partial_f1": 1.0,
-      "support": 3
+      "support": 42
     }
   ]
 }

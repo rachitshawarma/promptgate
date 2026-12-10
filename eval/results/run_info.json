@@ -2,32 +2,44 @@
   "kind": "run_info",
   "title": "how this run was made",
   "status": "PRELIMINARY",
-  "note": "Preliminary numbers: quick run on a sample of the test split; test set is NOT yet hand-verified.",
-  "mode": "quick",
+  "note": "Preliminary numbers: test set is NOT yet hand-verified. Detection tables: full test split (500 prompts). LDP tables: earlier quick run (20 prompts, epsilon 2 and 6).",
+  "mode": "full",
   "verified_test_set": false,
-  "generated_at": "2026-12-09 20:08 UTC",
-  "n_prompts": 50,
-  "n_negative": 10,
-  "n_gold_spans": 97,
+  "generated_at": "2026-12-10 07:20 UTC",
+  "n_prompts": 500,
+  "n_negative": 100,
+  "n_gold_spans": 983,
   "dataset_seed": 42,
   "systems": [
     "PromptGate (full)",
+    "PromptGate (full, MuRIL)",
     "Presidio (default)",
     "Presidio + Indian regex (no validation)",
     "LLM Guard (Anonymize)",
     "Regex only (no validation)",
     "Regex + validation",
     "NER only (spaCy + gazetteer)",
+    "NER only (MuRIL + gazetteer)",
     "Regex + validation + spaCy only",
     "PromptGate: uncertain redacted",
     "PromptGate: uncertain unchanged"
   ],
+  "ner_backend_flag": "both",
+  "ner_backends": {
+    "PromptGate (full)": "spacy",
+    "PromptGate (full, MuRIL)": "muril",
+    "NER only (spaCy + gazetteer)": "spacy",
+    "NER only (MuRIL + gazetteer)": "muril",
+    "Regex + validation + spaCy only": "spacy",
+    "PromptGate: uncertain redacted": "spacy",
+    "PromptGate: uncertain unchanged": "spacy"
+  },
   "skipped": {},
   "promptgate_actions": {
-    "SANITIZE": 30,
-    "ALLOW": 7,
-    "PRIVATE_ROUTE": 4,
-    "BLOCK": 9
+    "SANITIZE": 308,
+    "PRIVATE_ROUTE": 30,
+    "ALLOW": 78,
+    "BLOCK": 84
   },
-  "runtime_s": 1576
+  "runtime_s": 599
 }
