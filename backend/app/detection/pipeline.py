@@ -10,6 +10,7 @@ from app.detection.context import adjust_confidence
 from app.detection.merge import merge_spans
 from app.detection.ner import NERBackend, get_backend
 from app.detection.normalise import normalise
+from app.detection.stoplist import clean_ner_spans
 from app.detection.types import Span
 
 
@@ -49,7 +50,7 @@ def detect(text: str, *, ner: NERBackend | None = None, use_ner: bool = True) ->
     if use_ner:
         backend = ner or get_backend()
         try:
-            candidates.extend(backend.detect(norm.text))
+            candidates.extend(clean_ner_spans(backend.detect(norm.text), norm.text))
         except Exception:  # NER must never break detection
             pass
     timing["ner"] = _ms(t)

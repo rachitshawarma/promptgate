@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { Clock, Loader2, ScanSearch, Sparkles, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -15,8 +15,9 @@ import { Legend } from '@/components/scan/Legend'
 import { ProtectedText } from '@/components/scan/ProtectedText'
 import { RiskMeter } from '@/components/scan/RiskMeter'
 import { api, isOffline } from '@/lib/api'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { EXAMPLES } from '@/lib/examples'
-import { actionMeta, actionOf, ease } from '@/lib/theme'
+import { actionMeta, actionOf, alpha, ease } from '@/lib/theme'
 import type { ScanResult } from '@/lib/types'
 import { useHealth } from '@/hooks/useHealth'
 import { cn } from '@/lib/utils'
@@ -31,13 +32,20 @@ export default function Playground() {
   const [runId, setRunId] = useState(0)
   const { refresh } = useHealth()
   const inputRef = useRef<HTMLTextAreaElement>(null)
+  const resultsRef = useRef<HTMLDivElement>(null)
+
+  // After each scan, bring the results into view (on a 768 px projector they start below the fold).
+  useEffect(() => {
+    if (runId > 0) resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [runId])
+  usePageTitle('Playground')
 
   const scan = async () => {
     const value = text.trim()
     if (!value || loading) return
     setLoading(true)
     try {
-      const r = await api.scan(text)
+      const r = await api.scan(value)
       setResult(r)
       setRunId((n) => n + 1)
     } catch (e) {
@@ -57,7 +65,7 @@ export default function Playground() {
     inputRef.current?.focus()
   }
 
-  const isMac = typeof navigator !== 'undefined' && /Mac/i.test(navigator.platform)
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent)
 
   return (
     <>
@@ -69,21 +77,30 @@ export default function Playground() {
 
       <Panel bodyClassName="p-0" className="mb-6">
         <div className="flex flex-wrap gap-2 border-b border-line px-4 py-3">
-          {EXAMPLES.map((ex) => (
-            <button
-              key={ex.id}
-              type="button"
-              onClick={() => pick(ex.text)}
-              className={cn(
-                'rounded-full border px-3 py-1 text-xs transition-colors',
-                text === ex.text
-                  ? 'border-brand/40 bg-brand/10 text-brand'
-                  : 'border-line text-muted-foreground hover:border-white/20 hover:text-foreground',
-              )}
-            >
-              {ex.label}
-            </button>
-          ))}
+          {EXAMPLES.map((ex) => {
+            const expected = actionMeta[ex.expected[0]]
+            return (
+              <button
+                key={ex.id}
+                type="button"
+                onClick={() => pick(ex.text)}
+                title={`Expected: ${ex.expected.join(' or ')}`}
+                className={cn(
+                  'inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors',
+                  text === ex.text
+                    ? 'border-brand/40 bg-brand/10 text-brand'
+                    : 'border-line text-muted-foreground hover:border-line-strong hover:text-foreground',
+                )}
+              >
+                <span
+                  aria-hidden
+                  className="size-2 rounded-full"
+                  style={{ background: expected.color, boxShadow: `0 0 0 3px ${alpha(expected.color, 0.18)}` }}
+                />
+                {ex.label}
+              </button>
+            )
+          })}
         </div>
         <label htmlFor="prompt" className="sr-only">Prompt to scan</label>
         <textarea
@@ -99,30 +116,30 @@ export default function Playground() {
           }}
           spellCheck={false}
           rows={6}
-          maxLength={50000}
+          maxLength={20000}
           placeholder="Paste a prompt, e.g. a message with a phone number, a PAN or an API key…"
-          className="block min-h-40 w-full resize-y bg-transparent px-5 py-4 font-mono text-[13px] leading-6 outline-none placeholder:text-muted-foreground/60 focus-visible:outline-none"
+          className="block min-h-40 w-full resize-y bg-transparent px-5 py-4 pg-reading outline-none placeholder:text-muted-foreground/60 focus-visible:outline-none"
         />
         <div className="flex items-center gap-3 border-t border-line px-4 py-3">
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{text.length} chars</span>
+          <span className="font-mono text-sm text-muted-foreground tabular-nums">{text.length} chars</span>
           {text && (
             <Button variant="ghost" size="sm" onClick={() => pick('')} className="text-muted-foreground">
               <X /> Clear
             </Button>
           )}
-          <span className="ml-auto hidden text-[11px] text-muted-foreground sm:inline">
+          <span className="ml-auto hidden text-sm text-muted-foreground sm:inline">
             <kbd className="rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono">{isMac ? '⌘' : 'Ctrl'}</kbd>
             {' + '}
             <kbd className="rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono">Enter</kbd>
           </span>
-          <Button onClick={() => void scan()} disabled={!text.trim() || loading} className="ml-auto sm:ml-0">
+          <Button size="lg" onClick={() => void scan()} disabled={!text.trim() || loading} className="ml-auto sm:ml-0">
             {loading ? <Loader2 className="animate-spin" /> : <ScanSearch />}
             Scan
           </Button>
         </div>
       </Panel>
 
-      <div aria-live="polite" aria-busy={loading}>
+      <div ref={resultsRef} className="scroll-mt-20" aria-live="polite" aria-busy={loading}>
         <AnimatePresence mode="wait" initial={false}>
           {loading && !result ? (
             <motion.div key="skeleton" exit={{ opacity: 0 }}>
@@ -163,15 +180,15 @@ function ScanResults({ result, view, setView }: { result: ScanResult; view: View
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <Panel title="Risk" bodyClassName="pt-6">
           <RiskMeter score={result.risk_score} level={result.risk_level} />
-          <div className="mt-5 flex items-center justify-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-            <Clock className="size-3" /> scanned in {result.latency_ms.toFixed(1)} ms
+          <div className="mt-5 flex items-center justify-center gap-1.5 font-mono text-sm text-muted-foreground">
+            <Clock className="size-3.5" /> scanned in {result.latency_ms.toFixed(1)} ms
           </div>
         </Panel>
 
         <Panel title="Decision">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <ActionBadge action={action} size="lg" className="self-start" />
-            <p className="text-sm text-muted-foreground">{actionMeta[action].blurb}</p>
+            <p className="text-base text-muted-foreground">{actionMeta[action].blurb}</p>
           </div>
           <ul className="mt-5 space-y-2 border-t border-line pt-4">
             {(result.reasons.length ? result.reasons : ['No sensitive entities detected.']).map((r, i) => (
@@ -180,9 +197,9 @@ function ScanResults({ result, view, setView }: { result: ScanResult; view: View
                 initial={{ opacity: 0, x: -4 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 + i * 0.05 }}
-                className="flex gap-2.5 text-sm"
+                className="flex gap-2.5 text-[0.9375rem] leading-relaxed"
               >
-                <span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground" />
+                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-muted-foreground" />
                 <span className="break-words">{r}</span>
               </motion.li>
             ))}
@@ -192,7 +209,7 @@ function ScanResults({ result, view, setView }: { result: ScanResult; view: View
 
       <Panel
         title="Text"
-        description={nothing ? 'No detections, so the text is sent unchanged.' : 'Hover or focus a highlight for details.'}
+        description={nothing ? 'No detections, so the text is sent unchanged.' : 'Hover or tap a highlight for details.'}
         actions={
           <Tabs value={view} onValueChange={(v) => setView(v as View)}>
             <TabsList>
@@ -205,14 +222,14 @@ function ScanResults({ result, view, setView }: { result: ScanResult; view: View
         <div className={cn('grid gap-5', view === 'split' && 'md:grid-cols-2')}>
           {view === 'split' && (
             <div className="min-w-0">
-              <p className="mb-2 font-mono text-[10.5px] tracking-[0.14em] text-muted-foreground uppercase">Original · stays local</p>
+              <p className="mb-2 pg-eyebrow">Original · stays local</p>
               <div className="rounded-lg border border-line bg-black/20 p-4">
                 <HighlightedText text={result.original} spans={result.spans} />
               </div>
             </div>
           )}
           <div className="min-w-0">
-            <p className="mb-2 font-mono text-[10.5px] tracking-[0.14em] text-muted-foreground uppercase">
+            <p className="mb-2 pg-eyebrow">
               {action === 'BLOCK' ? 'Would be sent · blocked, nothing leaves' : action === 'PRIVATE_ROUTE' ? 'Sent to local model only' : 'Sent to cloud model'}
             </p>
             <div className={cn('rounded-lg border bg-black/20 p-4', action === 'BLOCK' ? 'border-act-block/25 opacity-70' : 'border-line')}>
@@ -227,7 +244,7 @@ function ScanResults({ result, view, setView }: { result: ScanResult; view: View
 
       <Panel title="Detections" description={`${result.spans.length} span${result.spans.length === 1 ? '' : 's'} found`}>
         {nothing ? (
-          <p className="text-sm text-muted-foreground">Nothing sensitive was found in this prompt.</p>
+          <p className="text-base text-muted-foreground">Nothing sensitive was found in this prompt.</p>
         ) : (
           <DetectionsTable spans={result.spans} />
         )}
@@ -240,10 +257,11 @@ function ResultsSkeleton() {
   return (
     <div className="space-y-6">
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-        <Skeleton className="h-64 rounded-xl" />
-        <Skeleton className="h-64 rounded-xl" />
+        <Skeleton className="h-[290px] rounded-xl" />
+        <Skeleton className="h-[290px] rounded-xl" />
       </div>
-      <Skeleton className="h-48 rounded-xl" />
+      <Skeleton className="h-[320px] rounded-xl" />
+      <Skeleton className="h-[240px] rounded-xl" />
     </div>
   )
 }

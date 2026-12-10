@@ -77,15 +77,15 @@ export function HeroDemo() {
           <span className="size-2.5 rounded-full bg-white/10" />
           <span className="size-2.5 rounded-full bg-white/10" />
         </span>
-        <span className="ml-2 font-mono text-[11px] text-muted-foreground">prompt → promptgate → cloud</span>
-        <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+        <span className="ml-2 font-mono text-xs text-muted-foreground">prompt → promptgate → cloud</span>
+        <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
           <ScanLine className={phase === 'scanning' ? 'size-3.5 animate-pulse text-brand' : 'size-3.5'} />
           {phase === 'typing' ? 'waiting' : phase === 'scanning' ? 'scanning' : 'protected'}
         </span>
       </div>
 
       <div className="grid gap-0 md:grid-cols-[1fr_auto]">
-        <div className="min-h-[148px] p-5 font-mono text-[13px] leading-7 sm:p-6 sm:text-sm sm:leading-8" aria-live="off">
+        <div className="min-h-[232px] p-5 font-mono text-sm leading-7 sm:min-h-[168px] sm:p-6 sm:text-base sm:leading-8" aria-live="off">
           <span className="sr-only">
             Example: a Hinglish prompt containing an Aadhaar number, a PAN and a name is scanned and the three
             values are replaced with typed placeholders.
@@ -109,7 +109,7 @@ export function HeroDemo() {
                   className="rounded-[3px] px-0.5"
                   animate={{
                     backgroundColor: alpha(color, hit ? 0.18 : 0),
-                    boxShadow: hit ? `inset 0 -2px 0 ${color}` : 'inset 0 -2px 0 rgba(0,0,0,0)',
+                    boxShadow: `inset 0 -2px 0 ${alpha(color, hit ? 1 : 0)}`,
                   }}
                   transition={{ duration: 0.25 }}
                 >
@@ -127,7 +127,7 @@ export function HeroDemo() {
               key={`${e.type}-${cycle}`}
               initial={false}
               animate={{ opacity: i < found ? 1 : 0.25 }}
-              className="flex items-center gap-2 rounded-md border border-line bg-black/20 px-2.5 py-1.5 font-mono text-[11px]"
+              className="flex items-center gap-2 rounded-md border border-line bg-black/20 px-2.5 py-1.5 font-mono text-xs"
             >
               <span className="size-1.5 rounded-full" style={{ background: entityColor(e.type) }} />
               <span style={{ color: entityColor(e.type) }}>{e.type}</span>
@@ -142,11 +142,11 @@ export function HeroDemo() {
                 exit={{ opacity: 0 }}
                 className="flex w-full flex-wrap items-center gap-2 md:mt-2 md:flex-col md:items-stretch"
               >
-                <span className="flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+                <span className="flex items-center justify-between font-mono text-xs text-muted-foreground">
                   risk
                   <span className="ml-2" style={{ color: levelColor.CRITICAL }}>1.00 CRITICAL</span>
                 </span>
-                <span className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
                   <ArrowRight className="size-3" /> <ActionBadge action="SANITIZE" />
                 </span>
               </motion.div>
@@ -154,7 +154,7 @@ export function HeroDemo() {
           </AnimatePresence>
         </div>
       </div>
-      <p className="border-t border-line px-5 py-2 font-mono text-[10.5px] text-muted-foreground/80">
+      <p className="border-t border-line px-5 py-2 font-mono text-xs text-muted-foreground/80">
         Illustration with Aadhaar set to Sanitize. The default policy blocks a confirmed Aadhaar outright.
       </p>
     </div>

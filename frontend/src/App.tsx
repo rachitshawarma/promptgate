@@ -1,4 +1,3 @@
-import { AnimatePresence } from 'framer-motion'
 import { useEffect } from 'react'
 import { useLocation, useOutlet } from 'react-router'
 import { BackendBanner } from '@/components/layout/BackendBanner'
@@ -29,9 +28,8 @@ export default function App() {
       </a>
       <Navbar />
       <BackendBanner />
-      <AnimatePresence mode="wait" initial={false}>
-        <PageTransition key={location.pathname}>{outlet}</PageTransition>
-      </AnimatePresence>
+      {/* No exit animation: the new page appears at once, so nothing jumps while the old one fades. */}
+      <PageTransition key={location.pathname}>{outlet}</PageTransition>
       <Footer />
     </div>
   )

@@ -1,7 +1,7 @@
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
 import { useEffect } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { levelColor } from '@/lib/theme'
+import { colors, levelColor } from '@/lib/theme'
 
 // Bands follow CLAUDE.md: <0.50 LOW, <0.75 MEDIUM, <0.90 HIGH, else CRITICAL.
 const BANDS = [
@@ -47,8 +47,8 @@ export function RiskMeter({ score, level }: { score: number; level: string }) {
 
   return (
     <div className="flex flex-col items-center">
-      <svg viewBox="0 0 200 112" className="w-full max-w-[240px]" role="img" aria-label={`Risk ${level}, score ${score.toFixed(2)}`}>
-        <path d={arc(0, 1)} stroke="rgba(255,255,255,0.06)" strokeWidth="12" fill="none" strokeLinecap="round" />
+      <svg viewBox="0 0 200 112" className="w-full max-w-[260px]" role="img" aria-label={`Risk ${level}, score ${score.toFixed(2)}`}>
+        <path d={arc(0, 1)} stroke={colors.track} strokeWidth="12" fill="none" strokeLinecap="round" />
         {BANDS.map((b) => (
           <path
             key={b.level}
@@ -59,12 +59,12 @@ export function RiskMeter({ score, level }: { score: number; level: string }) {
             fill="none"
           />
         ))}
-        <motion.line x1={CX} y1={CY} x2={x2} y2={y2} stroke="#ececef" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx={CX} cy={CY} r="6" fill="#0a0b0d" stroke="#ececef" strokeWidth="2" />
+        <motion.line x1={CX} y1={CY} x2={x2} y2={y2} stroke={colors.text} strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx={CX} cy={CY} r="6" fill={colors.bg} stroke={colors.text} strokeWidth="2" />
       </svg>
       <div className="-mt-1 text-center">
-        <motion.p className="text-3xl font-semibold tracking-tight tabular-nums">{shown}</motion.p>
-        <p className="mt-0.5 font-mono text-[11px] font-medium tracking-[0.16em]" style={{ color }}>
+        <motion.p className="text-4xl font-semibold tracking-tight tabular-nums">{shown}</motion.p>
+        <p className="mt-1 font-mono text-sm font-semibold tracking-[0.14em]" style={{ color }}>
           {level} RISK
         </p>
       </div>

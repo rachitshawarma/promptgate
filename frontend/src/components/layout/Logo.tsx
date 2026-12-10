@@ -22,7 +22,7 @@ export function Logo() {
       <span className="grid size-8 place-items-center rounded-lg border border-brand/30 bg-brand/10 text-brand">
         <LogoMark className="size-5" />
       </span>
-      <span className="text-[15px] font-semibold tracking-tight">PromptGate</span>
+      <span className="text-base font-semibold tracking-tight">PromptGate</span>
     </span>
   )
 }

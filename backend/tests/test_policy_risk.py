@@ -122,3 +122,50 @@ def test_reasons_are_readable():
     assert reasons[1] == "Possible person name (MEDIUM, confidence 0.80) -> SANITIZE"
     assert "strongest action: BLOCK" in reasons[-1]
     assert build_reasons([], p, resolve(p, []), 0.0) == ["No sensitive entities detected -> ALLOW"]
+
+
+def test_policy_save_failure_is_reported_not_crashing(tmp_path, monkeypatch) -> None:
+    import os
+
+    import pytest
+
+    from app.policy import PolicySaveError, PolicyStore, default_policy
+
+    store = PolicyStore(tmp_path / "p.yaml")
+
+    def locked(*_a, **_k):
+        raise PermissionError("locked")
+
+    monkeypatch.setattr(os, "replace", locked)
+    with pytest.raises(PolicySaveError):
+        store.save(default_policy())
+    assert not (tmp_path / "p.yaml.tmp").exists()
+
+
+def test_active_policy_severity_drives_detection(tmp_path) -> None:
+    from app.detection.severity import severity_for
+    from app.policy import PolicyStore, default_policy
+
+    store = PolicyStore(tmp_path / "p.yaml")
+    pol = default_policy()
+    pol.entities["IFSC"].severity = "HIGH"
+    store.save(pol)
+    assert severity_for("IFSC") == "HIGH"
+    pol.entities["IFSC"].severity = "LOW"
+    store.save(pol)
+    assert severity_for("IFSC") == "LOW"
+
+
+def test_saving_unchanged_policy_keeps_file_identical(tmp_path) -> None:
+    import shutil
+
+    from app.config import BACKEND_DIR
+    from app.policy import PolicyStore
+
+    target = tmp_path / "policies.yaml"
+    shutil.copy(BACKEND_DIR / "policies.yaml", target)
+    before = target.read_bytes()
+    store = PolicyStore(target)
+    store.save(store.policy)
+    assert target.read_bytes() == before
+    assert PolicyStore(target).policy == store.policy

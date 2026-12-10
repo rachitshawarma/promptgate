@@ -13,7 +13,7 @@ export interface HealthContextValue {
   health: Health | null
   state: HealthState
   notes: HealthNote[]
-  /** Ollama is not reachable (expected in demos): private route uses a preview reply. */
+  /** The router will not use Ollama right now (not running, or demo mode): private route uses the fallback. */
   localModelMissing: boolean
   refresh: () => void
 }
@@ -29,17 +29,19 @@ export function describe(h: Health): HealthNote[] {
     },
     {
       label: 'Cloud model',
-      ok: h.gemini.configured && !h.demo_mode,
+      ok: h.gemini.active,
       detail: h.demo_mode
         ? 'demo mode — mock replies'
         : h.gemini.configured ? `Gemini (${h.gemini.model})` : 'no Gemini key — mock replies',
     },
     {
       label: 'Local model',
-      ok: h.ollama.reachable,
-      detail: h.ollama.reachable
-        ? `Ollama (${h.ollama.model})`
-        : 'Ollama not installed — private route shows architecture preview',
+      ok: h.ollama.active,
+      detail: h.demo_mode
+        ? 'demo mode — private route uses the local fallback reply'
+        : h.ollama.reachable
+          ? `Ollama (${h.ollama.model})`
+          : 'Ollama not running — private route uses the local fallback reply',
     },
     {
       label: 'Policy',

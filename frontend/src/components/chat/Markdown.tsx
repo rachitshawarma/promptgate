@@ -37,7 +37,7 @@ export function Markdown({ text }: { text: string }) {
       while (i < lines.length && !lines[i].startsWith('```')) code.push(lines[i++])
       i++
       blocks.push(
-        <pre key={key++} className="overflow-x-auto rounded-lg border border-line bg-black/30 p-3 font-mono text-xs leading-5">
+        <pre key={key++} className="overflow-x-auto rounded-lg border border-line bg-black/30 p-3 font-mono text-sm leading-6">
           {code.join('\n')}
         </pre>,
       )
@@ -45,6 +45,8 @@ export function Markdown({ text }: { text: string }) {
     }
     if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
       const ordered = /^\s*\d+\./.test(line)
+      // Keep the model's own numbering: lists separated by blank lines must not all restart at 1.
+      const start = ordered ? Number(/^\s*(\d+)\./.exec(line)?.[1] ?? 1) : undefined
       const items: string[] = []
       while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) {
         items.push(lines[i].replace(/^\s*([-*]|\d+\.)\s+/, ''))
@@ -52,7 +54,7 @@ export function Markdown({ text }: { text: string }) {
       }
       const List = ordered ? 'ol' : 'ul'
       blocks.push(
-        <List key={key++} className={ordered ? 'list-decimal space-y-1 pl-5' : 'list-disc space-y-1 pl-5'}>
+        <List key={key++} start={start !== 1 ? start : undefined} className={ordered ? 'list-decimal space-y-1 pl-5' : 'list-disc space-y-1 pl-5'}>
           {items.map((it, j) => <li key={j}>{inline(it)}</li>)}
         </List>,
       )
@@ -73,5 +75,5 @@ export function Markdown({ text }: { text: string }) {
     }
     blocks.push(<p key={key++}>{inline(para.join(' '))}</p>)
   }
-  return <div className="space-y-3 text-sm leading-relaxed break-words">{blocks}</div>
+  return <div className="space-y-3 text-base leading-relaxed break-words">{blocks}</div>
 }

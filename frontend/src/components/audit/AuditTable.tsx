@@ -1,6 +1,6 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ActionBadge } from '@/components/scan/ActionBadge'
-import { entityColor, levelColor } from '@/lib/theme'
+import { entityColor, levelColor, routeLabel } from '@/lib/theme'
 import type { AuditRow } from '@/lib/types'
 
 function formatTime(ts: string): string {
@@ -17,7 +17,7 @@ function Counts({ counts, colored }: { counts: Record<string, number>; colored?:
       {entries.map(([k, n]) => (
         <span
           key={k}
-          className="rounded border border-line px-1.5 py-px font-mono text-[10.5px] whitespace-nowrap"
+          className="rounded border border-line px-1.5 py-px font-mono text-xs whitespace-nowrap"
           style={colored ? { color: entityColor(k) } : undefined}
         >
           {k}×{n}
@@ -29,8 +29,8 @@ function Counts({ counts, colored }: { counts: Record<string, number>; colored?:
 
 export function AuditTable({ rows }: { rows: AuditRow[] }) {
   return (
-    <div className="-mx-5 overflow-x-auto">
-      <Table className="min-w-[960px]">
+    <div className="-mx-5 overflow-x-auto text-sm">
+      <Table className="min-w-[1000px]">
         <TableHeader>
           <TableRow className="border-line hover:bg-transparent">
             <TableHead className="pl-5">Time</TableHead>
@@ -47,21 +47,27 @@ export function AuditTable({ rows }: { rows: AuditRow[] }) {
         <TableBody>
           {rows.map((r) => (
             <TableRow key={r.id} className="border-line">
-              <TableCell className="pl-5 text-xs whitespace-nowrap text-muted-foreground">{formatTime(r.timestamp)}</TableCell>
+              <TableCell className="pl-5 whitespace-nowrap text-muted-foreground">
+                {formatTime(r.timestamp)}
+                <span className="mt-0.5 flex gap-1">
+                  <span className="rounded border border-line px-1 font-mono text-xs">{r.source}</span>
+                  {r.is_demo && <span className="rounded border border-warn/30 px-1 font-mono text-xs text-warn">demo</span>}
+                </span>
+              </TableCell>
               <TableCell><ActionBadge action={r.action} /></TableCell>
-              <TableCell className="font-mono text-xs whitespace-nowrap">
+              <TableCell className="font-mono text-sm whitespace-nowrap">
                 <span style={{ color: levelColor[r.risk_level] }}>{r.risk_level}</span>
                 <span className="ml-1.5 text-muted-foreground">{r.risk_score.toFixed(2)}</span>
               </TableCell>
               <TableCell className="max-w-[240px]"><Counts counts={r.entity_counts} colored /></TableCell>
               <TableCell><Counts counts={r.treatment_counts} /></TableCell>
-              <TableCell className="font-mono text-xs whitespace-nowrap">
-                {r.route}
-                {r.model && <span className="block text-[10.5px] text-muted-foreground">{r.model}</span>}
+              <TableCell className="font-mono text-sm whitespace-nowrap">
+                {r.source === 'scan' ? 'Scan only' : (routeLabel[r.route] ?? r.route)}
+                {r.model && <span className="block text-xs text-muted-foreground">{r.model}</span>}
               </TableCell>
-              <TableCell className="text-right font-mono text-xs tabular-nums">{r.epsilon_used ?? '—'}</TableCell>
-              <TableCell className="text-right font-mono text-xs tabular-nums">{r.prompt_length}</TableCell>
-              <TableCell className="pr-5 text-right font-mono text-xs tabular-nums">{r.latency_ms.toFixed(1)} ms</TableCell>
+              <TableCell className="text-right font-mono text-sm tabular-nums">{r.epsilon_used ?? '—'}</TableCell>
+              <TableCell className="text-right font-mono text-sm tabular-nums">{r.prompt_length}</TableCell>
+              <TableCell className="pr-5 text-right font-mono text-sm tabular-nums">{r.latency_ms.toFixed(1)} ms</TableCell>
             </TableRow>
           ))}
         </TableBody>

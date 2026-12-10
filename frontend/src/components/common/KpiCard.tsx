@@ -14,7 +14,7 @@ export function KpiCard({
   return (
     <div className="pg-card p-5">
       <div className="flex items-center justify-between text-muted-foreground">
-        <span className="text-xs">{label}</span>
+        <span className="text-sm">{label}</span>
         <Icon className="size-4" style={accent ? { color: accent } : undefined} />
       </div>
       {loading ? (
@@ -22,7 +22,7 @@ export function KpiCard({
       ) : (
         <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{value}</p>
       )}
-      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
     </div>
   )
 }

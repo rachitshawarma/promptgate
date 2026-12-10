@@ -26,12 +26,12 @@ export function ActionBadge({
     <span
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap',
-        size === 'lg' ? 'h-10 px-4 font-mono text-sm tracking-wide' : 'h-6 px-2.5 text-[11px]',
+        size === 'lg' ? 'h-11 px-5 font-mono text-base tracking-wide' : 'h-7 px-3 text-xs',
         className,
       )}
       style={{ color: meta.color, borderColor: alpha(meta.color, 0.35), background: alpha(meta.color, 0.1) }}
     >
-      <Icon className={size === 'lg' ? 'size-4' : 'size-3'} />
+      <Icon className={size === 'lg' ? 'size-5' : 'size-3.5'} />
       {label ?? (size === 'lg' ? a : meta.short)}
     </span>
   )

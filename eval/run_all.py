@@ -289,8 +289,9 @@ def main(argv: list[str] | None = None) -> None:
     }
     files = build_files(results, meta, ldp)
     args.out.mkdir(parents=True, exist_ok=True)
-    for stale in args.out.glob("ldp_*.json"):
-        stale.unlink()  # a route skipped in this run must not leave an old file behind
+    if ldp is not None:  # only an LDP run replaces LDP files; --skip-ldp keeps the previous ones
+        for stale in args.out.glob("ldp_*.json"):
+            stale.unlink()  # a route skipped in this run must not leave an old file behind
     for name, payload in files.items():
         (args.out / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     detail = args.out / "detail"

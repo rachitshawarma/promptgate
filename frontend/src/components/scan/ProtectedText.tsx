@@ -33,7 +33,7 @@ export function ProtectedText({
   )
 
   return (
-    <p className="font-mono text-[13px] leading-7 break-words whitespace-pre-wrap">
+    <p className="pg-reading break-words whitespace-pre-wrap">
       {segments === null ? (
         <PlaceholderText text={protectedText} />
       ) : (
@@ -69,7 +69,7 @@ export function ProtectedText({
                       <span
                         key={j}
                         className="rounded-[2px]"
-                        style={{ background: alpha(colors.ldp, 0.28), color: '#ddd3ff' }}
+                        style={{ background: alpha(colors.ldp, 0.28), color: colors.ldpText }}
                       >
                         {ch.c}
                       </span>
@@ -86,7 +86,7 @@ export function ProtectedText({
               <span
                 tabIndex={0}
                 className="cursor-help outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                style={{ borderBottom: '2px dotted rgba(255,255,255,0.28)' }}
+                style={{ borderBottom: `2px dotted ${colors.faint}` }}
               >
                 {seg.text}
               </span>

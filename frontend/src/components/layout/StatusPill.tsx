@@ -1,12 +1,13 @@
 import { CheckCircle2, CircleDashed, Info } from 'lucide-react'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { useState } from 'react'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { useHealth } from '@/hooks/useHealth'
 import { cn } from '@/lib/utils'
 
 const LABEL = {
   checking: 'Checking…',
   ok: 'All systems ready',
-  degraded: 'Running · preview mode',
+  degraded: 'Running · fallback mode',
   offline: 'Backend offline',
 } as const
 
@@ -18,11 +19,13 @@ const DOT = {
 } as const
 
 export function StatusPill({ compact = false }: { compact?: boolean }) {
-  const { state, notes } = useHealth()
+  const { state, notes, health } = useHealth()
+  const [open, setOpen] = useState(false)
 
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
+    // HoverCard + click toggle: opens on hover on a laptop and on tap on a phone.
+    <HoverCard open={open} onOpenChange={setOpen} openDelay={100} closeDelay={80}>
+      <HoverCardTrigger asChild onClick={() => setOpen((o) => !o)}>
         <button
           type="button"
           aria-label={`Backend status: ${LABEL[state]}`}
@@ -40,19 +43,24 @@ export function StatusPill({ compact = false }: { compact?: boolean }) {
           </span>
           {!compact && <span className="whitespace-nowrap">{LABEL[state]}</span>}
         </button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom" align="end" className="max-w-xs p-0">
+      </HoverCardTrigger>
+      <HoverCardContent side="bottom" align="end" className="w-80 border border-line bg-popover p-0 text-sm">
         <div className="space-y-2 p-3 text-left">
-          {state === 'offline' && <p>The API at port 8000 is not responding.</p>}
+          {state === 'offline' && <p>The API is not responding.</p>}
+          {health?.demo_mode && (
+            <p className="rounded-md border border-warn/25 bg-warn/10 px-2 py-1 text-warn">
+              Demo mode: works offline, every reply is a built-in mock.
+            </p>
+          )}
           {state === 'checking' && <p>Contacting the API…</p>}
           {notes.map((n) => (
             <div key={n.label} className="flex items-start gap-2">
               {n.ok ? (
-                <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-ok" />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ok" />
               ) : n.label === 'Local model' ? (
-                <Info className="mt-0.5 size-3.5 shrink-0 text-warn" />
+                <Info className="mt-0.5 size-4 shrink-0 text-warn" />
               ) : (
-                <CircleDashed className="mt-0.5 size-3.5 shrink-0 text-warn" />
+                <CircleDashed className="mt-0.5 size-4 shrink-0 text-warn" />
               )}
               <span>
                 <span className="font-medium">{n.label}:</span>{' '}
@@ -61,7 +69,7 @@ export function StatusPill({ compact = false }: { compact?: boolean }) {
             </div>
           ))}
         </div>
-      </TooltipContent>
-    </Tooltip>
+      </HoverCardContent>
+    </HoverCard>
   )
 }

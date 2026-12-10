@@ -5,50 +5,29 @@ import {
 import { axisProps, chartTooltipProps } from '@/components/common/ChartTooltip'
 import { Panel } from '@/components/common/Panel'
 import { actionMeta, colors, entityColor, levelColor } from '@/lib/theme'
-import { ACTIONS, type AuditRow, type Stats } from '@/lib/types'
+import { ACTIONS, type Stats } from '@/lib/types'
 
-const MIN = 60_000
-const HOUR = 60 * MIN
-const DAY = 24 * HOUR
+// Animations are off: the page refreshes every 15 s and re-animating charts would look jumpy.
+const LEGEND_STYLE = { fontSize: 14, color: colors.muted, paddingTop: 8 }
 
-function bucketSize(rangeMs: number): number {
-  if (rangeMs <= 2 * HOUR) return 5 * MIN
-  if (rangeMs <= 2 * DAY) return HOUR
-  return DAY
+function dayLabel(iso: string, isToday: boolean): string {
+  if (isToday) return 'Today'
+  const d = new Date(`${iso}T12:00:00Z`)
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(undefined, { weekday: 'short' })
 }
 
-function formatBucket(ms: number, size: number): string {
-  const d = new Date(ms)
-  if (size >= DAY) return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
-  return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
-}
-
-/** Requests per time bucket, stacked by action. Bucket size adapts to the data's range. */
-function useActionsOverTime(rows: AuditRow[]) {
-  return useMemo(() => {
-    const times = rows.map((r) => Date.parse(r.timestamp)).filter((t) => !Number.isNaN(t))
-    if (!times.length) return []
-    const min = Math.min(...times)
-    const max = Math.max(...times)
-    const size = bucketSize(max - min)
-    const start = Math.floor(min / size) * size
-    const count = Math.min(200, Math.floor((max - start) / size) + 1)
-    const buckets = Array.from({ length: count }, (_, i) => ({
-      t: start + i * size,
-      label: formatBucket(start + i * size, size),
-      ALLOW: 0, SANITIZE: 0, PRIVATE_ROUTE: 0, BLOCK: 0,
-    }))
-    rows.forEach((r, idx) => {
-      const t = times[idx]
-      const b = buckets[Math.min(count - 1, Math.floor((t - start) / size))]
-      if (b && r.action in actionMeta) b[r.action as keyof typeof actionMeta] += 1
-    })
-    return buckets
-  }, [rows])
-}
-
-export function AuditCharts({ stats, rows }: { stats: Stats; rows: AuditRow[] }) {
-  const overTime = useActionsOverTime(rows)
+export function AuditCharts({ stats }: { stats: Stats }) {
+  // Daily buckets for the last 7 days come from the backend, zero-filled, so the chart never jumps.
+  const overTime = useMemo(
+    () => stats.over_time.map((d, i, all) => ({
+      label: dayLabel(d.time, i === all.length - 1),
+      ALLOW: d.by_action.ALLOW ?? 0,
+      SANITIZE: d.by_action.SANITIZE ?? 0,
+      PRIVATE_ROUTE: d.by_action.PRIVATE_ROUTE ?? 0,
+      BLOCK: d.by_action.BLOCK ?? 0,
+    })),
+    [stats],
+  )
   const entities = useMemo(
     () => Object.entries(stats.by_entity_type).map(([type, count]) => ({ type, count })).sort((a, b) => b.count - a.count),
     [stats],
@@ -60,15 +39,15 @@ export function AuditCharts({ stats, rows }: { stats: Stats; rows: AuditRow[] })
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
-      <Panel title="Actions over time" description="Requests per interval, by policy decision" className="lg:col-span-3">
-        <div className="h-64">
+      <Panel title="Actions per day" description="Last 7 days, by policy decision" className="lg:col-span-3">
+        <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={overTime} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
+            <BarChart data={overTime} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={colors.grid} />
-              <XAxis dataKey="label" {...axisProps} minTickGap={24} />
+              <XAxis dataKey="label" {...axisProps} interval={0} />
               <YAxis allowDecimals={false} {...axisProps} axisLine={false} />
               <Tooltip {...chartTooltipProps} />
-              <RLegend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: colors.muted, paddingTop: 8 }} />
+              <RLegend iconType="circle" iconSize={10} wrapperStyle={LEGEND_STYLE} />
               {ACTIONS.map((a, i) => (
                 <Bar
                   key={a}
@@ -78,7 +57,8 @@ export function AuditCharts({ stats, rows }: { stats: Stats; rows: AuditRow[] })
                   fill={actionMeta[a].color}
                   fillOpacity={0.85}
                   radius={i === ACTIONS.length - 1 ? [3, 3, 0, 0] : 0}
-                  maxBarSize={28}
+                  maxBarSize={56}
+                  isAnimationActive={false}
                 />
               ))}
             </BarChart>
@@ -87,10 +67,11 @@ export function AuditCharts({ stats, rows }: { stats: Stats; rows: AuditRow[] })
       </Panel>
 
       <Panel title="Entity types detected" description="Total detections by type, coloured by group" className="lg:col-span-2">
-        {entities.length === 0 ? (
-          <p className="py-16 text-center text-sm text-muted-foreground">No entities detected yet.</p>
-        ) : (
-          <div style={{ height: Math.max(180, entities.length * 30) }}>
+        {/* Fixed height (fits all 14 types) so the panel never resizes when data arrives. */}
+        <div className="h-80">
+          {entities.length === 0 ? (
+            <p className="grid h-full place-items-center text-base text-muted-foreground">No entities detected yet.</p>
+          ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={entities} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
                 <CartesianGrid horizontal={false} stroke={colors.grid} />
@@ -98,19 +79,20 @@ export function AuditCharts({ stats, rows }: { stats: Stats; rows: AuditRow[] })
                 <YAxis
                   type="category"
                   dataKey="type"
-                  width={92}
+                  width={108}
                   {...axisProps}
                   axisLine={false}
-                  tick={{ fill: colors.muted, fontSize: 11, fontFamily: 'JetBrains Mono Variable, monospace' }}
+                  interval={0}
+                  tick={{ fill: colors.muted, fontSize: 13, fontFamily: 'JetBrains Mono Variable, monospace' }}
                 />
                 <Tooltip {...chartTooltipProps} />
-                <Bar dataKey="count" name="Detections" radius={[0, 3, 3, 0]} maxBarSize={18}>
+                <Bar dataKey="count" name="Detections" radius={[0, 3, 3, 0]} maxBarSize={20} isAnimationActive={false}>
                   {entities.map((e) => <Cell key={e.type} fill={entityColor(e.type)} fillOpacity={0.85} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
-          </div>
-        )}
+          )}
+        </div>
       </Panel>
 
       <Panel title="Risk levels" description="Share of requests per risk band">
@@ -118,22 +100,22 @@ export function AuditCharts({ stats, rows }: { stats: Stats; rows: AuditRow[] })
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Tooltip {...chartTooltipProps} />
-              <Pie data={levels} dataKey="count" nameKey="level" innerRadius="62%" outerRadius="88%" paddingAngle={2} stroke="none">
+              <Pie data={levels} dataKey="count" nameKey="level" innerRadius="62%" outerRadius="88%" paddingAngle={2} stroke="none" isAnimationActive={false}>
                 {levels.map((l) => <Cell key={l.level} fill={levelColor[l.level]} />)}
               </Pie>
             </PieChart>
           </ResponsiveContainer>
           <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
             <div>
-              <p className="text-2xl font-semibold tabular-nums">{stats.total}</p>
-              <p className="text-[11px] text-muted-foreground">requests</p>
+              <p className="text-3xl font-semibold tabular-nums">{stats.total}</p>
+              <p className="text-sm text-muted-foreground">requests</p>
             </div>
           </div>
         </div>
-        <ul className="mt-3 grid grid-cols-2 gap-2 text-xs">
+        <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
           {['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].map((l) => (
             <li key={l} className="flex items-center gap-2">
-              <span className="size-2 rounded-full" style={{ background: levelColor[l] }} />
+              <span className="size-2.5 rounded-full" style={{ background: levelColor[l] }} />
               <span className="text-muted-foreground">{l}</span>
               <span className="ml-auto tabular-nums">{stats.by_risk_level[l] ?? 0}</span>
             </li>

@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/common/EmptyState'
 import { ChatTurnView, type ChatTurn } from '@/components/chat/ChatTurnView'
 import { useHealth } from '@/hooks/useHealth'
 import { api, isOffline } from '@/lib/api'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { CHAT_SUGGESTIONS } from '@/lib/examples'
 import type { ChatMessage } from '@/lib/types'
 
@@ -37,6 +38,7 @@ export default function Chat() {
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const { refresh, localModelMissing, health } = useHealth()
   const busy = turns.some((t) => t.status === 'pending')
+  usePageTitle('Chat')
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -84,8 +86,8 @@ export default function Chat() {
 
   const cloudNote = health
     ? health.demo_mode
-      ? 'Demo mode: replies are previews.'
-      : health.gemini.configured ? `Cloud: Gemini (${health.gemini.model})` : 'No Gemini key: cloud replies are previews.'
+      ? 'Demo mode: replies are built-in mocks.'
+      : health.gemini.configured ? `Cloud: Gemini (${health.gemini.model})` : 'No Gemini key: cloud replies are built-in mocks.'
     : null
 
   return (
@@ -115,7 +117,7 @@ export default function Chat() {
                     key={s}
                     type="button"
                     onClick={() => send(s)}
-                    className="rounded-lg border border-line bg-surface-2/60 px-4 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:border-white/15 hover:text-foreground"
+                    className="rounded-lg border border-line bg-surface-2/60 px-4 py-3 text-left text-base text-muted-foreground transition-colors hover:border-line-strong hover:text-foreground"
                   >
                     {s}
                   </button>
@@ -153,15 +155,15 @@ export default function Chat() {
                 }
               }}
               rows={1}
-              maxLength={50000}
+              maxLength={20000}
               placeholder="Message PromptGate…"
-              className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-muted-foreground/60 focus-visible:outline-none [field-sizing:content]"
+              className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-1.5 text-base outline-none placeholder:text-muted-foreground/60 focus-visible:outline-none [field-sizing:content]"
             />
             <Button type="submit" size="icon" disabled={!draft.trim() || busy} aria-label="Send">
               <ArrowUp />
             </Button>
           </div>
-          <p className="mt-2 px-1 text-[11px] text-muted-foreground">
+          <p className="mt-2 px-1 text-sm text-muted-foreground">
             Enter to send · Shift+Enter for a new line{cloudNote ? ` · ${cloudNote}` : ''}
           </p>
         </form>

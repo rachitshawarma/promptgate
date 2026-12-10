@@ -53,7 +53,7 @@ export function EntityRow({
       </Select>
 
       <div className="col-span-2 flex items-center gap-3 md:col-span-1">
-        <label htmlFor={id} className="shrink-0 font-mono text-[11px] text-muted-foreground">ε</label>
+        <label htmlFor={id} className="shrink-0 font-mono text-xs text-muted-foreground">ε</label>
         <Slider
           id={id}
           aria-label={`${type} epsilon`}

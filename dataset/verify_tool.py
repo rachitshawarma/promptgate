@@ -174,12 +174,17 @@ def apply_corrections(prompts: list[dict[str, Any]], rows_a: list[dict[str, str]
             keep.append(s)
         verified.append({**p, "spans": keep, "verified": True})
     seen: set[str] = set()
+    by_id = {v["id"]: v for v in verified}
     for ra, rb in zip(rows_a, rows_b):
         pid = ra["prompt_id"]
         if pid in seen:
             continue
         seen.add(pid)
-        prompt = next(v for v in verified if v["id"] == pid)
+        prompt = by_id.get(pid)
+        if prompt is None:  # a CSV row for a prompt that is not in the jsonl: report, don't crash
+            disagreements.append({"span_id": f"{pid}#unknown", "type": "", "span_text": "",
+                                  "checker_A": "", "checker_B": "", "prompt": "prompt id not in the dataset"})
+            continue
         for etype, value in dict.fromkeys(parse_missing(ra.get("missing", "")) + parse_missing(rb.get("missing", ""))):
             start = prompt["text"].find(value)
             end = start + len(value)

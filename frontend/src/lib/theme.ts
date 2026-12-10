@@ -10,7 +10,14 @@ export const colors = {
   line: 'rgba(255,255,255,0.08)',
   grid: 'rgba(255,255,255,0.06)',
   text: '#ececef',
-  muted: '#8b919c',
+  textSoft: '#cfd2d8',
+  muted: '#9ea4ae',
+  dim: 'rgba(255,255,255,0.45)',
+  faint: 'rgba(255,255,255,0.28)',
+  track: 'rgba(255,255,255,0.06)',
+  chip: 'rgba(255,255,255,0.08)',
+  popover: '#14171b',
+  ldpText: '#ddd3ff',
   brand: '#2dd4bf',
   ldp: '#a78bfa',
 } as const
@@ -71,7 +78,7 @@ export const treatmentMeta: Record<Treatment, { label: string; hint: string }> =
 export const routeLabel: Record<string, string> = {
   gemini: 'Gemini · cloud',
   ollama: 'Ollama · local',
-  mock: 'Mock',
+  mock: 'Mock reply',
   none: 'Not sent',
 }
 

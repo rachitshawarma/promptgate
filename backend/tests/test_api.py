@@ -21,7 +21,8 @@ def chat(client, *texts):
 
 def test_health_in_demo_mode(client):
     body = client.get("/health").json()
-    assert body["demo_mode"] is True and body["ollama"]["reachable"] is False
+    assert body["demo_mode"] is True and body["ollama"]["active"] is False
+    assert body["gemini"]["active"] is False and body["warmup_ms"] is not None
     assert {"ner", "gemini", "ollama", "demo_mode"} <= set(body)
 
 
@@ -60,7 +61,8 @@ def test_chat_sanitize_restores_reply(client):
 
 def test_chat_private_route(client):
     b = chat(client, "mera password Summer@2026 hai, help me log in").json()
-    assert b["action"] == "PRIVATE_ROUTE" and b["route"] == "mock" and b["model"] == "mock-llm"
+    assert b["action"] == "PRIVATE_ROUTE" and b["route"] == "mock" and b["model"] == "mock-local"
+    assert "stayed on this machine" in b["reply"]
     assert b["sent_text"] == b["original"]  # not sanitised: it stays on the local route
 
 
@@ -90,10 +92,13 @@ def test_audit_has_metadata_only(client, tmp_path):
     secret_texts = [f"my aadhaar {AADHAAR}", f"password: hunter2xyz9 and key {KEY}", f"PAN {PAN} Rahul Sharma"]
     for t in secret_texts:
         chat(client, t)
+    client.post("/v1/scan", json={"text": secret_texts[0]})
     rows = client.get("/v1/audit?limit=10").json()
-    assert len(rows) == 3
+    assert len(rows) == 4 and rows[0]["source"] == "scan" and rows[0]["route"] == "none"
     assert set(rows[0]) == {"id", "timestamp", "risk_score", "risk_level", "action", "entity_counts",
-                            "treatment_counts", "epsilon_used", "route", "model", "prompt_length", "latency_ms"}
+                            "treatment_counts", "epsilon_used", "route", "model", "prompt_length", "latency_ms",
+                            "source", "is_demo"}
+    rows = rows[1:]
     blob = json.dumps(rows) + json.dumps(client.get("/v1/stats").json())
     raw = sqlite3.connect(tmp_path / "t.db")
     dump = "\n".join(str(row) for row in raw.execute("SELECT * FROM audit"))
@@ -110,6 +115,8 @@ def test_stats(client):
     assert s["total"] == 3 and s["by_action"] == {"ALLOW": 1, "SANITIZE": 1, "BLOCK": 1}
     assert s["by_entity_type"]["PAN"] == 1 and s["avg_latency_ms"] >= 0
     assert sum(p["count"] for p in s["over_time"]) == 3 and "by_risk_level" in s
+    assert len(s["over_time"]) == 7 and s["over_time"][-1]["by_action"]["BLOCK"] == 1
+    assert s["demo_rows"] == 0
 
 
 def test_policy_roundtrip_and_effect(client):
@@ -137,10 +144,14 @@ def test_perturbed_span_with_seed_is_repeatable_and_adds_note(client):
     pol = client.get("/v1/policy").json()
     pol["global"]["demo_seed"] = 99
     client.put("/v1/policy", json=pol)
-    text = "my phone is 9876543210"
+    text = "Mera order number 598259791904 hai"
     a = client.post("/v1/scan", json={"text": text}).json()
     b = client.post("/v1/scan", json={"text": text}).json()
     assert a["protected_text"] == b["protected_text"]
+    assert next(s for s in a["spans"] if s["type"] == "AADHAAR")["treatment"] == "perturbed"
+    c = chat(client, text).json()
+    assert c["system_note"] == LDP_NOTE and c["sent_text"] == a["protected_text"]
+    assert chat(client, "hello there?").json()["system_note"] is None
 
 
 def test_ldp_note_added_only_when_perturbed():
@@ -168,7 +179,7 @@ def test_router_falls_back_to_mock_with_reason():
     r = send("SANITIZE", msgs, False, base)
     assert r.route == "mock" and r.fallback_reason == "GEMINI_API_KEY not set"
     r = send("PRIVATE_ROUTE", msgs, False, base)  # nothing listens on port 9
-    assert r.route == "mock" and r.fallback_reason.startswith("ollama failed")
+    assert r.route == "mock" and r.fallback_reason.startswith("Ollama not reachable")
     assert "[PERSON_1]" in r.reply
     r = send("ALLOW", msgs, False, replace(base, gemini_api_key="fake-key-123"))
     assert r.route == "mock" and r.fallback_reason.startswith("gemini failed")

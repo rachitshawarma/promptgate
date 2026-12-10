@@ -13,6 +13,7 @@ import { useApi } from '@/hooks/useApi'
 import { api, isOffline } from '@/lib/api'
 import { defaultPolicy } from '@/lib/policyDefaults'
 import { groupMeta, groupOf, type EntityGroup } from '@/lib/theme'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { ENTITY_TYPES, type Policy } from '@/lib/types'
 
 function TauSlider({
@@ -24,16 +25,15 @@ function TauSlider({
   max: number
   onChange: (v: number) => void
 }) {
-  const id = `tau-${label}`
+  const id = `tau-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
   return (
     <div>
       <div className="mb-2.5 flex items-center justify-between">
-        <label htmlFor={id} className="text-sm">{label}</label>
-        <span className="font-mono text-xs tabular-nums">{value.toFixed(2)}</span>
+        <span id={id} className="text-sm">{label}</span>
+        <span className="font-mono text-sm tabular-nums">{value.toFixed(2)}</span>
       </div>
       <Slider
-        id={id}
-        aria-label={label}
+        aria-labelledby={id}
         min={0}
         max={1}
         step={0.01}
@@ -45,6 +45,7 @@ function TauSlider({
 }
 
 export default function PolicyPage() {
+  usePageTitle('Policy')
   const remote = useApi(api.policy)
   // `saved` = last policy known to be in policies.yaml; `draft` = the form (null = unchanged).
   const [savedOverride, setSaved] = useState<Policy | null>(null)
@@ -138,7 +139,7 @@ export default function PolicyPage() {
                 }
                 bodyClassName="py-1"
               >
-                <div className="hidden grid-cols-[180px_150px_170px_1fr] gap-x-4 border-b border-line pt-2 pb-2 text-[11px] text-muted-foreground md:grid">
+                <div className="hidden grid-cols-[180px_150px_170px_1fr] gap-x-4 border-b border-line pt-2 pb-2 text-xs text-muted-foreground md:grid">
                   <span>Entity</span><span>Severity</span><span>Action</span><span>LDP budget ε (lower = more noise)</span>
                 </div>
                 {ENTITY_TYPES.filter((t) => groupOf(t) === g && draft.entities[t]).map((t) => (

@@ -97,7 +97,7 @@ def select_subset(per_lang: int = 100, seed: int = SUBSET_SEED, policy: Policy |
     for lang in ("en", "hi"):
         pos: list[Item] = []
         neg: list[Item] = []
-        for split in ("test", "val", "train"):
+        for split in ("test", "val"):  # never train: the MuRIL model was fine-tuned on it
             rows = [r for r in load_split(split) if r["lang"] == lang]
             rng.shuffle(rows)
             for r in rows:

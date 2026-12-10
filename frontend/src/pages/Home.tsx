@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { ArrowRight, Gauge, MessageSquare, Radar, Scale, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { HeroDemo } from '@/components/home/HeroDemo'
-import { entityColor, ease, groupMeta, groupOf } from '@/lib/theme'
+import { entityColor, ease, groupMeta, groupOf, alpha } from '@/lib/theme'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { ENTITY_TYPES } from '@/lib/types'
 
 const STEPS: { icon: LucideIcon; title: string; body: string }[] = [
@@ -20,6 +21,7 @@ const fade = (delay: number) => ({
 })
 
 export default function Home() {
+  usePageTitle()
   return (
     <div className="space-y-20 sm:space-y-28">
       <section className="relative pt-4 text-center sm:pt-10">
@@ -54,7 +56,7 @@ export default function Home() {
 
       <section aria-labelledby="how">
         <div className="mb-8 text-center">
-          <p className="mb-2 font-mono text-[11px] tracking-[0.18em] text-brand uppercase">How it works</p>
+          <p className="mb-2 font-mono text-xs tracking-[0.18em] text-brand uppercase">How it works</p>
           <h2 id="how" className="text-2xl font-semibold tracking-tight sm:text-3xl">Four steps, all on your machine</h2>
         </div>
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -95,12 +97,12 @@ export default function Home() {
           <div className="space-y-3">
             {(Object.keys(groupMeta) as (keyof typeof groupMeta)[]).map((g) => (
               <div key={g} className="flex flex-wrap items-center gap-2">
-                <span className="w-full shrink-0 text-xs text-muted-foreground sm:w-40">{groupMeta[g].label}</span>
+                <span className="w-full shrink-0 text-sm text-muted-foreground sm:w-44">{groupMeta[g].label}</span>
                 {ENTITY_TYPES.filter((t) => groupOf(t) === g).map((t) => (
                   <span
                     key={t}
-                    className="rounded-md border px-2 py-0.5 font-mono text-[11px]"
-                    style={{ color: entityColor(t), borderColor: `${entityColor(t)}40`, background: `${entityColor(t)}14` }}
+                    className="rounded-md border px-2 py-0.5 font-mono text-sm"
+                    style={{ color: entityColor(t), borderColor: alpha(entityColor(t), 0.25), background: alpha(entityColor(t), 0.08) }}
                   >
                     {t}
                   </span>

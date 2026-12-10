@@ -585,3 +585,21 @@ def test_cli_table_format():
     table = format_table("PAN ABCPE1234F", out.spans)
     assert "PAN" in table and "ABCPE1234F" in table and "conf" in table
     assert format_table("x", []) == "(no entities found)"
+
+
+# ---- context words (CLAUDE.md list only) ------------------------------------------------
+def test_word_demo_does_not_weaken_a_real_aadhaar() -> None:
+    from app.detection import detect
+
+    a = make_aadhaar(11)
+    span = next(s for s in detect(f"let me demo this: my aadhaar is {a}").spans if s.type == "AADHAAR")
+    assert span.confidence >= 0.85  # still BLOCKed by the default policy
+
+
+def test_penalty_and_boost_words_follow_spec() -> None:
+    from app.detection.context import adjust_confidence
+
+    t = "sample aadhaar 1234"
+    assert abs(adjust_confidence(t, 15, 19, 0.97) - 0.77) < 1e-9  # +0.10 boost, -0.30 penalty
+    t = "mera bhai 1234"
+    assert adjust_confidence(t, 10, 14, 0.55) == 0.55  # bare "mera" is not a boost word

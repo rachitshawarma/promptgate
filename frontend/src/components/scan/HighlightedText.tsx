@@ -18,7 +18,7 @@ export function HighlightedText({ text, spans }: { text: string; spans: Span[] }
   const segments = useMemo(() => originalSegments(text, spans), [text, spans])
 
   return (
-    <p className="font-mono text-[13px] leading-7 break-words whitespace-pre-wrap">
+    <p className="pg-reading break-words whitespace-pre-wrap">
       {segments.map((seg, i) => {
         if (!seg.span) return <span key={i}>{seg.text}</span>
         const color = entityColor(seg.span.type)

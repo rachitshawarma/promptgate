@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import threading
+import time
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -122,6 +123,47 @@ def resolve(policy: Policy, spans: Sequence[Span]) -> Decision:
     return Decision(overall, actions)
 
 
+def _fmt_num(v: float) -> str:
+    return f"{v:.2f}" if round(v, 2) == v else repr(v)
+
+
+def dump_policy(policy: Policy) -> str:
+    """The same readable, aligned layout as the hand-written policies.yaml, so saving an
+    unchanged policy (e.g. from the Policy page) leaves the file byte-for-byte identical."""
+    g = policy.global_
+    seed = "null" if g.demo_seed is None else str(g.demo_seed)
+    lines = [
+        "global:",
+        f"  tau_high: {_fmt_num(g.tau_high)}",
+        f"  tau_low: {_fmt_num(g.tau_low)}",
+        f"  demo_seed: {seed}",
+        "",
+        "entities:",
+    ]
+    for name, ent in policy.entities.items():
+        parts = [f"severity: {ent.severity + ',':<9}", f"action: {ent.action + ',':<14}", f"epsilon: {ent.epsilon!r}"]
+        if ent.min_confidence is not None:
+            parts[-1] += ","
+            parts.append(f"min_confidence: {ent.min_confidence!r}")
+        lines.append(f"  {name + ':':<11} {{ {' '.join(parts)} }}")
+    return _HEADER + "\n".join(lines) + "\n"
+
+
+class PolicySaveError(RuntimeError):
+    """policies.yaml could not be written (e.g. locked by an editor or antivirus on Windows)."""
+
+
+def _replace_with_retry(tmp: Path, target: Path, attempts: int = 5) -> None:
+    for i in range(attempts):
+        try:
+            os.replace(tmp, target)
+            return
+        except PermissionError:
+            if i == attempts - 1:
+                raise
+            time.sleep(0.1 * (i + 1))
+
+
 class PolicyStore:
     """Holds the active policy; falls back to defaults if the file is missing or invalid."""
 
@@ -130,6 +172,10 @@ class PolicyStore:
         self._lock = threading.Lock()
         self.load_error: str | None = None
         self._policy = self._load()
+        self._publish()
+
+    def _publish(self) -> None:
+        detection_severity.set_active({k: v.severity for k, v in self._policy.entities.items()})
 
     def _load(self) -> Policy:
         try:
@@ -148,16 +194,25 @@ class PolicyStore:
     def reload(self) -> Policy:
         with self._lock:
             self._policy = self._load()
+            self._publish()
             return self._policy
 
     def save(self, policy: Policy) -> Policy:
         """Persist an already-validated policy atomically, then make it active."""
-        text = _HEADER + yaml.safe_dump(policy.to_dict(), sort_keys=False, default_flow_style=None)
+        text = dump_policy(policy)
         with self._lock:
             tmp = self.path.with_suffix(".yaml.tmp")
-            tmp.write_text(text, encoding="utf-8")
-            os.replace(tmp, self.path)
+            try:
+                tmp.write_text(text, encoding="utf-8", newline="\n")
+                _replace_with_retry(tmp, self.path)
+            except OSError as exc:
+                tmp.unlink(missing_ok=True)
+                raise PolicySaveError(
+                    f"Could not write {self.path.name} ({type(exc).__name__}). "
+                    "Close it in any editor and try again."
+                ) from exc
             self._policy = policy
             self.load_error = None
+            self._publish()
         detection_severity.clear_cache()
         return policy

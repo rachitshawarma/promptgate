@@ -2,12 +2,12 @@ import { colors } from '@/lib/theme'
 
 /** Shared Recharts tooltip styling so every chart matches the theme. */
 export const chartTooltipProps = {
-  cursor: { fill: 'rgba(255,255,255,0.03)', stroke: colors.line },
+  cursor: { fill: colors.track, stroke: colors.line },
   contentStyle: {
-    background: '#14171b',
+    background: colors.popover,
     border: `1px solid ${colors.line}`,
     borderRadius: 8,
-    fontSize: 12,
+    fontSize: 14,
     color: colors.text,
     boxShadow: '0 10px 30px rgba(0,0,0,0.4)',
   },
@@ -17,7 +17,7 @@ export const chartTooltipProps = {
 
 export const axisProps = {
   stroke: colors.muted,
-  tick: { fill: colors.muted, fontSize: 11 },
+  tick: { fill: colors.muted, fontSize: 13 },
   tickLine: false,
   axisLine: { stroke: colors.line },
 } as const

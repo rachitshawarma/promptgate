@@ -142,7 +142,7 @@ class Values:
         return pan.lower() if self.rng.random() < 0.08 else pan
 
     def gstin(self) -> str:
-        state = f"{self.rng.randint(1, 37):02d}"
+        state = f"{self.rng.randint(1, 37):02d}"  # 01-37; code 38 (Ladakh) left out so seed 42 still reproduces the committed dataset
         body = state + self._pan_core() + self.rng.choice("123456789A") + "Z"
         return body + gstin_check_char(body)
 
@@ -369,7 +369,11 @@ def generate(seed: int = SEED) -> dict[str, list[Prompt]]:
         made: list[Prompt] = []
         i = 0
         order = items[:]
+        max_tries = 50 * n + 1000  # a pool with too few distinct outputs must fail, not hang
         while len(made) < n:
+            if i >= max_tries:
+                raise RuntimeError(f"{split}/{lang}: only {len(made)} unique prompts after {i} tries; "
+                                   "add templates or lower the split size")
             if i % len(order) == 0:
                 rng.shuffle(order)  # round robin over templates so every template gets used evenly
             tpl = order[i % len(order)]

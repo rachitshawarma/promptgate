@@ -20,6 +20,7 @@
     --color-surface: var(--pg-surface);
     --color-surface-2: var(--pg-surface-2);
     --color-line: var(--pg-line);
+    --color-line-strong: var(--pg-line-strong);
     --color-brand: var(--pg-brand);
     --color-brand-fg: var(--pg-brand-fg);
     --color-grp-id: var(--pg-grp-id);
@@ -87,6 +88,15 @@
     --pg-surface: #101215;
     --pg-surface-2: #15181c;
     --pg-line: rgb(255 255 255 / 0.08);
+    --pg-line-strong: rgb(255 255 255 / 0.2);
+    --pg-fg: #ececef;
+    --pg-fg-soft: #cfd2d8;
+    --pg-muted: #9ea4ae; /* a touch brighter than usual: projectors wash out grey text */
+    --pg-dim: rgb(255 255 255 / 0.45);
+    --pg-faint: rgb(255 255 255 / 0.28);
+    --pg-track: rgb(255 255 255 / 0.06);
+    --pg-chip: rgb(255 255 255 / 0.08);
+    --pg-ldp-fg: #ddd3ff;
     --pg-brand: #2dd4bf;
     --pg-brand-fg: #04201c;
 
@@ -109,7 +119,7 @@
     --pg-ok: #3fcf8e;
 
     --background: var(--pg-bg);
-    --foreground: #ececef;
+    --foreground: var(--pg-fg);
     --card: var(--pg-surface);
     --card-foreground: #ececef;
     --popover: #14171b;
@@ -119,7 +129,7 @@
     --secondary: #1a1d22;
     --secondary-foreground: #ececef;
     --muted: #1a1d22;
-    --muted-foreground: #8b919c;
+    --muted-foreground: var(--pg-muted);
     --accent: #1c2026;
     --accent-foreground: #ececef;
     --destructive: var(--pg-act-block);
@@ -183,6 +193,26 @@
     border: 1px solid var(--pg-line);
     border-radius: var(--radius-xl);
     backdrop-filter: blur(10px);
+  }
+  /* Small uppercase label above a block ("ORIGINAL · STAYS LOCAL"). */
+  .pg-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pg-muted);
+  }
+  /* Prompt / protected text: the core visual of the demo, sized to read from the back row. */
+  .pg-reading {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    line-height: 1.85;
+  }
+  @media (min-width: 1024px) {
+    .pg-reading {
+      font-size: 1rem;
+    }
   }
   .pg-hero-glow {
     background: radial-gradient(closest-side, color-mix(in oklab, var(--pg-brand) 18%, transparent), transparent);

@@ -34,7 +34,19 @@ def _load(path: str) -> dict[str, str]:
     return severities
 
 
+# Set by the running app's PolicyStore so detection uses the *active* policy (which may live in
+# another file, e.g. a temp copy in tests) instead of re-reading backend/policies.yaml.
+_active: dict[str, str] | None = None
+
+
+def set_active(severities: dict[str, str] | None) -> None:
+    global _active
+    _active = dict(severities) if severities is not None else None
+
+
 def severity_for(entity_type: str, policies_path: Path | None = None) -> str:
+    if policies_path is None and _active is not None:
+        return _active.get(entity_type, "LOW")
     path = str(policies_path or BACKEND_DIR / "policies.yaml")
     return _load(path).get(entity_type, "LOW")
 

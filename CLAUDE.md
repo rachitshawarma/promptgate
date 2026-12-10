@@ -47,7 +47,7 @@ PromptGate is a privacy middleware that sits between users and cloud LLMs. Every
 - A rule match that passes validation gets **0.97**.
 - A value in the correct format that fails validation (e.g. 12 digits failing Verhoeff) gets **0.55**. It is kept, not dropped.
 - Context words nearby (aadhaar, aadhar, pan card, upi, password, mera number, phone) add **+0.10**.
-- Words like example, sample, dummy, test or xxxx subtract **0.30**.
+- Words like example, sample, dummy, test or xxxx subtract **0.30**. Only these (plus plurals/Hindi equivalents): "demo", "fake" or bare "mera" must never change confidence.
 - Clamp the result to [0,1].
 - NER confidence comes from the model (MuRIL: softmax(logits / T), averaged over the entity's words). Matches found only in the gazetteer get **0.60**.
 
@@ -100,22 +100,23 @@ After the LLM replies, swap the placeholders back to their original values. Pert
 - `PROMPTGATE_DEMO_MODE=true` forces the mock everywhere.
 
 ## API (FastAPI, JSON, CORS for http://localhost:5173)
-- `GET /health` returns the status of the NER model, Gemini, Ollama and demo mode. *(Implemented.)*
+- `GET /health` returns the status of the NER model, Gemini, Ollama (`active` = what the router really uses), demo mode, policy and `warmup_ms`.
 - `POST /v1/scan {text}` returns `{original, protected_text, spans:[{start,end,type,text,confidence,severity,source,treatment}], risk_score, risk_level, action, reasons, latency_ms}`.
-- `POST /v1/chat {messages:[...]}` returns the scan result plus `{sent_text, route, model, reply, restored_reply}`.
-- `GET /v1/audit?limit=100`
+- `POST /v1/chat {messages:[...]}` returns the scan result plus `{sent_text, route, model, reply, restored_reply, fallback_reason, llm_latency_ms, system_note}`.
+- `GET /v1/audit?limit=100`; `DELETE /v1/audit/demo` removes seeded demo rows only.
 - `GET /v1/stats` returns counts by action, entity type and risk level, the average latency, and counts over time.
 - `GET /v1/policy` and `PUT /v1/policy` (validated, then saved to `policies.yaml`).
 - `GET /v1/results` reads `eval/results/*.json` if any exist.
 
 ## Audit (SQLite, `backend/promptgate.db`)
-- Store: id, timestamp, risk_score, risk_level, action, entity counts by type, treatment counts, epsilon used, route, model, prompt_length, latency_ms.
+- Store: id, timestamp, risk_score, risk_level, action, entity counts by type, treatment counts, epsilon used, route, model, prompt_length, latency_ms, source (`scan`|`chat`), is_demo.
+- Both `/v1/scan` and `/v1/chat` are logged. `scripts/seed_demo.py` writes `is_demo=1` rows.
 - **NEVER store prompt text, detected values or replies.**
 
 ## Rules
 - No paid services. Everything must run on a normal Windows laptop.
 - The API must never crash. If spaCy, Gemini or Ollama is missing, degrade gracefully and report it in `/health`.
-- Load models once at startup (FastAPI lifespan), never inside a request.
+- Load models once at startup (FastAPI lifespan), never inside a request, then run one warm-up scan.
 - Python 3.11, type hints everywhere, a pytest test for every module, small focused files.
 - Never put real personal data anywhere. Tests and demos use generated fake values. Aadhaar, PAN and GSTIN values in tests must be generated so that their checksums are valid.
 - Frontend: React + Vite + TypeScript + Tailwind CSS + shadcn/ui + Framer Motion + Recharts + Lucide icons, dark theme. The full UI is built later in its own step.
@@ -126,17 +127,20 @@ After the LLM replies, swap the placeholders back to their original values. Pert
 ```
 promptgate/
 ├─ CLAUDE.md
+├─ README.md               # overview, mermaid architecture, setup/start/tests
+├─ DEMO.md                 # 5-minute demo script
 ├─ .env.example            # template; the real one is backend/.env (gitignored)
 ├─ backend/
 │  ├─ app/
-│  │  ├─ main.py           # FastAPI app, lifespan (loads spaCy once), /health
-│  │  ├─ config.py         # env settings (GEMINI_API_KEY, OLLAMA_MODEL, PROMPTGATE_DEMO_MODE)
-│  │  ├─ detection.py      # (stub) regex + validators + NER
-│  │  ├─ risk.py           # (stub) risk scoring
-│  │  ├─ policy.py         # (stub) policies.yaml load/validate/resolve
-│  │  ├─ protect.py        # (stub) redaction + selective LDP + restore
-│  │  ├─ router.py         # (stub) gemini / ollama / mock
-│  │  └─ audit.py          # (stub) SQLite metadata log
+│  │  ├─ main.py           # FastAPI app, lifespan (loads NER once + warm-up scan), all routes
+│  │  ├─ config.py         # env settings (GEMINI_API_KEY, GEMINI_MODEL, OLLAMA_MODEL, OLLAMA_URL, PROMPTGATE_DEMO_MODE, PROMPTGATE_NER, PROMPTGATE_DB)
+│  │  ├─ schemas.py, pipeline.py   # request/response models; detect -> policy -> risk -> protect
+│  │  ├─ detection/        # regex + validators, context words, NER (MuRIL/spaCy), gazetteer, stoplist, merge
+│  │  ├─ risk.py           # risk scoring
+│  │  ├─ policy.py         # policies.yaml load/validate/resolve/save (keeps the aligned layout)
+│  │  ├─ protect/          # redaction + selective LDP + restore
+│  │  ├─ router.py         # gemini / ollama (probe first) / mock; never raises
+│  │  └─ audit.py          # SQLite metadata log (+ demo rows, daily stats)
 │  ├─ tests/               # pytest
 │  ├─ data/gazetteer/      # Indian name lists
 │  ├─ models/muril-ner/    # fine-tuned MuRIL (gitignored; made by the Colab notebook)
@@ -156,7 +160,9 @@ promptgate/
    ├─ setup.ps1            # one-time setup (venv, pip, spaCy model, npm install)
    ├─ setup-eval.ps1       # optional: eval-only packages (presidio, bert-score, llm-guard ...)
    ├─ install-muril.ps1    # unzips Downloads\muril-ner.zip to backend\models\muril-ner and checks it loads
-   └─ start.ps1            # opens backend + frontend windows and the browser
+   ├─ start.ps1            # backend + frontend windows, waits for /health, status summary, browser; -Demo = offline
+   └─ seed_demo.py         # ~200 demo audit rows over 7 days (--clear removes them)
+tests/e2e_check.py         # end-to-end check of the running app (every endpoint + Playground example)
 ```
 
 As modules grow, split them into packages (e.g. `app/detection/aadhaar.py`, `app/detection/verhoeff.py`) instead of writing long files.
@@ -169,8 +175,13 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 # add the Gemini key (optional; without it the cloud route uses the mock)
 notepad backend\.env
 
-# start everything (two windows + browser)
+# start everything (two windows + browser); -Demo = offline demo mode (mock replies)
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -Demo
+
+# demo audit data / end-to-end check (starts a temp demo backend if none is running)
+backend\.venv\Scripts\python.exe scripts\seed_demo.py
+backend\.venv\Scripts\python.exe tests\e2e_check.py
 
 # backend tests
 cd backend; .\.venv\Scripts\python.exe -m pytest

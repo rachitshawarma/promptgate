@@ -51,14 +51,23 @@ function MetricTable({ rows, exclude = [] }: { rows: Record<string, unknown>[]; 
 function GroupedBars({ rows, keys }: { rows: Record<string, unknown>[]; keys: string[] }) {
   const data = rows.map((r) => ({ ...r, __label: labelOf(r) }))
   return (
-    <div className="h-64">
+    <div className="h-96">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke={colors.grid} />
-          <XAxis dataKey="__label" {...axisProps} interval={0} />
+          {/* Long system names: tilted and truncated so neighbouring labels never overlap. */}
+          <XAxis
+            dataKey="__label"
+            {...axisProps}
+            interval={0}
+            angle={-24}
+            textAnchor="end"
+            height={96}
+            tickFormatter={(v: string) => (v.length > 26 ? `${v.slice(0, 25)}…` : v)}
+          />
           <YAxis {...axisProps} axisLine={false} domain={[0, 'auto']} />
           <Tooltip {...chartTooltipProps} />
-          <RLegend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: colors.muted, paddingTop: 8 }} />
+          <RLegend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 14, color: colors.muted, paddingTop: 8 }} />
           {keys.map((k, i) => (
             <Bar key={k} dataKey={k} name={k.replace(/_/g, ' ')} fill={SERIES[i % SERIES.length]} radius={[3, 3, 0, 0]} maxBarSize={26}>
               {data.map((d, j) => (
@@ -87,10 +96,10 @@ function SweepChart({ points }: { points: Record<string, unknown>[] }) {
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 4, right: 12, left: -20, bottom: 0 }}>
           <CartesianGrid stroke={colors.grid} />
-          <XAxis dataKey="epsilon" type="number" domain={['dataMin', 'dataMax']} {...axisProps} label={{ value: 'ε', position: 'insideBottomRight', fill: colors.muted, fontSize: 12, offset: -2 }} />
+          <XAxis dataKey="epsilon" type="number" domain={['dataMin', 'dataMax']} {...axisProps} label={{ value: 'ε', position: 'insideBottomRight', fill: colors.muted, fontSize: 14, offset: -2 }} />
           <YAxis {...axisProps} axisLine={false} />
           <Tooltip {...chartTooltipProps} labelFormatter={(v) => `ε = ${String(v)}`} />
-          <RLegend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: colors.muted, paddingTop: 8 }} />
+          <RLegend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 14, color: colors.muted, paddingTop: 8 }} />
           {keys.map((k) => (
             <Line key={k} dataKey={k} name={k.replace(/_/g, ' ')} stroke={colorOf(k)} strokeWidth={2}
               strokeDasharray={k.startsWith('whole') ? '5 4' : undefined}

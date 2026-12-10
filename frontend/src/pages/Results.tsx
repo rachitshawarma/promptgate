@@ -8,6 +8,7 @@ import { Panel } from '@/components/common/Panel'
 import { ResultSectionView } from '@/components/results/ResultSectionView'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { normaliseResults } from '@/lib/results'
 
 const EXAMPLE_FORMAT = `// eval/results/baselines.json
@@ -25,8 +26,13 @@ const EXAMPLE_FORMAT = `// eval/results/baselines.json
               { "epsilon": 2.0, "utility": 0.83, "leakage": 0.21 } ] }`
 
 export default function Results() {
+  usePageTitle('Results')
   const res = useApi(api.results)
   const sections = useMemo(() => normaliseResults(res.data?.results ?? []), [res.data])
+  const runInfo = useMemo(() => {
+    const f = res.data?.results.find((r) => r.file === 'run_info.json')
+    return (f?.data ?? null) as { status?: string; generated_at?: string; n_prompts?: number; mode?: string } | null
+  }, [res.data])
 
   return (
     <>
@@ -40,6 +46,14 @@ export default function Results() {
           </Button>
         }
       />
+
+      {runInfo && (
+        <p className="mb-4 inline-flex flex-wrap items-center gap-x-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted-foreground">
+          {runInfo.status && <span className="font-medium text-warn">{runInfo.status}</span>}
+          {runInfo.n_prompts != null && <span>{runInfo.n_prompts} test prompts</span>}
+          {runInfo.generated_at && <span>· generated {runInfo.generated_at}</span>}
+        </p>
+      )}
 
       {res.loading && !res.data ? (
         <div className="space-y-6">
@@ -67,7 +81,7 @@ export default function Results() {
               </>
             }
           >
-            <pre className="overflow-x-auto rounded-lg border border-line bg-black/30 p-4 text-left font-mono text-[11px] leading-5 text-muted-foreground">
+            <pre className="overflow-x-auto rounded-lg border border-line bg-black/30 p-4 text-left font-mono text-xs leading-5 text-muted-foreground">
               {EXAMPLE_FORMAT}
             </pre>
             <p className="mt-3 text-xs text-muted-foreground">

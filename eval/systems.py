@@ -112,8 +112,20 @@ def _timed(fn: Any) -> tuple[Any, float]:
     return result, (time.perf_counter() - t) * 1000
 
 
+_BASE_POLICY: Policy | None = None
+
+
+def _base_policy() -> Policy:
+    """policies.yaml, read once per run (it was re-read and re-validated for every prompt)."""
+    global _BASE_POLICY
+    if _BASE_POLICY is None:
+        _BASE_POLICY = PolicyStore(BACKEND_DIR / "policies.yaml").policy
+    return _BASE_POLICY
+
+
 def _policy() -> Policy:
-    return PolicyStore(BACKEND_DIR / "policies.yaml").policy
+    """A private copy that a system may modify (e.g. the ablations change tau)."""
+    return _base_policy().model_copy(deep=True)
 
 
 def _spacy_only(text: str) -> list[Span]:
@@ -189,7 +201,7 @@ class PromptGateSystem(System):
         rng = random.Random(zlib.crc32(f"{EVAL_SEED}-{key}".encode()))
         gate = apply_gate(text, spans, decision.span_actions, decision.action, self.policy, rng)
         latency = (time.perf_counter() - t0) * 1000
-        tau_low = _policy().global_.tau_low
+        tau_low = _base_policy().global_.tau_low
         flagged = [_span_dict(s) for s in spans if s.confidence >= tau_low]
         blocked = decision.action in {"BLOCK", "PRIVATE_ROUTE"}  # nothing reaches the cloud LLM
         return Prediction(flagged, "" if blocked else gate.protected_text, blocked, decision.action, latency)
@@ -203,7 +215,7 @@ class PartsSystem(System):
         backend = (ner_backend if ner == "full" else "spacy") if ner else None
         self.info = SystemInfo(key, name, description, "ablation", backend)
         self.kw: dict[str, Any] = {"rules": rules, "ner": ner, "validated_only": validated_only, "ner_backend": backend or "spacy"}
-        g = _policy().global_
+        g = _base_policy().global_
         self.kw.update(tau_low=g.tau_low, tau_high=g.tau_high)
 
     def setup(self) -> str | None:

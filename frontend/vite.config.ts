@@ -18,5 +18,7 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // Listen on the LAN too, so the UI can be opened from a phone (http://<laptop-ip>:5173).
+    host: true,
   },
 })

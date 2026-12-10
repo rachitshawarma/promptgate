@@ -25,10 +25,11 @@ export interface Health {
     error: string | null
     muril: { folder: string; found: boolean; loaded: boolean; temperature: number | null; error: string | null }
   }
-  gemini: { configured: boolean; model: string }
-  ollama: { reachable: boolean; model: string }
+  gemini: { configured: boolean; active: boolean; model: string }
+  ollama: { reachable: boolean; active: boolean; model: string; url: string }
   demo_mode: boolean
   policy: { valid: boolean; error: string | null }
+  warmup_ms: number | null
 }
 
 export interface Span {
@@ -37,7 +38,7 @@ export interface Span {
   type: string
   text: string
   confidence: number
-  severity: string
+  severity: Severity
   source: string
   treatment: Treatment
 }
@@ -47,8 +48,8 @@ export interface ScanResult {
   protected_text: string
   spans: Span[]
   risk_score: number
-  risk_level: string
-  action: string
+  risk_level: RiskLevel
+  action: Action
   reasons: string[]
   latency_ms: number
 }
@@ -66,6 +67,7 @@ export interface ChatResult extends ScanResult {
   restored_reply: string | null
   fallback_reason?: string | null
   llm_latency_ms?: number | null
+  system_note?: string | null
 }
 
 export interface AuditRow {
@@ -77,20 +79,29 @@ export interface AuditRow {
   entity_counts: Record<string, number>
   treatment_counts: Record<string, number>
   epsilon_used: number | null
-  route: string
+  route: Route
   model: string | null
   prompt_length: number
   latency_ms: number
+  source: 'scan' | 'chat'
+  is_demo: boolean
+}
+
+export interface DayBucket {
+  time: string // YYYY-MM-DD (UTC)
+  count: number
+  by_action: Partial<Record<Action, number>>
 }
 
 export interface Stats {
   total: number
+  demo_rows: number
   by_action: Record<string, number>
   by_entity_type: Record<string, number>
   by_risk_level: Record<string, number>
   by_treatment: Record<string, number>
   avg_latency_ms: number
-  over_time: { time: string; count: number }[]
+  over_time: DayBucket[]
 }
 
 export interface EntityPolicy {
