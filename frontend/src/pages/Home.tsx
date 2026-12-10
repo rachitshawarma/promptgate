@@ -24,7 +24,7 @@ export default function Home() {
   usePageTitle()
   return (
     <div className="space-y-20 sm:space-y-28">
-      <section className="relative pt-4 text-center sm:pt-10">
+      <section className="relative isolate pt-4 text-center sm:pt-10">
         <div aria-hidden="true" className="pg-hero-glow pointer-events-none absolute top-[-120px] left-1/2 -z-10 h-[420px] w-[720px] max-w-full -translate-x-1/2" />
         <motion.p {...fade(0)} className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-brand" />

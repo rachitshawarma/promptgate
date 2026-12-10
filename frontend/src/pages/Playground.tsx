@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { Clock, Loader2, ScanSearch, Sparkles, X } from 'lucide-react'
+import { Check, Clock, Copy, Loader2, ScanSearch, Send, Sparkles, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -14,11 +14,13 @@ import { HighlightedText } from '@/components/scan/HighlightedText'
 import { Legend } from '@/components/scan/Legend'
 import { ProtectedText } from '@/components/scan/ProtectedText'
 import { RiskMeter } from '@/components/scan/RiskMeter'
+import { AssistantReply } from '@/components/chat/ChatTurnView'
+import { copyText } from '@/lib/clipboard'
 import { api, isOffline } from '@/lib/api'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { EXAMPLES } from '@/lib/examples'
 import { actionMeta, actionOf, alpha, ease } from '@/lib/theme'
-import type { ScanResult } from '@/lib/types'
+import type { ChatResult, ScanResult } from '@/lib/types'
 import { useHealth } from '@/hooks/useHealth'
 import { cn } from '@/lib/utils'
 
@@ -30,7 +32,10 @@ export default function Playground() {
   const [loading, setLoading] = useState(false)
   const [view, setView] = useState<View>('split')
   const [runId, setRunId] = useState(0)
-  const { refresh } = useHealth()
+  const [reply, setReply] = useState<ChatResult | null>(null)
+  const [sending, setSending] = useState(false)
+  const { refresh, localModelMissing } = useHealth()
+  const replyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
 
@@ -47,6 +52,7 @@ export default function Playground() {
     try {
       const r = await api.scan(value)
       setResult(r)
+      setReply(null)
       setRunId((n) => n + 1)
     } catch (e) {
       if (isOffline(e)) {
@@ -57,6 +63,28 @@ export default function Playground() {
       }
     } finally {
       setLoading(false)
+    }
+  }
+
+  // Send the scanned prompt through the full pipeline (/v1/chat): it is scanned again and protected
+  // exactly as shown, then routed by the policy decision.
+  const sendToAi = async () => {
+    if (!result || sending || result.action === 'BLOCK') return
+    setSending(true)
+    setReply(null)
+    requestAnimationFrame(() => replyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
+    try {
+      setReply(await api.chat([{ role: 'user', content: result.original }]))
+      requestAnimationFrame(() => replyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
+    } catch (e) {
+      if (isOffline(e)) {
+        refresh()
+        toast.error('Backend not reachable', { description: 'Start the API, then send again.' })
+      } else {
+        toast.error('Sending failed', { description: e instanceof Error ? e.message : String(e) })
+      }
+    } finally {
+      setSending(false)
     }
   }
 
@@ -152,7 +180,29 @@ export default function Playground() {
               animate={{ opacity: loading ? 0.6 : 1, y: 0 }}
               transition={{ duration: 0.2, ease }}
             >
-              <ScanResults result={result} view={view} setView={setView} />
+              <ScanResults
+                result={result}
+                view={view}
+                setView={setView}
+                onSend={() => void sendToAi()}
+                sending={sending}
+              />
+              {(sending || reply) && (
+                <div ref={replyRef} className="mt-6 scroll-mt-20">
+                  <Panel title="AI response" description="Sent through PromptGate: protected and routed exactly as decided above.">
+                    {sending || !reply ? (
+                      <div className="flex items-center gap-2 text-base text-muted-foreground">
+                        <Loader2 className="size-4 animate-spin" />
+                        {result.action === 'PRIVATE_ROUTE'
+                          ? 'Asking the local model… (on a laptop CPU this can take up to ~25 s)'
+                          : 'Waiting for the model…'}
+                      </div>
+                    ) : (
+                      <AssistantReply r={reply} localModelMissing={localModelMissing} />
+                    )}
+                  </Panel>
+                </div>
+              )}
             </motion.div>
           ) : (
             <motion.div key="empty" exit={{ opacity: 0 }}>
@@ -171,9 +221,34 @@ export default function Playground() {
   )
 }
 
-function ScanResults({ result, view, setView }: { result: ScanResult; view: View; setView: (v: View) => void }) {
+function ScanResults({
+  result, view, setView, onSend, sending,
+}: {
+  result: ScanResult
+  view: View
+  setView: (v: View) => void
+  onSend: () => void
+  sending: boolean
+}) {
   const action = actionOf(result.action)
   const nothing = result.spans.length === 0
+  const [copied, setCopied] = useState(false)
+  // Only ALLOW / SANITIZE text is safe to paste elsewhere. A BLOCK or PRIVATE_ROUTE prompt still holds the
+  // secret, so copying it out would defeat the point.
+  const canCopy = action === 'ALLOW' || action === 'SANITIZE'
+  const copyHint = action === 'BLOCK'
+    ? 'Blocked: this text still contains the secret'
+    : action === 'PRIVATE_ROUTE' ? 'Private route: this text must stay on this machine' : 'Copy the protected text'
+
+  const copy = async () => {
+    if (await copyText(result.protected_text)) {
+      setCopied(true)
+      toast.success('Protected text copied', { description: 'Safe to paste into any AI tool.' })
+      window.setTimeout(() => setCopied(false), 1800)
+    } else {
+      toast.error('Could not copy', { description: 'Select the text and press Ctrl+C instead.' })
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -234,6 +309,21 @@ function ScanResults({ result, view, setView }: { result: ScanResult; view: View
             </p>
             <div className={cn('rounded-lg border bg-black/20 p-4', action === 'BLOCK' ? 'border-act-block/25 opacity-70' : 'border-line')}>
               <ProtectedText original={result.original} protectedText={result.protected_text} spans={result.spans} />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Button variant="outline" className="border-line" onClick={() => void copy()} disabled={!canCopy} title={copyHint}>
+                {copied ? <Check className="text-brand" /> : <Copy />}
+                {copied ? 'Copied' : 'Copy protected text'}
+              </Button>
+              <Button onClick={onSend} disabled={action === 'BLOCK' || sending} title={action === 'BLOCK' ? 'Blocked: nothing can be sent' : undefined}>
+                {sending ? <Loader2 className="animate-spin" /> : <Send />}
+                {action === 'PRIVATE_ROUTE' ? 'Send to local AI' : 'Send to AI'}
+              </Button>
+              {!canCopy && (
+                <span className="text-sm text-muted-foreground">
+                  {action === 'BLOCK' ? 'Blocked: nothing can be copied or sent.' : 'Contains a secret, so it can only go to the local model.'}
+                </span>
+              )}
             </div>
           </div>
         </div>

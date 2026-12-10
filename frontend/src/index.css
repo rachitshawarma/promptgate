@@ -215,7 +215,7 @@
     }
   }
   .pg-hero-glow {
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--pg-brand) 18%, transparent), transparent);
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--pg-brand) 12%, transparent), transparent);
   }
 }
 

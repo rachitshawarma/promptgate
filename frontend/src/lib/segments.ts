@@ -137,3 +137,15 @@ export function tailView(
       .map((s) => ({ ...s, start: s.start - from, end: s.end - from })),
   }
 }
+
+/**
+ * Placeholder → real value, rebuilt on this device from the scan (the same mapping the backend used to
+ * restore the reply). Empty if the texts cannot be aligned.
+ */
+export function restoreMap(original: string, protectedText: string, spans: Span[]): Record<string, string> {
+  const map: Record<string, string> = {}
+  for (const seg of protectedSegments(original, protectedText, spans) ?? []) {
+    if (seg.kind === 'placeholder') map[seg.text] = original.slice(seg.span.start, seg.span.end)
+  }
+  return map
+}

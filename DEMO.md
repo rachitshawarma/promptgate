@@ -35,6 +35,8 @@ and only then talks to the cloud. It understands Indian identifiers and Hinglish
    (the PAN format, the phone prefix), the risk is CRITICAL, and the policy says **SANITIZE**. On the right is exactly
    what leaves the machine: typed placeholders like `[PAN_1]`. The real values never leave."
    Hover over or tap a highlight to show its confidence and source.
+   Then press **Send to AI**: "This is the model's answer. It only ever saw the placeholders. The highlighted values
+   were put back on this laptop." (**Copy protected text** puts the safe version on the clipboard, for any AI tool.)
 3. **Aadhaar look-alike** → **Scan**
    **Say:** "This 12-digit order number *looks* like an Aadhaar but fails the Verhoeff checksum, so confidence is only 55%.
    We don't block it and we don't trust it either. We add **local differential privacy noise** to just those digits.
@@ -50,7 +52,8 @@ and only then talks to the cloud. It understands Indian identifiers and Hinglish
 **Click:** **Chat**, then the first suggestion (*Mera PAN … ITR filing …*).
 
 **Say:** "This is a real conversation through PromptGate. The model only saw `[PAN_1]`, and we put the real PAN back
-into the answer." Click the **Sanitised** badge under the message to show *what was actually sent*.
+into the answer." Point at the highlighted PAN, then click **Show the model's raw reply**: the model only wrote
+`[PAN_1]`. Click the **Sanitised** badge under the message to show *what was actually sent*.
 
 **Click:** **New chat**, then the password suggestion.
 **Say:** "Look at the route badge above the answer: this was answered locally, never by the cloud."

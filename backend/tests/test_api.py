@@ -189,3 +189,32 @@ def test_router_falls_back_to_mock_with_reason():
 def test_mock_reply_variants():
     assert "summary" in mock_reply([{"role": "user", "content": "please summarise this"}])
     assert "draft" in mock_reply([{"role": "user", "content": "write an email"}])
+
+
+def test_chat_outgoing_payload_never_contains_pan(client, monkeypatch):
+    """Exactly what the router receives: the PAN must be a placeholder in every message, including a
+    follow-up turn whose history carries the restored reply (which contains the real PAN again)."""
+    import app.main as main_mod
+
+    seen: list[list[dict[str, str]]] = []
+    real_send = main_mod.llm_router.send
+
+    def spy(action, messages, perturbed, settings):
+        seen.append([dict(m) for m in messages])
+        return real_send(action, messages, perturbed, settings)
+
+    monkeypatch.setattr(main_mod.llm_router, "send", spy)
+    pan = "ABCPS1234K"
+    first = chat(client, f"Mera PAN {pan} hai, ITR filing ke liye kaunse documents chahiye?").json()
+    assert first["action"] == "SANITIZE" and pan in first["restored_reply"]
+    follow = client.post("/v1/chat", json={"messages": [
+        {"role": "user", "content": f"Mera PAN {pan} hai, ITR filing ke liye kaunse documents chahiye?"},
+        {"role": "assistant", "content": first["restored_reply"]},
+        {"role": "user", "content": "Aur Form 16 kahan milega?"},
+    ]}).json()
+    assert follow["action"] == "SANITIZE"
+    assert len(seen) == 2
+    for messages in seen:
+        for m in messages:
+            assert pan not in m["content"]
+    assert "[PAN_1]" in seen[0][0]["content"] and "[PAN_1]" in seen[1][1]["content"]

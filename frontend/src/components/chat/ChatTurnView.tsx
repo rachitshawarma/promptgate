@@ -1,13 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
-import { Ban, ChevronDown, Loader2, RotateCcw } from 'lucide-react'
+import { Ban, ChevronDown, Loader2, RotateCcw, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ActionBadge } from '@/components/scan/ActionBadge'
 import { HighlightedText } from '@/components/scan/HighlightedText'
 import { Legend } from '@/components/scan/Legend'
 import { PlaceholderText, ProtectedText } from '@/components/scan/ProtectedText'
 import { LogoMark } from '@/components/layout/Logo'
-import { tailView } from '@/lib/segments'
+import { PlaceholderChip } from '@/components/scan/PlaceholderChip'
+import { restoreMap, tailView } from '@/lib/segments'
 import { actionMeta, actionOf, alpha, levelColor } from '@/lib/theme'
 import type { ChatResult } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -68,7 +69,7 @@ function SentDetails({ turn }: { turn: ChatTurn }) {
   )
 }
 
-function AssistantReply({ r, localModelMissing }: { r: ChatResult; localModelMissing: boolean }) {
+export function AssistantReply({ r, localModelMissing }: { r: ChatResult; localModelMissing: boolean }) {
   const action = actionOf(r.action)
 
   if (action === 'BLOCK') {
@@ -91,11 +92,47 @@ function AssistantReply({ r, localModelMissing }: { r: ChatResult; localModelMis
     )
   }
 
+  return <ReplyBody r={r} localModelMissing={localModelMissing} />
+}
+
+/** The reply with restored values marked, plus a switch to see exactly what the model wrote. */
+function ReplyBody({ r, localModelMissing }: { r: ChatResult; localModelMissing: boolean }) {
+  const [raw, setRaw] = useState(false)
+  const reply = r.reply ?? ''
+  const restore = useMemo(() => restoreMap(r.original, r.protected_text, r.spans), [r])
+  const used = useMemo(
+    () => [...new Set(reply.match(/\[[A-Z_]+_\d+\]/g) ?? [])].filter((ph) => ph in restore),
+    [reply, restore],
+  )
+  const aligned = used.length > 0
+
   return (
     <div className="space-y-2">
       <RouteBadge r={r} localModelMissing={localModelMissing} />
+      {aligned && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0 text-brand" />
+          <span>
+            The model only saw {used.map((ph, i) => (
+              <span key={ph}>{i > 0 && ', '}<PlaceholderChip text={ph} /></span>
+            ))}. {raw ? 'This is its reply exactly as received.' : used.length === 1 ? 'The real value was put back on this device.' : 'The real values were put back on this device.'}
+          </span>
+          <button
+            type="button"
+            onClick={() => setRaw((v) => !v)}
+            aria-pressed={raw}
+            className="rounded-md border border-line px-2 py-0.5 text-sm text-foreground transition-colors hover:border-line-strong"
+          >
+            {raw ? 'Show restored reply' : "Show the model's raw reply"}
+          </button>
+        </div>
+      )}
       <div className="rounded-xl border border-line bg-surface/80 px-4 py-3">
-        <Markdown text={r.restored_reply ?? r.reply ?? ''} />
+        {aligned ? (
+          <Markdown text={reply} restore={raw ? undefined : restore} raw={raw} />
+        ) : (
+          <Markdown text={r.restored_reply ?? reply} />
+        )}
       </div>
     </div>
   )
